@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. shape 검증 - YSDA Publisher Smoke Test</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:8px 0}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:12px 0}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{height:auto;max-width:100%}.mermaid-render-error{text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher Smoke Test</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">.scratch/real-notes-public-safe/AIFoundation_03_On_Device_AI_Practice_Analysis.md</p>
+    <h1>1. shape 검증</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 12:19:30 UTC</span>
+      <span>Updated 2026-05-18 13:17:29 UTC</span>
+      <span>17 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/uncategorized.html">Uncategorized</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#0-한-줄-핵심">0. 한 줄 핵심</a></li><li class="toc-item toc-l2"><a href="#1-실습-전체-구조">1. 실습 전체 구조</a></li><li class="toc-item toc-l2"><a href="#2-quantization-실습-노트">2. Quantization 실습 노트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#2-1-핵심-직관">2.1 핵심 직관</a></li><li class="toc-item toc-l3"><a href="#2-2-absmax-vs-zero-point">2.2 Absmax vs Zero-point</a></li><li class="toc-item toc-l3"><a href="#2-3-왜-voice-bixby-tv에서-중요한가">2.3 왜 Voice/Bixby/TV에서 중요한가</a></li><li class="toc-item toc-l3"><a href="#2-4-quantization-빈칸-정답과-코드-흐름-해설">2.4 Quantization 빈칸 정답과 코드 흐름 해설</a></li></ol></li><li class="toc-item toc-l2"><a href="#3-pruning-실습-노트">3. Pruning 실습 노트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#3-1-핵심-직관">3.1 핵심 직관</a></li><li class="toc-item toc-l3"><a href="#3-2-pytorch-pruning의-중요한-내부-구조">3.2 PyTorch pruning의 중요한 내부 구조</a></li><li class="toc-item toc-l3"><a href="#3-3-pruning-빈칸-정답과-코드-흐름-해설">3.3 Pruning 빈칸 정답과 코드 흐름 해설</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-knowledge-distillation-실습-노트">4. Knowledge Distillation 실습 노트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#4-1-핵심-직관">4.1 핵심 직관</a></li><li class="toc-item toc-l3"><a href="#4-2-temperature와-alpha">4.2 Temperature와 alpha</a></li><li class="toc-item toc-l3"><a href="#4-3-voice-bixby-tv-관점">4.3 Voice/Bixby/TV 관점</a></li><li class="toc-item toc-l3"><a href="#4-4-knowledge-distillation-빈칸-정답과-코드-흐름-해설">4.4 Knowledge Distillation 빈칸 정답과 코드 흐름 해설</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-weight-decomposition-실습-노트">5. Weight Decomposition 실습 노트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#5-1-핵심-직관">5.1 핵심 직관</a></li><li class="toc-item toc-l3"><a href="#5-2-중요한-현실-감각">5.2 중요한 현실 감각</a></li><li class="toc-item toc-l3"><a href="#5-3-weight-decomposition-빈칸-정답과-코드-흐름-해설">5.3 Weight Decomposition 빈칸 정답과 코드 흐름 해설</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-네-기법-비교-무엇을-언제-쓸-것인가">6. 네 기법 비교: 무엇을 언제 쓸 것인가</a></li><li class="toc-item toc-l2"><a href="#7-part-leader-체크포인트">7. Part Leader 체크포인트</a></li><li class="toc-item toc-l2"><a href="#8-teach-back-summary">8. Teach-back summary</a></li><li class="toc-item toc-l2"><a href="#9-실습-수행-시-빠른-검증-루틴">9. 실습 수행 시 빠른 검증 루틴</a></li><li class="toc-item toc-l2"><a href="#10-주의해야-할-코드-이슈">10. 주의해야 할 코드 이슈</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h2 id="0-한-줄-핵심">0. 한 줄 핵심</h2>
+<p>이번 실습의 본질은 <strong>큰 모델을 작은 기기에서 돌리기 위한 네 가지 압축/경량화 도구상자</strong>를 직접 만지는 것이다.</p>
+<ul><li><strong>Quantization</strong>: 숫자를 덜 정밀하게 저장해서 모델을 가볍게 만든다. FP32 큰 자를 INT8 짧은 자로 바꾸는 느낌.</li><li><strong>Pruning</strong>: 덜 중요한 연결을 잘라낸다. 신경망의 얇은 전선을 정리하는 느낌.</li><li><strong>Knowledge Distillation</strong>: 큰 Teacher 모델의 판단 감각을 작은 Student 모델에 가르친다.</li><li><strong>Weight Decomposition</strong>: 큰 weight matrix를 더 작은 factor들의 조합으로 표현한다. 큰 책장을 몇 개의 모듈 선반으로 분해하는 느낌.</li></ul>
+<p>On-device AI 관점에서는 네 기법 모두 <strong>accuracy만 보는 기술이 아니라 latency, memory, power, privacy, update/fallback 운영까지 같이 보는 deployment 기술</strong>이다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Large FP32 Model] --&gt; B[Quantization\nFP32 -&gt; INT8/Lower bit]
+    A --&gt; C[Pruning\nRemove weak weights/channels]
+    A --&gt; D[Knowledge Distillation\nTeacher -&gt; Student]
+    A --&gt; E[Weight Decomposition\nLarge matrix -&gt; factors]
+    B --&gt; F[On-device Candidate]
+    C --&gt; F
+    D --&gt; F
+    E --&gt; F
+    F --&gt; G{Product Gate}
+    G --&gt;|Pass| H[Deploy on TV/Mobile]
+    G --&gt;|Fail| I[Cloud fallback / Hybrid / Rollback]"><div class="mermaid">flowchart LR
+    A[Large FP32 Model] --&gt; B[Quantization\nFP32 -&gt; INT8/Lower bit]
+    A --&gt; C[Pruning\nRemove weak weights/channels]
+    A --&gt; D[Knowledge Distillation\nTeacher -&gt; Student]
+    A --&gt; E[Weight Decomposition\nLarge matrix -&gt; factors]
+    B --&gt; F[On-device Candidate]
+    C --&gt; F
+    D --&gt; F
+    E --&gt; F
+    F --&gt; G{Product Gate}
+    G --&gt;|Pass| H[Deploy on TV/Mobile]
+    G --&gt;|Fail| I[Cloud fallback / Hybrid / Rollback]</div></div>
+<h2 id="1-실습-전체-구조">1. 실습 전체 구조</h2>
+<p>PPT 기준 실습은 다음 네 개 notebook으로 구성된다.</p>
+<div class="table-wrap"><table><thead><tr><th>Notebook</th><th>주제</th><th>실습 목표</th><th>핵심 체크</th></tr></thead><tbody><tr><td><code>01_Quantization.ipynb</code></td><td>Quantization</td><td>Absmax, Zero-point, ResNet18 PTD/PTS/QAT</td><td>accuracy, model size, latency, inference time</td></tr><tr><td><code>02_Pruning.ipynb</code></td><td>Pruning</td><td>PyTorch pruning mask 구조, ResNet structured pruning</td><td>parameter count, memory, inference time</td></tr><tr><td><code>03_Knowledge_Distillation.ipynb</code></td><td>Knowledge Distillation</td><td>MobileNetV2 Teacher -&gt; LeNet Student</td><td>distillation loss vs standalone loss</td></tr><tr><td><code>04_Weight_Decomposition.ipynb</code></td><td>Weight Decomposition</td><td>FC layer CP decomposition</td><td>reconstruction MSE, parameter count, speed</td></tr></tbody></table></div>
+<h2 id="2-quantization-실습-노트">2. Quantization 실습 노트</h2>
+<h3 id="2-1-핵심-직관">2.1 핵심 직관</h3>
+<p><strong>Quantization은 숫자를 덜 섬세하게 재는 대신, 저장 공간과 연산 비용을 줄이는 기술</strong>이다.</p>
+<p>FP32는 매우 촘촘한 눈금자다. INT8은 눈금이 훨씬 적은 자다. 자가 거칠어지면 값은 조금 틀어지지만, 저장도 빠르고 계산도 빨라진다. On-device AI에서는 이 작은 오차를 감수하고 <strong>latency, memory, power</strong>를 줄이는 것이 핵심이다.</p>
+<h3 id="2-2-absmax-vs-zero-point">2.2 Absmax vs Zero-point</h3>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>기준</th><th>장점</th><th>약점</th><th>코드상 핵심</th></tr></thead><tbody><tr><td>Absmax</td><td><code>max(abs(X))</code></td><td>구현 단순, 대칭 범위</td><td>값 분포가 비대칭이면 낭비</td><td><code>scale = 127 / max(abs(X))</code></td></tr><tr><td>Zero-point</td><td><code>min(X) ~ max(X)</code></td><td>비대칭 분포에 유리</td><td>zero-point/scale 관리 필요</td><td><code>scale = 255 / (max - min)</code></td></tr></tbody></table></div>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    X[FP32 tensor X] --&gt; S[Find scale]
+    S --&gt; Q[Quantize: round and clip]
+    Q --&gt; I[INT8-like tensor]
+    I --&gt; D[Dequantize]
+    D --&gt; X2[Approx FP32 tensor]
+    X2 --&gt; E[Quantization error]"><div class="mermaid">flowchart TD
+    X[FP32 tensor X] --&gt; S[Find scale]
+    S --&gt; Q[Quantize: round and clip]
+    Q --&gt; I[INT8-like tensor]
+    I --&gt; D[Dequantize]
+    D --&gt; X2[Approx FP32 tensor]
+    X2 --&gt; E[Quantization error]</div></div>
+<h3 id="2-3-왜-voice-bixby-tv에서-중요한가">2.3 왜 Voice/Bixby/TV에서 중요한가</h3>
+<ul><li>Wake word, command-or-not classifier, small intent classifier는 on-device 후보가 될 수 있다.</li><li>TV는 항상 cloud inference만 쓸 수 없다. network latency, privacy, cost, offline fallback 이슈가 있다.</li><li>Quantization은 단순히 모델 파일을 줄이는 게 아니라 <strong>runtime/backend/hardware가 INT8 연산을 잘 지원하는지</strong>까지 봐야 한다.</li><li>특히 LLM/VLM에서는 activation과 KV-cache quantization이 context length memory 병목과 직접 연결된다.</li></ul>
+<h3 id="2-4-quantization-빈칸-정답과-코드-흐름-해설">2.4 Quantization 빈칸 정답과 코드 흐름 해설</h3>
+<div class="table-wrap"><table><thead><tr><th>위치</th><th>정답</th><th>코드 흐름상 이유</th><th>틀리면 깨지는 것</th><th>검증</th></tr></thead><tbody><tr><td>Cell 7 <code>absmax_quantize</code> scale</td><td><code>scale = 127 / torch.max(torch.abs(X))</code></td><td>INT8 signed 양수 최대값 127에 맞춰 <code>abs(X)</code>의 최대값을 127로 보낸다.</td><td><code>abs</code>가 빠지면 음수 큰 값이 무시된다. <code>max(X)</code>가 0 근처면 scale 폭발.</td><td><code>X_quant.min(), X_quant.max()</code>가 대략 <code>[-127,127]</code> 안인지 확인</td></tr><tr><td>Cell 7 dequant</td><td><code>X_dequant = X_quant / scale</code></td><td>quantize가 <code>scale * X</code>였으므로 복원은 반대로 <code>/ scale</code>이다.</td><td>곱하면 값이 scale만큼 더 커져 복원 실패.</td><td><code>torch.mean((X-X_dequant)**2)</code> 확인</td></tr><tr><td>Cell 9 scale</td><td><code>scale = 255 / x_range</code></td><td>signed INT8 전체 span은 <code>-128~127</code>, 총 255 간격이다.</td><td>127을 쓰면 비대칭 min~max 범위를 절반만 사용한다.</td><td>quantized 값이 전체 범위를 쓰는지 확인</td></tr><tr><td>Cell 9 clip</td><td><code>torch.clip(..., -128, 127)</code></td><td>signed INT8 범위에 맞춰 overflow를 막는다.</td><td>범위를 안 자르면 INT8 저장 시 wrap/overflow 위험.</td><td><code>X_quant.min() &gt;= -128</code>, <code>X_quant.max() &lt;= 127</code></td></tr><tr><td>Cell 9 dequant</td><td><code>(X_quant - zeropoint) / scale</code></td><td>quantize가 <code>X * scale + zeropoint</code>이므로 zero-point를 빼고 scale로 나눈다.</td><td>zero-point 보정을 안 하면 전체 값이 shift된다.</td><td>dequant MSE 비교</td></tr><tr><td>Cell 10 random tensor</td><td><code>torch.randint(-10, 100, (10,))</code></td><td>PyTorch <code>high</code>는 exclusive이므로 <code>-10 &lt;= x &lt; 100</code>. 주석의 &lt;br&gt;“-10~100”을 100 포함으로 해석하면 <code>101</code>이 필요하다.</td><td>범위가 다르면 실험 분포가 달라진다.</td><td><code>random_x.min(), random_x.max()</code></td></tr><tr><td>Cell 10 abs 호출</td><td><code>abs_x, _ = absmax_quantize(random_x)</code></td><td>위에서 정의한 absmax 함수의 반환값은 quant/dequant 2개다.</td><td>함수명이 틀리면 NameError.</td><td>출력 tensor 확인</td></tr><tr><td>Cell 10 zero 호출</td><td><code>zero_x, _ = zeropoint_quantize(random_x)</code></td><td>zero-point 방식 비교를 위한 같은 입력 처리다.</td><td>같은 입력 비교가 불가능.</td><td><code>abs_x</code>, <code>zero_x</code> 비교</td></tr><tr><td>Cell 13 <code>fc3</code></td><td><code>self.fc3 = nn.Linear(64, 10, bias=False)</code></td><td>MNIST는 10-class이고 이전 <code>fc2</code> 출력이 64다.</td><td>input feature mismatch 또는 class 수 mismatch.</td><td><code>model(torch.randn(B,1,28,28)).shape == [B,10]</code></td></tr><tr><td>Cell 16 abs model copy</td><td><code>model_abs = deepcopy(model)</code></td><td>원본 학습 모델을 보존하고 양자화 실험 모델만 수정한다.</td><td>원본이 오염되어 baseline 비교 불가.</td><td><code>id(model_abs) != id(model)</code></td></tr><tr><td>Cell 16 zp model copy</td><td><code>model_zp = deepcopy(model)</code></td><td>absmax와 zero-point를 독립 비교해야 한다.</td><td>두 실험이 같은 객체를 공유해 결과가 섞인다.</td><td>parameter object id 비교</td></tr><tr><td>Cell 16 zp quantize</td><td><code>quantized, dequantized = zeropoint_quantize(param.data)</code></td><td>zero-point 함수는 quantized/dequantized 2개를 반환한다.</td><td>abs 함수 호출 시 zero-point 비교가 아니다.</td><td><code>weights_zp</code> 범위 확인</td></tr><tr><td>Cell 31 dequant model</td><td><code>quantized, dequantized = zeropoint_quantize(param.data)</code></td><td>이번 cell은 quantized가 아니라 dequantized weight로 성능을 보는 흐름이다.</td><td>quantized raw int를 그대로 weight에 넣으면 scale 보정 없이 성능 급락.</td><td>baseline vs dequant accuracy 비교</td></tr><tr><td>Cell 38 range</td><td><code>x_range = torch.max(X) - torch.min(X)</code></td><td>zero-point scale은 tensor min~max 범위가 필요하다.</td><td>range가 틀리면 scale/zero-point 모두 틀어진다.</td><td><code>x_range &gt; 0</code> 확인</td></tr><tr><td>Cell 38 clip</td><td><code>torch.clip(..., -128, 127)</code></td><td>INT8 signed 범위.</td><td>overflow/wrap 위험.</td><td>min/max 확인</td></tr><tr><td>Cell 40 save params</td><td><code>quant, dequant, zeropoint, scale = zeropoint_quantize(param.data)</code></td><td>이후 <code>SimpleNNforZP</code>가 layer별 <code>zeropoint</code>, <code>scale</code>을 사용한다.</td><td>param 수와 quantization_param 길이가 맞지 않는다.</td><td><code>len(scale)==len(list(model.parameters()))</code></td></tr><tr><td>Cell 44 new model</td><td><code>new_model_zp = SimpleNNforZP(quantization_param)</code></td><td>새 모델 forward가 quantization_param을 참조한다.</td><td>일반 <code>SimpleNN</code>은 <code>quantization_param</code>을 몰라서 모사 불가.</td><td>forward 실행</td></tr><tr><td>Cell 50 ResNet</td><td><code>model_fp32 = resnet18(weights=ResNet18_QuantizedWeights.DEFAULT, quantize=False)</code></td><td><code>torchvision.models.quantization.resnet18</code>의 <code>weights</code>에는 enum value가 필요하다. 주석의 <code>ResNet18_QuantizedWeights</code> 자체보다 <code>.DEFAULT</code>가 안전하다.</td><td>weights 인자 type error 가능.</td><td>모델 생성 및 <code>type(model_fp32)</code> 확인</td></tr><tr><td>Cell 50 class head</td><td><code>model_fp32.fc = nn.Linear(model_fp32.fc.in_features, 10)</code></td><td>CIFAR-10은 10-class다.</td><td>출력 class mismatch로 loss 계산 오류.</td><td>output shape <code>[B,10]</code></td></tr><tr><td>Cell 52 loss</td><td><code>criterion = nn.CrossEntropyLoss()</code></td><td>multi-class classification logits + integer labels 조합.</td><td>MSE/BCE를 쓰면 label format과 목적이 틀어진다.</td><td>loss scalar 확인</td></tr><tr><td>Cell 52 optimizer</td><td><code>optimizer = optim.SGD(...)</code></td><td>notebook은 momentum/weight_decay 기반 SGD schedule을 쓰는 흐름이다.</td><td>optimizer state/learning dynamics가 달라짐.</td><td>training loop 실행</td></tr><tr><td>Cell 56 convert</td><td><code>model_PTS = torch.ao.quantization.convert(model_PTS, inplace=True)</code></td><td>prepare+calibration 이후 observer 정보를 실제 quantized op로 변환한다.</td><td>prepare만 한 모델은 observer만 있고 최종 quantized model이 아니다.</td><td>module type에 quantized layer가 생겼는지 확인</td></tr><tr><td>Cell 58 fuse</td><td><code>model_QAT.fuse_model()</code></td><td>QAT 전 Conv/BN/ReLU fusion으로 quantization-friendly graph를 만든다.</td><td>fusion 누락 시 backend 최적화와 quantization 품질이 떨어질 수 있다.</td><td>fused module 확인</td></tr><tr><td>Cell 58 QAT convert</td><td><code>model_QAT = quantization.convert(model_QAT.eval())</code></td><td>학습된 fake-quant model을 실제 quantized model로 바꾼다.</td><td>fake quant 상태로만 남아 실제 INT8 inference가 아니다.</td><td>quantized module type 확인</td></tr></tbody></table></div>
+<h2 id="3-pruning-실습-노트">3. Pruning 실습 노트</h2>
+<h3 id="3-1-핵심-직관">3.1 핵심 직관</h3>
+<p><strong>Pruning은 모델 안의 덜 중요한 연결을 지워서 가볍게 만드는 기술</strong>이다.</p>
+<p>다만 중요한 구분이 있다.</p>
+<ul><li><strong>Unstructured pruning</strong>: 개별 weight를 0으로 만든다. 숫자상 sparsity는 생기지만 일반 GPU/CPU에서 자동으로 빨라지지 않을 수 있다.</li><li><strong>Structured pruning</strong>: channel/filter 단위로 구조 자체를 줄인다. 실제 latency 개선 가능성이 더 크지만 모델 graph dependency를 잘 처리해야 한다.</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Dense Model] --&gt; B{Pruning Type}
+    B --&gt; C[Unstructured\nweight-level zero mask]
+    B --&gt; D[Structured\nchannel/filter removal]
+    C --&gt; E[Higher sparsity\nMay need sparse kernels]
+    D --&gt; F[Smaller architecture\nMore likely real speedup]"><div class="mermaid">flowchart LR
+    A[Dense Model] --&gt; B{Pruning Type}
+    B --&gt; C[Unstructured\nweight-level zero mask]
+    B --&gt; D[Structured\nchannel/filter removal]
+    C --&gt; E[Higher sparsity\nMay need sparse kernels]
+    D --&gt; F[Smaller architecture\nMore likely real speedup]</div></div>
+<h3 id="3-2-pytorch-pruning의-중요한-내부-구조">3.2 PyTorch pruning의 중요한 내부 구조</h3>
+<p>PyTorch pruning은 weight를 바로 삭제하지 않는다.</p>
+<ul><li>원래 weight는 <code>weight_orig</code>로 보관한다.</li><li>0/1 mask는 <code>weight_mask</code> buffer로 둔다.</li><li>실제 forward 직전에 <code>weight = weight_orig * weight_mask</code>를 만든다.</li><li><code>prune.remove()</code>를 해야 mask 적용 결과가 실제 parameter로 고정된다.</li></ul>
+<p>이 구조를 모르면 “pruning 했는데 왜 parameter 수가 안 줄지?” 같은 착각을 하게 된다. Unstructured pruning은 대부분 <strong>논리적으로 0 처리</strong>이고, structured pruning은 torch-pruning처럼 dependency graph를 통해 실제 구조를 줄인다.</p>
+<h3 id="3-3-pruning-빈칸-정답과-코드-흐름-해설">3.3 Pruning 빈칸 정답과 코드 흐름 해설</h3>
+<div class="table-wrap"><table><thead><tr><th>위치</th><th>정답</th><th>코드 흐름상 이유</th><th>틀리면 깨지는 것</th><th>검증</th></tr></thead><tbody><tr><td>Cell 8 LeNet fc1</td><td><code>self.fc1 = nn.Linear(16 * 5 * 5, 120)</code></td><td>LeNet conv/pool 흐름 후 feature map이 <code>16x5x5</code>가 된다.</td><td>flatten size mismatch.</td><td>forward에서 <code>x.view</code> 후 shape 확인</td></tr><tr><td>Cell 14 random pruning</td><td><code>prune.random_unstructured(module, name=&quot;weight&quot;, amount=0.3)</code></td><td>conv1 weight의 30%를 random mask 처리한다.</td><td>함수명 오류 또는 mask 미생성.</td><td><code>module.named_buffers()</code>에 <code>weight_mask</code></td></tr><tr><td>Cell 25 bias pruning</td><td><code>name=&quot;bias&quot;</code></td><td>앞에서는 weight였고 이번에는 bias 3개를 L1 기준 pruning한다.</td><td>weight를 또 pruning하면 bias 실습이 아니다.</td><td><code>bias_mask</code> 확인</td></tr><tr><td>Cell 37 remove</td><td><code>prune.remove(module, &#39;weight&#39;)</code></td><td><code>weight_orig + weight_mask</code> 재파라미터화를 제거하고 <code>weight</code>로 고정한다.</td><td>mask/hook이 계속 남는다.</td><td><code>named_buffers()</code>에서 <code>weight_mask</code> 제거 확인</td></tr><tr><td>Cell 40 Conv2d</td><td><code>prune.l1_unstructured(module, name=&#39;weight&#39;, amount=0.2)</code></td><td>모든 Conv2d weight의 20%를 L1 작은 순으로 제거한다.</td><td>layer별 sparsity 의도와 다름.</td><td>각 conv weight 0 비율 확인</td></tr><tr><td>Cell 40 Linear</td><td><code>prune.l1_unstructured(module, name=&#39;weight&#39;, amount=0.4)</code></td><td>모든 Linear weight의 40%를 제거한다.</td><td>FC pruning 비율이 틀어진다.</td><td>각 fc weight 0 비율 확인</td></tr><tr><td>Cell 43 global</td><td><code>prune.global_unstructured(..., amount=0.2)</code></td><td>layer별 20%가 아니라 전체 parameter pool에서 L1 작은 20%를 제거한다.</td><td>global sparsity가 의도와 다름.</td><td>global sparsity 약 20%</td></tr><tr><td>Cell 50 model</td><td><code>model = resnet18(pretrained=True).eval()</code></td><td>torchvision ResNet18 pretrained 모델을 가져와 구조 pruning 실습을 한다.</td><td>model undefined 또는 eval 누락.</td><td><code>model.training == False</code></td></tr><tr><td>Cell 50 input size</td><td><code>torch.randn(1, 3, 224, 224)</code></td><td>ImageNet ResNet18 기본 입력 크기/채널이다.</td><td>DependencyGraph build 실패 또는 shape mismatch.</td><td>DG 생성 성공</td></tr><tr><td>Cell 52 param count</td><td><code>sum(p.numel() for p in model.parameters())</code></td><td>모든 parameter element 수를 합산한다.</td><td>tensor object 합산 오류.</td><td>정수 parameter count 출력</td></tr><tr><td>Cell 52 conv target</td><td><code>model.conv1</code></td><td>첫 conv layer의 output channel pruning group을 얻는다.</td><td>잘못된 layer면 의존 관계가 달라진다.</td><td><code>group.details()</code> 확인</td></tr><tr><td>Cell 55 dummy input</td><td><code>torch.randn(1, 3, 224, 224)</code></td><td>ResNet18 inference 비교용 동일 dummy input.</td><td>input shape mismatch.</td><td>forward 성공</td></tr><tr><td>Cell 55 prune group</td><td><code>group.prune()</code></td><td>DependencyGraph가 계산한 연결 layer까지 함께 pruning 실행.</td><td>구조가 실제로 줄지 않는다.</td><td>parameter count / model structure 확인</td></tr><tr><td>Cell 55 max memory</td><td><code>torch.cuda.max_memory_allocated()</code></td><td>CUDA peak allocated memory 측정 함수.</td><td>memory 비교 불가.</td><td>MB 값 출력</td></tr><tr><td>Cell 55 pure model</td><td><code>pure_model = resnet18(pretrained=True).eval().cuda()</code></td><td>pruning 전 baseline 모델과 비교한다.</td><td>비교 기준이 사라짐.</td><td>pure/pruned inference time 비교</td></tr><tr><td>Cell 55 pure memory</td><td><code>torch.cuda.max_memory_allocated()</code></td><td>baseline peak memory 측정.</td><td>pruned와 같은 metric 비교 불가.</td><td>MB 값 출력</td></tr></tbody></table></div>
+<h2 id="4-knowledge-distillation-실습-노트">4. Knowledge Distillation 실습 노트</h2>
+<h3 id="4-1-핵심-직관">4.1 핵심 직관</h3>
+<p><strong>Knowledge Distillation은 큰 모델의 “정답만”이 아니라 “헷갈림의 패턴”까지 작은 모델에게 가르치는 방식</strong>이다.</p>
+<p>예를 들어 Teacher가 어떤 이미지를 보고 “고양이 70%, 개 25%, 여우 5%”라고 판단했다면, hard label <code>고양이</code>보다 훨씬 많은 정보가 들어 있다. Student는 이 soft label을 보고 class 간 유사성까지 배운다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    X[Input image] --&gt; T[Teacher: MobileNetV2]
+    X --&gt; S[Student: LeNet]
+    T --&gt; TL[Soft labels]
+    S --&gt; SL[Student logits]
+    SL --&gt; L1[Cross Entropy with hard label]
+    SL --&gt; L2[KL Divergence with Teacher soft label]
+    TL --&gt; L2
+    L1 --&gt; L[Final KD Loss]
+    L2 --&gt; L
+    L --&gt; U[Update Student only]"><div class="mermaid">flowchart TD
+    X[Input image] --&gt; T[Teacher: MobileNetV2]
+    X --&gt; S[Student: LeNet]
+    T --&gt; TL[Soft labels]
+    S --&gt; SL[Student logits]
+    SL --&gt; L1[Cross Entropy with hard label]
+    SL --&gt; L2[KL Divergence with Teacher soft label]
+    TL --&gt; L2
+    L1 --&gt; L[Final KD Loss]
+    L2 --&gt; L
+    L --&gt; U[Update Student only]</div></div>
+<h3 id="4-2-temperature와-alpha">4.2 Temperature와 alpha</h3>
+<ul><li><strong>Temperature</strong>: Teacher output을 부드럽게 만든다. 값이 커질수록 class 간 상대 정보가 더 보인다.</li><li><strong>alpha</strong>: distillation loss와 hard-label CE loss의 비율이다.</li><li>실습에서는 Teacher는 frozen 상태이고, Student만 update된다.</li></ul>
+<h3 id="4-3-voice-bixby-tv-관점">4.3 Voice/Bixby/TV 관점</h3>
+<p>KD는 On-device command classifier에 특히 실용적이다.</p>
+<ul><li>Cloud LLM/VLM 또는 큰 NLU model이 teacher가 된다.</li><li>On-device 작은 model은 command-or-not, domain routing, fallback trigger 같은 빠른 판단을 맡는다.</li><li>중요한 것은 “Teacher의 출력만 베끼기”가 아니라 실제 product metric, false accept/false reject, privacy boundary, fallback owner까지 같이 설계하는 것이다.</li></ul>
+<h3 id="4-4-knowledge-distillation-빈칸-정답과-코드-흐름-해설">4.4 Knowledge Distillation 빈칸 정답과 코드 흐름 해설</h3>
+<div class="table-wrap"><table><thead><tr><th>위치</th><th>정답</th><th>코드 흐름상 이유</th><th>틀리면 깨지는 것</th><th>검증</th></tr></thead><tbody><tr><td>Cell 12 padding</td><td><code>padding = (kernel_size - 1) // 2</code></td><td>odd kernel에서 spatial size를 유지하는 same-padding 계산이다.</td><td>feature map size가 예상과 달라진다.</td><td>layer output H/W 확인</td></tr><tr><td>Cell 12 Conv2d args</td><td><code>in_planes</code>, <code>out_planes</code>, <code>kernel_size</code>, <code>stride</code>, <code>padding</code></td><td><code>__init__</code> 입력 인자를 그대로 Conv2d에 연결하는 wrapper block이다.</td><td>channel mismatch 또는 shape mismatch.</td><td><code>ConvBNReLU(3,32)</code> forward</td></tr><tr><td>Cell 14 hidden_dim</td><td><code>hidden_dim = int(round(inp * expand_ratio))</code></td><td>MobileNetV2 inverted residual은 입력 채널을 expand_ratio만큼 확장한다.</td><td>expansion 구조가 무너진다.</td><td>block 내부 conv channel 확인</td></tr><tr><td>Cell 16 first stride</td><td><code>stride=1</code></td><td>CIFAR-10은 32x32라 초반 downsampling을 줄인다.</td><td>너무 빨리 spatial 정보가 줄어 성능 저하.</td><td>feature map size 추적</td></tr><tr><td>Cell 16 classifier</td><td><code>nn.Linear(self.last_channel, num_classes)</code></td><td>CIFAR-10 class 수가 <code>num_classes=10</code>으로 전달된다.</td><td>output class mismatch.</td><td>output shape <code>[B,10]</code></td></tr><tr><td>Cell 18 teacher init</td><td><code>teacher_model = MobileNetV2()</code></td><td>저장된 <code>teacher_model.pt</code> state_dict와 같은 architecture가 필요하다.</td><td>state_dict load mismatch.</td><td><code>load_state_dict</code> 성공</td></tr><tr><td>Cell 18 teacher params</td><td><code>for param in teacher_model.parameters():</code></td><td>Teacher는 학습 중 고정해야 한다.</td><td>teacher까지 update되어 기준이 흔들린다.</td><td><code>requires_grad</code> 확인</td></tr><tr><td>Cell 18 freeze</td><td><code>param.requires_grad = False</code></td><td>Teacher gradient/update 방지.</td><td>memory 낭비와 teacher drift.</td><td>no grad 확인</td></tr><tr><td>Cell 24 students</td><td><code>student_model_distill = LeNet().cuda()</code> / <code>student_model_alone = LeNet().cuda()</code></td><td>KD 적용/미적용을 공정 비교하려면 별도 Student가 필요하다.</td><td>같은 모델 공유 시 비교 불가.</td><td>parameter id 다름</td></tr><tr><td>Cell 27 CE</td><td><code>self.criterion = nn.CrossEntropyLoss()</code></td><td>hard label용 standard classification loss.</td><td>label format 불일치.</td><td>loss scalar</td></tr><tr><td>Cell 27 KL</td><td><code>self.kd_loss = nn.KLDivLoss(reduction=&#39;batchmean&#39;)</code></td><td>Student log-prob와 Teacher prob 분포 차이를 계산한다.</td><td>KD loss 의미가 틀어진다.</td><td>loss finite 확인</td></tr><tr><td>Cell 27 soft label</td><td><code>torch.softmax(teacher_outputs / self.temperature, dim=1)</code></td><td>Teacher logits를 probability distribution으로 만든다.</td><td>KL target이 distribution이 아니다.</td><td>row sum이 1인지 확인</td></tr><tr><td>Cell 27 student logits</td><td><code>torch.log_softmax(student_outputs / self.temperature, dim=1)</code></td><td>KLDivLoss input은 log-prob가 필요하다.</td><td>KL 계산 scale/의미 오류.</td><td><code>exp().sum(dim=1)</code> ≈ 1</td></tr><tr><td>Cell 33 train mode</td><td><code>model.train()</code></td><td>dropout/batchnorm 등을 학습 모드로 둔다.</td><td>학습 dynamics가 eval 상태가 된다.</td><td><code>model.training</code></td></tr><tr><td>Cell 33 KD loss call</td><td><code>loss = criterion(student_outputs, teacher_outputs, labels)</code></td><td><code>DistillationLoss.forward(student_outputs, teacher_outputs, labels)</code> signature와 일치한다.</td><td>argument 순서가 틀리면 KL/CE 계산 오류.</td><td>one batch loss 계산</td></tr><tr><td>Cell 33 standalone loss</td><td><code>loss = criterion(student_outputs, labels)</code></td><td>standard CE는 <code>(logits, labels)</code>만 받는다.</td><td>인자 수/type 오류.</td><td>one batch loss 계산</td></tr><tr><td>Cell 33 correct sum</td><td><code>(predicted == labels).sum().item()</code></td><td>맞춘 sample 수를 누적한다.</td><td>accuracy 계산 불가.</td><td>correct 증가 확인</td></tr><tr><td>Cell 35 eval mode</td><td><code>model.eval()</code></td><td>평가 시 dropout/batchnorm을 고정한다.</td><td>validation accuracy 흔들림.</td><td><code>model.training == False</code></td></tr><tr><td>Cell 35 forward</td><td><code>outputs = model(images)</code></td><td>validation images를 Student에 넣어 예측한다.</td><td>NameError 또는 잘못된 tensor.</td><td>output shape <code>[B,10]</code></td></tr><tr><td>Cell 37 distill eval</td><td><code>evaluate(student_model_distill, valid_loader)</code></td><td>KD 학습된 Student의 최종 accuracy.</td><td>잘못된 모델 평가.</td><td>accuracy 출력</td></tr><tr><td>Cell 37 standalone eval</td><td><code>evaluate(student_model_alone, valid_loader)</code></td><td>Teacher 없이 학습한 Student와 비교.</td><td>비교 기준 없음.</td><td>두 accuracy 비교</td></tr></tbody></table></div>
+<h2 id="5-weight-decomposition-실습-노트">5. Weight Decomposition 실습 노트</h2>
+<h3 id="5-1-핵심-직관">5.1 핵심 직관</h3>
+<p><strong>Weight Decomposition은 큰 weight matrix를 더 작은 factor들의 조합으로 근사하는 기술</strong>이다.</p>
+<p>큰 테이블 하나를 그대로 들고 다니는 대신, 몇 개의 작은 규칙/부품으로 다시 조립하는 방식이다. 정확히 복원하지 못할 수 있으므로 reconstruction error가 생기지만, parameter 수와 연산량을 줄일 수 있다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    W[FC weight\n128 x 3136] --&gt; CP[CP Decomposition\nrank=10]
+    CP --&gt; F1[Factor A]
+    CP --&gt; F2[Factor B]
+    F1 --&gt; R[Reconstruct approx W]
+    F2 --&gt; R
+    R --&gt; MSE[Compare MSE]
+    R --&gt; INF[Inference with reconstructed weight]"><div class="mermaid">flowchart LR
+    W[FC weight\n128 x 3136] --&gt; CP[CP Decomposition\nrank=10]
+    CP --&gt; F1[Factor A]
+    CP --&gt; F2[Factor B]
+    F1 --&gt; R[Reconstruct approx W]
+    F2 --&gt; R
+    R --&gt; MSE[Compare MSE]
+    R --&gt; INF[Inference with reconstructed weight]</div></div>
+<h3 id="5-2-중요한-현실-감각">5.2 중요한 현실 감각</h3>
+<p>이 실습은 “decomposition이 항상 빠르다”를 보장하는 실습이 아니다. 실제 제품에서는 다음이 중요하다.</p>
+<ul><li>factorized form 그대로 연산하는가, 매번 reconstructed weight를 만들어 쓰는가?</li><li>CPU/GPU/NPU backend가 해당 연산을 잘 최적화하는가?</li><li>rank를 낮추면 parameter는 줄지만 accuracy가 얼마나 떨어지는가?</li><li>FC layer가 병목인지, Conv/Attention/KV-cache가 병목인지 먼저 확인해야 한다.</li></ul>
+<h3 id="5-3-weight-decomposition-빈칸-정답과-코드-흐름-해설">5.3 Weight Decomposition 빈칸 정답과 코드 흐름 해설</h3>
+<div class="table-wrap"><table><thead><tr><th>위치</th><th>정답</th><th>코드 흐름상 이유</th><th>틀리면 깨지는 것</th><th>검증</th></tr></thead><tbody><tr><td>Cell 9 fc2</td><td><code>self.fc2 = nn.Linear(128, 10)</code></td><td>MNIST는 10-class이고 <code>fc1</code> 출력은 128이다.</td><td>output class mismatch.</td><td>output shape <code>[B,10]</code></td></tr><tr><td>Cell 15 train mode</td><td><code>model.train()</code></td><td>optimizer update를 위한 학습 모드.</td><td>dropout/bn 있는 모델이면 학습 동작 오류.</td><td><code>model.training</code></td></tr><tr><td>Cell 15 return train</td><td><code>return accuracy</code></td><td>caller가 train accuracy를 출력한다.</td><td><code>None</code> formatting error.</td><td>print formatting 성공</td></tr><tr><td>Cell 15 eval mode</td><td><code>model.eval()</code></td><td>validation은 gradient/update 없이 평가.</td><td>평가 결과 흔들림.</td><td><code>model.training == False</code></td></tr><tr><td>Cell 15 return val</td><td><code>return accuracy</code></td><td>caller가 validation accuracy를 출력한다.</td><td><code>None</code> formatting error.</td><td>print formatting 성공</td></tr><tr><td>Cell 18 train call</td><td><code>train_accuracy = train(model, device, train_loader, optimizer, criterion)</code></td><td>앞에서 정의한 train 함수 signature와 일치한다.</td><td>NameError/인자 불일치.</td><td>epoch 출력</td></tr><tr><td>Cell 18 val call</td><td><code>val_accuracy = validate(model, device, test_loader, criterion)</code></td><td>validation 함수 signature와 일치한다.</td><td>NameError/인자 불일치.</td><td>epoch 출력</td></tr><tr><td>Cell 20 batch</td><td><code>data, target = next(iter(test_loader))</code></td><td>test_loader의 첫 batch를 꺼내 inference time을 잰다.</td><td>iterator가 아니면 TypeError.</td><td><code>data.shape</code> 확인</td></tr><tr><td>Cell 25 parafac</td><td><code>factors = parafac(pure_weights, rank=rank)</code></td><td>blank 자체는 함수명 <code>parafac</code>을 요구한다. 다만 코드 내부의 <code>weights = model.fc1.weight.data</code>가 unused라서 더 깨끗한 구현은 <code>parafac(weights, rank=rank)</code>이다.</td><td>factors 미생성.</td><td><code>factors.factors</code> shape 확인</td></tr><tr><td>Cell 25 return recon</td><td><code>return reconstructed_weights</code></td><td>이후 MSE와 F.linear에 사용한다.</td><td><code>None</code> 반환으로 연산 실패.</td><td>tensor shape <code>[128,3136]</code></td></tr><tr><td>Cell 27 decompose call</td><td><code>factors = cp_decompose_fc1_weights(model, rank)</code></td><td>wrapper 함수로 fc1 weight decomposition 수행.</td><td>function call 실패.</td><td>factors 출력</td></tr><tr><td>Cell 27 reconstruct call</td><td><code>reconstructed_weights = reconstruct_weights_from_cp(factors)</code></td><td>factor에서 근사 weight를 복원한다.</td><td>MSE 계산 불가.</td><td>MSE scalar 출력</td></tr><tr><td>Cell 29 new weight check</td><td><code>if self.new_weights is not None:</code></td><td>생성자에서 저장한 <code>new_weights</code> 존재 여부를 본다.</td><td>항상 기존 fc1을 쓰거나 AttributeError.</td><td>decomposition 적용 branch 확인</td></tr></tbody></table></div>
+<h2 id="6-네-기법-비교-무엇을-언제-쓸-것인가">6. 네 기법 비교: 무엇을 언제 쓸 것인가</h2>
+<div class="table-wrap"><table><thead><tr><th>기법</th><th>가장 좋은 사용처</th><th>장점</th><th>위험</th><th>Product 판단 기준</th></tr></thead><tbody><tr><td>Quantization</td><td>on-device inference, CPU/NPU INT8 path</td><td>모델 크기/latency/memory 절감</td><td>accuracy drop, backend 미지원 시 속도 이득 없음</td><td>INT8 kernel이 실제 target device에서 빠른가?</td></tr><tr><td>Pruning</td><td>over-parameterized CNN/MLP</td><td>불필요 weight/channel 제거</td><td>unstructured는 실제 속도 개선이 약할 수 있음</td><td>structured pruning으로 실제 graph가 줄었는가?</td></tr><tr><td>Knowledge Distillation</td><td>큰 cloud model -&gt; 작은 edge model</td><td>작은 모델 accuracy 개선</td><td>teacher bias/오류도 전이</td><td>teacher output 품질과 student metric이 검증됐는가?</td></tr><tr><td>Weight Decomposition</td><td>큰 FC/embedding/projection matrix</td><td>parameter 수 감소 가능</td><td>rank 선택 실패 시 accuracy 하락</td><td>병목 layer가 정말 decomposition 대상인가?</td></tr></tbody></table></div>
+<h2 id="7-part-leader-체크포인트">7. Part Leader 체크포인트</h2>
+<p>On-device AI 실습을 단순히 “압축 알고리즘 4개”로 보면 부족하다. 실제 제품 판단은 아래 질문으로 해야 한다.</p>
+<ul><li>이 모델은 <strong>on-device</strong>로 돌릴 이유가 있는가? privacy, offline, latency, cost 중 무엇 때문인가?</li><li>target TV/mobile SoC에서 INT8/structured sparse/factorized 연산을 실제로 빠르게 실행하는가?</li><li>accuracy drop은 offline metric에서만 허용 가능한가, 아니면 user-visible failure가 되는가?</li><li>fallback owner는 누구인가? on-device small model이 틀리면 cloud로 넘길지, rule로 막을지, 사용자에게 재질문할지 정해야 한다.</li><li>monitoring은 무엇을 볼 것인가? false accept, false reject, latency P95/P99, memory spike, model confidence drift, data drift를 봐야 한다.</li><li>rollout은 어떻게 할 것인가? canary, A/B test, rollback 가능한 model package/versioning이 필요하다.</li></ul>
+<h2 id="8-teach-back-summary">8. Teach-back summary</h2>
+<p>누가 물어보면 이렇게 설명하면 된다.</p>
+<blockquote><p>On-device AI는 “작은 모델 만들기”가 아니라 “작은 기기에서 쓸 수 있는 품질-속도-메모리-전력-프라이버시 균형점을 찾는 일”이다. Quantization은 숫자 눈금을 줄이고, Pruning은 약한 연결을 자르고, Knowledge Distillation은 큰 모델의 판단 감각을 작은 모델에 가르치고, Weight Decomposition은 큰 weight를 작은 factor들로 근사한다. 하지만 실제 제품에서는 accuracy보다 더 중요한 질문이 있다. 정말 target device에서 빨라지는가, 틀렸을 때 fallback은 있는가, 그리고 배포 후 regression을 볼 수 있는가다.</p></blockquote>
+<h2 id="9-실습-수행-시-빠른-검증-루틴">9. 실습 수행 시 빠른 검증 루틴</h2>
+<pre><code class="language-python"># 1. shape 검증
+images, labels = next(iter(test_loader))
+outputs = model(images.to(device))
+print(outputs.shape)  # [B, 10]이어야 함
+
+# 2. parameter/device 검증
+print(next(model.parameters()).device)
+
+# 3. quantization 범위 검증
+print(X_quant.min(), X_quant.max())  # -128~127 또는 -127~127 근처
+
+# 4. pruning mask 검증
+print(dict(module.named_buffers()).keys())
+
+# 5. KD probability 검증
+probs = torch.softmax(teacher_outputs / temperature, dim=1)
+print(probs.sum(dim=1)[:5])  # 1 근처
+
+# 6. decomposition 복원 shape 검증
+print(reconstructed_weights.shape)  # model.fc1.weight.shape와 동일해야 함</code></pre>
+<h2 id="10-주의해야-할-코드-이슈">10. 주의해야 할 코드 이슈</h2>
+<ol><li><code>torch.randint(-10, 100, ...)</code>에서 <code>100</code>은 exclusive다. 100 포함이 필요하면 <code>101</code>을 써야 한다.</li><li><code>ResNet18_QuantizedWeights</code>는 enum class 자체보다 <code>ResNet18_QuantizedWeights.DEFAULT</code>를 쓰는 것이 안전하다.</li><li><code>resnet18(pretrained=True)</code>는 최신 torchvision에서는 deprecated path일 수 있다. 실습 코드 흐름상 답은 맞지만, 새 코드에서는 <code>weights=ResNet18_Weights.DEFAULT</code> 계열을 쓰는 편이 낫다.</li><li><code>Weight Decomposition</code>의 <code>cp_decompose_fc1_weights()</code>는 내부에서 <code>weights = model.fc1.weight.data</code>를 만들고도 blank가 <code>parafac(pure_weights, rank=rank)</code> 형태라 <code>weights</code>가 unused다. 실습 정답은 <code>parafac</code>이지만, 실제 코드 품질 관점에서는 <code>parafac(weights, rank=rank)</code>가 더 자연스럽다.</li><li>Quantized weight를 model parameter에 그대로 넣는 실습은 “실제 deployment INT8 kernel”이라기보다 quantization effect를 이해하기 위한 모사에 가깝다. 제품에서는 runtime/backend 변환까지 봐야 한다.</li></ol>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../aifoundation-02-practice-analysis-1ukg2v/">Previous<br><strong>AIFoundation-02 실습 분석 — CNN, RNN, Transformer Attention, Transformer Inference</strong></a><a class="nav-link" href="../aifoundation-01-data-basics-and-applications-notes-jlza1s/">Next<br><strong>AIFoundation-01 - 데이터 기본 및 응용 강의 노트</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: currentTheme() === 'dark' ? 'dark' : 'default'
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety report - YSDA Publisher Smoke Test</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:8px 0}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:12px 0}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{height:auto;max-width:100%}.mermaid-render-error{text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">YSDA Publisher Smoke Test</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="categories/index.html">Categories</a>
+    <a href="safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="index-layout">
+  <header class="index-hero compact">
+    <p class="eyebrow">Safety gate</p>
+    <h1>Safety report</h1>
+    <p>Generated 2026-05-19 12:19:30 UTC from .scratch/real-notes-public-safe</p>
+    <div class="summary">
+      <span>6 exported</span>
+      <span>0 skipped</span>
+      <span>0 blocked</span>
+      <span>5 diagnostics</span>
+    </div>
+  </header>
+  <section class="tools"><a href="index.html">Back to home</a></section>
+  <section class="section">
+    <h2>Publish gate</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>Source</th><th>Reason</th></tr></thead>
+        <tbody><tr><td colspan="3">All scanned notes passed the safety gate.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Rendered-note diagnostics</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Severity</th><th>Page</th><th>Type</th><th>Message</th></tr></thead>
+        <tbody><tr>
+    <td>info</td>
+    <td>AIFoundation 01 Data Practice Study Notes</td>
+    <td>publish-warning</td>
+    <td>Local image references must be bundled: Pasted image 20260513150142.png, Pasted image 20260513150226.png, Pasted image 20260513155316.png, Pasted image 20260513162714.png</td>
+  </tr>
+<tr>
+    <td>warning</td>
+    <td>AIFoundation 01 Data Practice Study Notes</td>
+    <td>unresolved-image-embed</td>
+    <td>Image asset not found: Pasted image 20260513150142.png</td>
+  </tr>
+<tr>
+    <td>warning</td>
+    <td>AIFoundation 01 Data Practice Study Notes</td>
+    <td>unresolved-image-embed</td>
+    <td>Image asset not found: Pasted image 20260513150226.png</td>
+  </tr>
+<tr>
+    <td>warning</td>
+    <td>AIFoundation 01 Data Practice Study Notes</td>
+    <td>unresolved-image-embed</td>
+    <td>Image asset not found: Pasted image 20260513155316.png</td>
+  </tr>
+<tr>
+    <td>warning</td>
+    <td>AIFoundation 01 Data Practice Study Notes</td>
+    <td>unresolved-image-embed</td>
+    <td>Image asset not found: Pasted image 20260513162714.png</td>
+  </tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

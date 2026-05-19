@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Specialist Day 2 - 심층 신경망 v2 - YSDA Publisher Smoke Test</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:8px 0}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:12px 0}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{height:auto;max-width:100%}.mermaid-render-error{text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher Smoke Test</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">.scratch/real-notes-public-safe/AI_Specialist_Day2_Deep_Neural_Networks_Study_Notes_v2.md</p>
+    <h1>AI Specialist Day 2 - 심층 신경망 v2</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 12:19:30 UTC</span>
+      <span>Updated 2026-05-18 13:17:29 UTC</span>
+      <span>27 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/uncategorized.html">Uncategorized</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#0-오늘-강의-전체를-한-장면으로-보면">0. 오늘 강의 전체를 한 장면으로 보면</a></li><li class="toc-item toc-l2"><a href="#1-ai-history-연도-암기가-아니라-왜-ai는-뜨고-꺼졌나-를-보는-파트">1. AI History - 연도 암기가 아니라 “왜 AI는 뜨고 꺼졌나”를 보는 파트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#지루하지-않게-비유하면">지루하지 않게 비유하면</a></li><li class="toc-item toc-l3"><a href="#여기서-진짜-배울-점">여기서 진짜 배울 점</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-part-leader-관점">Voice Interaction Part Leader 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#2-perceptron-인공지능-세계의-문지기-아저씨">2. Perceptron - 인공지능 세계의 “문지기 아저씨”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-2">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#그림식-비유">그림식 비유</a></li><li class="toc-item toc-l3"><a href="#voice-예시">Voice 예시</a></li><li class="toc-item toc-l3"><a href="#왜-알아야-하나">왜 알아야 하나?</a></li><li class="toc-item toc-l3"><a href="#흔한-오해">흔한 오해</a></li></ol></li><li class="toc-item toc-l2"><a href="#3-activation-function-판단-신호를-다음-층으로-넘길지-정하는-스위치">3. Activation Function - 판단 신호를 다음 층으로 넘길지 정하는 “스위치”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-3">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유">비유</a></li><li class="toc-item toc-l3"><a href="#왜-알아야-하나-2">왜 알아야 하나?</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-xor와-mlp-문지기-한-명으로-안-되면-팀을-꾸려라">4. XOR와 MLP - “문지기 한 명으로 안 되면 팀을 꾸려라”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-4">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#xor가-왜-나오나">XOR가 왜 나오나?</a></li><li class="toc-item toc-l3"><a href="#재미있는-비유">재미있는 비유</a></li><li class="toc-item toc-l3"><a href="#dnn으로-확장">DNN으로 확장</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-연결">Voice Interaction 연결</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-regression과-classification-숫자를-맞히는가-종류를-맞히는가">5. Regression과 Classification - “숫자를 맞히는가, 종류를 맞히는가”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-5">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유-2">비유</a></li><li class="toc-item toc-l3"><a href="#voice-예시-2">Voice 예시</a></li><li class="toc-item toc-l3"><a href="#softmax는-무엇인가">Softmax는 무엇인가?</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-loss-gradient-descent-backpropagation-ai가-혼나는-방식">6. Loss, Gradient Descent, Backpropagation - AI가 혼나는 방식</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-6">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#재미있는-비유-요리사-훈련">재미있는 비유: 요리사 훈련</a></li><li class="toc-item toc-l3"><a href="#산-내려가기-비유">산 내려가기 비유</a></li><li class="toc-item toc-l3"><a href="#backpropagation은-무엇인가">Backpropagation은 무엇인가?</a></li><li class="toc-item toc-l3"><a href="#sgd-stochastic-gradient-descent">SGD = Stochastic Gradient Descent</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-연결-2">Voice Interaction 연결</a></li></ol></li><li class="toc-item toc-l2"><a href="#7-cnn-convolutional-neural-network는-돋보기-탐정단">7. CNN - Convolutional Neural Network는 “돋보기 탐정단”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-7">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#cnn을-한-장면으로-보면">CNN을 한 장면으로 보면</a></li><li class="toc-item toc-l3"><a href="#convolution-도장-찍으면서-훑기">Convolution = 도장 찍으면서 훑기</a></li><li class="toc-item toc-l3"><a href="#feature-map-보물지도">Feature Map = 보물지도</a></li><li class="toc-item toc-l3"><a href="#pooling-중요한-단서만-남기는-요약">Pooling = 중요한 단서만 남기는 요약</a></li><li class="toc-item toc-l3"><a href="#왜-mlp보다-cnn이-이미지에-강한가">왜 MLP보다 CNN이 이미지에 강한가?</a></li><li class="toc-item toc-l3"><a href="#cnn-발전사-건축-양식-변화로-보기">CNN 발전사: 건축 양식 변화로 보기</a></li><li class="toc-item toc-l3"><a href="#voice-bixby에서-cnn을-왜-알아야-하나">Voice/Bixby에서 CNN을 왜 알아야 하나?</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#1-tv-화면-이해">1) TV 화면 이해</a></li><li class="toc-item toc-l4"><a href="#2-음성도-그림처럼-바꿔-볼-수-있다">2) 음성도 그림처럼 바꿔 볼 수 있다</a></li><li class="toc-item toc-l4"><a href="#3-on-device-최적화">3) On-device 최적화</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#8-rnn-순서를-기억하는-받아쓰기-비서">8. RNN - 순서를 기억하는 “받아쓰기 비서”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-8">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유-3">비유</a></li><li class="toc-item toc-l3"><a href="#왜-rnn이-필요했나">왜 RNN이 필요했나?</a></li><li class="toc-item toc-l3"><a href="#rnn의-구조를-그림으로">RNN의 구조를 그림으로</a></li><li class="toc-item toc-l3"><a href="#문제-기억력이-생각보다-나쁘다">문제: 기억력이 생각보다 나쁘다</a></li><li class="toc-item toc-l3"><a href="#lstm-long-short-term-memory">LSTM = Long Short-Term Memory</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-연결-3">Voice Interaction 연결</a></li></ol></li><li class="toc-item toc-l2"><a href="#9-nlp-단어를-ai-세계의-좌표로-바꾸는-일">9. NLP - 단어를 AI 세계의 좌표로 바꾸는 일</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-9">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#가장-큰-문제">가장 큰 문제</a></li><li class="toc-item toc-l3"><a href="#embedding-단어의-주소-만들기">Embedding = 단어의 주소 만들기</a></li><li class="toc-item toc-l3"><a href="#word2vec-glove를-왜-배우나">Word2Vec / GloVe를 왜 배우나?</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-연결-4">Voice Interaction 연결</a></li></ol></li><li class="toc-item toc-l2"><a href="#10-language-model-다음에-올-말을-맞히는-자동완성-괴물">10. Language Model - “다음에 올 말을 맞히는 자동완성 괴물”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-10">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유-4">비유</a></li><li class="toc-item toc-l3"><a href="#왜-중요한가">왜 중요한가?</a></li><li class="toc-item toc-l3"><a href="#중요한-위험">중요한 위험</a></li></ol></li><li class="toc-item toc-l2"><a href="#11-attention-ai의-시선-처리-장치">11. Attention - AI의 “시선 처리 장치”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-11">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유-5">비유</a></li><li class="toc-item toc-l3"><a href="#번역-예시">번역 예시</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-연결-5">Voice Interaction 연결</a></li></ol></li><li class="toc-item toc-l2"><a href="#12-transformer-회의실-벽에-모든-단어를-붙여놓고-관계선을-긋는-전략가">12. Transformer - 회의실 벽에 모든 단어를 붙여놓고 관계선을 긋는 전략가</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-12">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#왜-rnn에서-transformer로-넘어갔나">왜 RNN에서 Transformer로 넘어갔나?</a></li><li class="toc-item toc-l3"><a href="#self-attention">Self-Attention</a></li><li class="toc-item toc-l3"><a href="#encoder-decoder-감각">Encoder / Decoder 감각</a></li><li class="toc-item toc-l3"><a href="#왜-transformer가-지금-ai의-중심인가">왜 Transformer가 지금 AI의 중심인가?</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-연결-6">Voice Interaction 연결</a></li></ol></li><li class="toc-item toc-l2"><a href="#13-pretraining-gpt-bert-일단-세상-공부를-많이-시킨-뒤-회사-업무를-가르친다">13. Pretraining, GPT, BERT - “일단 세상 공부를 많이 시킨 뒤, 회사 업무를 가르친다”</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-13">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유-6">비유</a></li><li class="toc-item toc-l3"><a href="#gpt와-bert를-쉽게-구분하면">GPT와 BERT를 쉽게 구분하면</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-연결-7">Voice Interaction 연결</a></li></ol></li><li class="toc-item toc-l2"><a href="#14-vlm-눈이-달린-언어-모델">14. VLM - 눈이 달린 언어 모델</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-14">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유-7">비유</a></li><li class="toc-item toc-l3"><a href="#clip을-쉽게-이해하면">CLIP을 쉽게 이해하면</a></li><li class="toc-item toc-l3"><a href="#fusion이란">Fusion이란?</a></li><li class="toc-item toc-l3"><a href="#voice-bixby-tv에서-왜-중요한가">Voice/Bixby/TV에서 왜 중요한가?</a></li></ol></li><li class="toc-item toc-l2"><a href="#15-multimodal-ai-귀-눈-입-손을-합치는-방향">15. Multimodal AI - 귀, 눈, 입, 손을 합치는 방향</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-15">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유-8">비유</a></li><li class="toc-item toc-l3"><a href="#voice-interaction의-미래형-그림">Voice Interaction의 미래형 그림</a></li><li class="toc-item toc-l3"><a href="#위험">위험</a></li></ol></li><li class="toc-item toc-l2"><a href="#16-green-ai-모델-경량화-ai-모델-다이어트">16. Green AI / 모델 경량화 - AI 모델 다이어트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-16">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#비유-9">비유</a></li><li class="toc-item toc-l3"><a href="#pruning-가지치기">Pruning = 가지치기</a></li><li class="toc-item toc-l3"><a href="#quantization-숫자-표현-줄이기">Quantization = 숫자 표현 줄이기</a></li><li class="toc-item toc-l3"><a href="#knowledge-distillation-과외-선생님">Knowledge Distillation = 과외 선생님</a></li><li class="toc-item toc-l3"><a href="#왜-voice-제품에서-중요할까">왜 Voice 제품에서 중요할까?</a></li></ol></li><li class="toc-item toc-l2"><a href="#17-오늘-강의의-안-졸리는-암기-카드">17. 오늘 강의의 “안 졸리는 암기 카드”</a></li><li class="toc-item toc-l2"><a href="#18-voice-interaction-part-leader용-핵심-체크리스트">18. Voice Interaction Part Leader용 핵심 체크리스트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#입력-데이터-성격">입력 데이터 성격</a></li><li class="toc-item toc-l3"><a href="#제품-적용성">제품 적용성</a></li><li class="toc-item toc-l3"><a href="#품질과-안전">품질과 안전</a></li><li class="toc-item toc-l3"><a href="#운영과-배포">운영과 배포</a></li></ol></li><li class="toc-item toc-l2"><a href="#19-강의-들을-때-덜-졸리게-만드는-질문법">19. 강의 들을 때 덜 졸리게 만드는 질문법</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#지루한-질문">지루한 질문</a></li><li class="toc-item toc-l3"><a href="#덜-지루한-질문">덜 지루한 질문</a></li></ol></li><li class="toc-item toc-l2"><a href="#20-최종-압축">20. 최종 압축</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h1 id="ai-specialist-day-2-심층-신경망-v2">AI Specialist Day 2 - 심층 신경망 v2</h1>
+<blockquote><p>이 노트는 강의 자료 <code>2일차 강의 - 심층 신경망.pdf</code>를 바탕으로 다시 정리한 버전이다. 목표는 수식 암기가 아니라, <strong>“아, 이게 그런 느낌이구나”</strong> 하고 머리에 남게 만드는 것이다. 공식은 최소화하고, 비유·그림식 설명·Voice Interaction 실무 연결을 우선한다.</p></blockquote>
+<hr>
+<h2 id="0-오늘-강의-전체를-한-장면으로-보면">0. 오늘 강의 전체를 한 장면으로 보면</h2>
+<p>오늘 강의는 사실 “AI 모델 동물원 구경”이다.</p>
+<pre><code class="language-text">입구: AI History
+  ↓
+첫 번째 동물: Perceptron = 문지기 한 명
+  ↓
+진화형: DNN / MLP = 문지기 회사
+  ↓
+이미지 담당: CNN = 돋보기 탐정단
+  ↓
+순서 담당: RNN / LSTM = 기억력 있는 받아쓰기 비서
+  ↓
+언어 담당: Transformer = 회의실 벽에 모든 단어를 붙여놓고 관계선을 긋는 전략가
+  ↓
+멀티모달 담당: VLM = 눈도 있고 말도 알아듣는 AI 비서
+  ↓
+현실 제품 담당: Green AI / 경량화 = 배터리와 비용을 아끼는 다이어트 트레이너</code></pre>
+<p>이 강의에서 외울 것은 모델 이름이 아니라, <strong>각 모델이 어떤 종류의 입력을 잘 다루는가</strong>다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>한 줄 비유</th><th>잘하는 일</th><th>Voice/Bixby 연결</th></tr></thead><tbody><tr><td>Perceptron</td><td>문지기 한 명</td><td>단순 YES/NO 판단</td><td>“이 발화가 명령인가?” 같은 기초 분류 감각</td></tr><tr><td>DNN = Deep Neural Network</td><td>여러 부서가 있는 판단 회사</td><td>복잡한 패턴 조합</td><td>Intent classification, slot filling, ranking</td></tr><tr><td>CNN = Convolutional Neural Network</td><td>돋보기 탐정단</td><td>이미지·공간 패턴 찾기</td><td>TV 화면 이해, 영상 객체 인식, spectrogram 기반 음성 분석</td></tr><tr><td>RNN = Recurrent Neural Network</td><td>기억하는 받아쓰기 비서</td><td>순서가 있는 데이터 처리</td><td>예전 ASR/NLU, 대화 상태 추적, streaming 감각</td></tr><tr><td>LSTM = Long Short-Term Memory</td><td>메모장과 출입문이 있는 비서</td><td>긴 문맥 일부 보존</td><td>긴 발화·대화 맥락 처리의 역사적 기반</td></tr><tr><td>Transformer</td><td>회의실 관계 분석가</td><td>긴 문맥에서 중요한 관계 찾기</td><td>LLM, modern NLU, translation, summarization, agent</td></tr><tr><td>VLM = Vision-Language Model</td><td>눈 달린 언어 모델</td><td>이미지+텍스트 통합 이해</td><td>TV 화면 질의응답, VAC, multimodal assistant</td></tr><tr><td>Green AI</td><td>모델 다이어트 코치</td><td>작고 빠르고 싸게 만들기</td><td>on-device AI, latency, privacy, cost 최적화</td></tr></tbody></table></div>
+<hr>
+<h2 id="1-ai-history-연도-암기가-아니라-왜-ai는-뜨고-꺼졌나-를-보는-파트">1. AI History - 연도 암기가 아니라 “왜 AI는 뜨고 꺼졌나”를 보는 파트</h2>
+<h3 id="한-줄-요약">한 줄 요약</h3>
+<p><strong>AI History는 연표 암기가 아니라, “아이디어만으로는 제품이 안 되고 data + compute + architecture + deployment가 맞아야 한다”는 경고다.</strong></p>
+<h3 id="지루하지-않게-비유하면">지루하지 않게 비유하면</h3>
+<p>AI 역사는 놀이공원 개장 이야기와 비슷하다.</p>
+<pre><code class="language-text">1940~1960년대: &quot;우와, 인공 두뇌 만들 수 있대!&quot;
+  → 놀이공원 설계도는 멋짐
+  → 그런데 전기, 안전장치, 손님, 운영비가 부족함
+
+1970년대: 첫 번째 AI Winter
+  → 놀이공원 문 닫음
+
+1980년대: Backpropagation, MLP 등장
+  → 놀이기구가 조금 제대로 움직이기 시작
+
+1990년대: 두 번째 AI Winter
+  → 여전히 손님 만족도가 낮고 운영비가 큼
+
+2010년대: GPU, big data, CNN 성공
+  → 드디어 놀이공원 대박
+
+2020년대: Transformer, LLM, VLM
+  → 놀이공원이 테마파크 + 호텔 + 쇼핑몰로 확장</code></pre>
+<h3 id="여기서-진짜-배울-점">여기서 진짜 배울 점</h3>
+<p>AI는 “좋은 아이디어”만으로 성공하지 않는다.</p>
+<pre><code class="language-text">AI 성공 조건 = 아이디어 + 데이터 + 컴퓨팅 파워 + 학습 방법 + 제품 통합 + 운영 체계</code></pre>
+<p>예전에도 인공신경망 아이디어는 있었다. 그런데 당시에는 데이터도 부족했고, GPU도 없었고, 모델을 안정적으로 학습시키기 어려웠다. 그래서 기대만큼 결과가 안 나왔다.</p>
+<h3 id="voice-interaction-part-leader-관점">Voice Interaction Part Leader 관점</h3>
+<p>이 파트에서 가져갈 질문은 하나다.</p>
+<blockquote><p>“이 기술이 데모 수준인가, 제품 수준인가?”</p></blockquote>
+<p>예를 들어 새로운 LLM = Large Language Model, VLM = Vision-Language Model 데모가 멋져 보여도 제품에 넣으려면 다음을 봐야 한다.</p>
+<pre><code class="language-text">- 실제 TV/Bixby 사용자의 발화에서 잘 동작하는가?
+- latency가 voice UX를 망치지 않는가?
+- cloud로 보낼 때 privacy 문제가 없는가?
+- hallucination이 발생하면 누가 막는가?
+- 실패 시 fallback은 어디서 처리하는가?
+- 배포 후 monitoring과 rollback 계획이 있는가?</code></pre>
+<p>AI History는 과거 이야기 같지만, 실제로는 <strong>hype에 휩쓸리지 않는 제품 리더의 백신</strong>이다.</p>
+<hr>
+<h2 id="2-perceptron-인공지능-세계의-문지기-아저씨">2. Perceptron - 인공지능 세계의 “문지기 아저씨”</h2>
+<h3 id="한-줄-요약-2">한 줄 요약</h3>
+<p><strong>Perceptron은 여러 입력 신호를 점수화해서 기준을 넘으면 YES, 아니면 NO를 내는 가장 단순한 판단기다.</strong></p>
+<h3 id="그림식-비유">그림식 비유</h3>
+<p>Perceptron은 클럽 입구 문지기다.</p>
+<pre><code class="language-text">[입구 심사대]
+
+손님 정보:
+- 초대장 있음      +5점
+- 복장 적절함      +2점
+- 너무 취함        -4점
+- VIP 친구 있음    +3점
+
+문지기 계산:
+총점이 5점 이상이면 입장
+
+결과:
+총점 6점 → 통과
+총점 2점 → 거절</code></pre>
+<p>AI에서는 손님 정보가 input이고, 각 정보의 중요도가 weight다. 기준점은 threshold 또는 bias라고 보면 된다.</p>
+<pre><code class="language-text">Input  = 판단 재료
+Weight = 각 재료의 중요도
+Bias   = 문지기의 까다로움
+Output = 통과/거절, YES/NO</code></pre>
+<h3 id="voice-예시">Voice 예시</h3>
+<p>사용자가 TV 앞에서 말했다.</p>
+<pre><code class="language-text">&quot;TV 켜줘&quot;</code></pre>
+<p>단순한 Perceptron식 판단은 이렇게 볼 수 있다.</p>
+<pre><code class="language-text">&quot;TV&quot;라는 단어 있음      +3점
+&quot;켜&quot;라는 동작 단어 있음  +4점
+현재 TV 꺼져 있음        +2점
+주변 소음 심함           -2점
+
+총점 7점 → TurnOnTV로 판단</code></pre>
+<p>물론 실제 모델은 이렇게 수동 점수표로만 동작하지 않는다. 하지만 직관은 비슷하다. <strong>여러 신호를 보고 최종 판단을 내린다.</strong></p>
+<h3 id="왜-알아야-하나">왜 알아야 하나?</h3>
+<p>Perceptron은 너무 단순하지만, 현대 AI 모델의 씨앗이다.</p>
+<pre><code class="language-text">Perceptron 하나 = 문지기 한 명
+DNN = 문지기 수천~수억 명이 층층이 일하는 회사</code></pre>
+<p>즉 Perceptron을 이해하면 “신경망이 결국 입력을 받아 점수를 계산하고 판단하는 구조”라는 감각이 생긴다.</p>
+<h3 id="흔한-오해">흔한 오해</h3>
+<p>Perceptron을 생물학적 뇌와 너무 직접 연결해서 이해하면 안 된다. 실제 AI neuron은 사람 뇌세포와 비슷한 “영감”에서 출발했을 뿐, 제품 관점에서는 그냥 <strong>계산 블록</strong>이다.</p>
+<hr>
+<h2 id="3-activation-function-판단-신호를-다음-층으로-넘길지-정하는-스위치">3. Activation Function - 판단 신호를 다음 층으로 넘길지 정하는 “스위치”</h2>
+<h3 id="한-줄-요약-3">한 줄 요약</h3>
+<p><strong>Activation Function은 계산된 점수를 다음 단계로 어떻게 넘길지 정하는 스위치다.</strong></p>
+<h3 id="비유">비유</h3>
+<p>Activation Function은 회사 결재 시스템의 “통과 조건”이다.</p>
+<pre><code class="language-text">점수 낮음 → 반려
+점수 중간 → 애매하게 전달
+점수 높음 → 강하게 승인</code></pre>
+<p>예전 Perceptron의 step function은 너무 딱딱하다.</p>
+<pre><code class="language-text">점수 4.99 → 0
+점수 5.01 → 1</code></pre>
+<p>현실에서는 이렇게 부드러운 판단이 더 자연스럽다.</p>
+<pre><code class="language-text">점수 4.0 → 가능성 낮음
+점수 5.0 → 반반
+점수 8.0 → 가능성 높음</code></pre>
+<p>그래서 sigmoid, ReLU, softmax 같은 activation function이 나온다. 수식은 몰라도 된다. 핵심은 이것이다.</p>
+<blockquote><p>Activation Function이 있어야 여러 층을 쌓았을 때 단순한 직선 계산을 넘어 복잡한 패턴을 표현할 수 있다.</p></blockquote>
+<h3 id="왜-알아야-하나-2">왜 알아야 하나?</h3>
+<p>Activation Function은 모델이 단순 계산기를 넘어 “복잡한 판단기”가 되게 만든다. Voice 제품에서 중요한 것은 activation 이름 암기가 아니라, <strong>모델 출력이 확률처럼 해석될 수 있는지, confidence threshold를 어디에 둘지</strong>다.</p>
+<p>예를 들어 NLU = Natural Language Understanding 모델이 intent confidence를 0.51로 냈다면 자동 실행할지, 사용자에게 되물을지 결정해야 한다.</p>
+<pre><code class="language-text">confidence 0.95 → 바로 실행 가능
+confidence 0.60 → 확인 질문 필요
+confidence 0.30 → fallback 또는 검색으로 전환</code></pre>
+<hr>
+<h2 id="4-xor와-mlp-문지기-한-명으로-안-되면-팀을-꾸려라">4. XOR와 MLP - “문지기 한 명으로 안 되면 팀을 꾸려라”</h2>
+<h3 id="한-줄-요약-4">한 줄 요약</h3>
+<p><strong>MLP = Multi-Layer Perceptron은 단순한 Perceptron 여러 개를 층으로 쌓아, 직선 하나로 나눌 수 없는 복잡한 문제를 해결한다.</strong></p>
+<h3 id="xor가-왜-나오나">XOR가 왜 나오나?</h3>
+<p>강의에서 XOR가 나오면 졸리기 쉽다. 그런데 XOR는 중요한 역할을 한다.</p>
+<p>XOR는 이런 규칙이다.</p>
+<pre><code class="language-text">두 입력이 다르면 1
+두 입력이 같으면 0
+
+0,0 → 0
+0,1 → 1
+1,0 → 1
+1,1 → 0</code></pre>
+<p>이걸 그림으로 보면 1인 점들이 대각선으로 떨어져 있다.</p>
+<pre><code class="language-text">x2
+↑
+1   ●(0,1)=1      ○(1,1)=0
+
+0   ○(0,0)=0      ●(1,0)=1
+    0             1        → x1</code></pre>
+<p>문제는 직선 하나로 ●와 ○를 깔끔하게 나눌 수 없다는 것이다.</p>
+<pre><code class="language-text">직선 하나로는 두 섬을 동시에 둘러쌀 수 없다.</code></pre>
+<h3 id="재미있는-비유">재미있는 비유</h3>
+<p>Perceptron 하나는 “줄 하나 긋는 경비원”이다.</p>
+<pre><code class="language-text">경비원: &quot;내가 줄 하나 그어서 이쪽은 통과, 저쪽은 거절로 나눌게요.&quot;</code></pre>
+<p>그런데 XOR는 통과해야 하는 사람이 양쪽 섬에 나뉘어 있다.</p>
+<pre><code class="language-text">통과 섬 A      거절 섬
+
+거절 섬        통과 섬 B</code></pre>
+<p>줄 하나로는 불가능하다. 그래서 경비원을 여러 명 배치한다.</p>
+<pre><code class="language-text">경비원 1: 이쪽 구역 체크
+경비원 2: 저쪽 구역 체크
+최종 관리자: 둘 중 하나라도 맞으면 통과</code></pre>
+<p>이게 MLP다.</p>
+<h3 id="dnn으로-확장">DNN으로 확장</h3>
+<p>MLP가 깊어지면 DNN = Deep Neural Network가 된다.</p>
+<pre><code class="language-text">입력
+ ↓
+1층: 작은 특징 찾기
+ ↓
+2층: 특징 조합하기
+ ↓
+3층: 더 추상적인 의미 만들기
+ ↓
+출력: 최종 판단</code></pre>
+<p>비유하면 이렇다.</p>
+<pre><code class="language-text">Perceptron = 알바 한 명
+MLP        = 작은 매장
+DNN        = 본사 조직까지 있는 회사</code></pre>
+<h3 id="voice-interaction-연결">Voice Interaction 연결</h3>
+<p>사용자 발화는 XOR보다 훨씬 복잡하다.</p>
+<pre><code class="language-text">&quot;TV 켜줘&quot;
+&quot;TV는 켜지 말고 조명만 켜줘&quot;
+&quot;꺼지지 않게 해줘&quot;
+&quot;아까 보던 거 다시 틀어줘&quot;</code></pre>
+<p>단어 하나만 보고 판단하면 위험하다. 여러 특징을 조합해야 한다.</p>
+<pre><code class="language-text">단어
+문맥
+기기 상태
+사용자 위치
+이전 대화
+현재 화면
+사용자 프로필</code></pre>
+<p>DNN은 이런 복잡한 feature 조합을 학습하기 위한 기본 아이디어다.</p>
+<hr>
+<h2 id="5-regression과-classification-숫자를-맞히는가-종류를-맞히는가">5. Regression과 Classification - “숫자를 맞히는가, 종류를 맞히는가”</h2>
+<h3 id="한-줄-요약-5">한 줄 요약</h3>
+<p><strong>Regression은 값을 예측하는 문제이고, Classification은 종류를 고르는 문제다.</strong></p>
+<h3 id="비유-2">비유</h3>
+<p>AI에게 일을 시키는 방식은 크게 두 가지다.</p>
+<pre><code class="language-text">Regression:
+&quot;이 집 가격 얼마야?&quot;
+→ 숫자를 맞힘
+
+Classification:
+&quot;이 꽃은 무슨 종류야?&quot;
+→ 카테고리를 고름</code></pre>
+<p>강의 자료의 California Housing Price 예시는 regression이고, Iris Flower Dataset 예시는 classification이다.</p>
+<h3 id="voice-예시-2">Voice 예시</h3>
+<p>Voice 제품에서도 둘 다 나온다.</p>
+<div class="table-wrap"><table><thead><tr><th>문제</th><th>유형</th><th>예시</th></tr></thead><tbody><tr><td>사용자의 intent 판단</td><td>Classification</td><td><code>TurnOnTV</code>, <code>OpenYouTube</code>, <code>SearchContent</code> 중 선택</td></tr><tr><td>wake-word 여부</td><td>Binary Classification</td><td>“하이 빅스비”인지 아닌지</td></tr><tr><td>ASR confidence 추정</td><td>Regression 또는 scoring</td><td>인식 결과를 얼마나 믿을지</td></tr><tr><td>추천 순위 점수</td><td>Regression / Ranking</td><td>어떤 콘텐츠를 먼저 보여줄지</td></tr><tr><td>감정/톤 분류</td><td>Classification</td><td>불만, 요청, 질문, 잡담 등</td></tr></tbody></table></div>
+<h3 id="softmax는-무엇인가">Softmax는 무엇인가?</h3>
+<p>Softmax는 여러 후보 중 “각 후보가 몇 % 정도 가능성이 있는지”로 바꾸는 장치라고 보면 된다.</p>
+<pre><code class="language-text">사용자 발화: &quot;유튜브 틀어줘&quot;
+
+OpenYouTube      0.82
+TurnOnTV         0.10
+SearchVideo      0.06
+VolumeUp         0.02</code></pre>
+<p>Softmax를 외울 필요는 없다. 실무적으로 중요한 것은 <strong>가장 높은 값이 정말 충분히 높은가</strong>다.</p>
+<pre><code class="language-text">0.95 → 자신 있음
+0.55 → 애매함
+0.34 / 0.33 / 0.33 → 사실상 모름</code></pre>
+<p>Voice UX에서 애매한 결과를 바로 실행하면 사용자가 짜증난다. 이때는 confirmation, fallback, clarification이 필요하다.</p>
+<hr>
+<h2 id="6-loss-gradient-descent-backpropagation-ai가-혼나는-방식">6. Loss, Gradient Descent, Backpropagation - AI가 혼나는 방식</h2>
+<h3 id="한-줄-요약-6">한 줄 요약</h3>
+<p><strong>학습은 모델이 틀린 정도를 loss로 계산하고, 그 loss를 줄이는 방향으로 weight를 조금씩 고치는 과정이다.</strong></p>
+<h3 id="재미있는-비유-요리사-훈련">재미있는 비유: 요리사 훈련</h3>
+<p>AI 모델을 신입 요리사라고 하자.</p>
+<pre><code class="language-text">요리사: 김치찌개를 만들었다.
+손님: 너무 짜다.
+요리사: 다음에는 소금을 줄인다.
+손님: 이번엔 너무 싱겁다.
+요리사: 소금을 조금 늘린다.</code></pre>
+<p>여기서 손님의 불만 점수가 loss다.</p>
+<pre><code class="language-text">Loss = 얼마나 틀렸는지 알려주는 불만 점수</code></pre>
+<p>Gradient Descent는 “불만 점수를 줄이는 방향으로 레시피를 조금씩 바꾸는 방법”이다.</p>
+<pre><code class="language-text">소금 +1 → 더 짜짐 → 나쁜 방향
+소금 -1 → 덜 짜짐 → 좋은 방향
+
+좋은 방향으로 조금 이동</code></pre>
+<h3 id="산-내려가기-비유">산 내려가기 비유</h3>
+<p>Loss landscape를 산이라고 보면, 모델은 안개 낀 산속에서 아래로 내려가야 한다.</p>
+<pre><code class="language-text">현재 위치: loss 높음
+목표: loss 낮은 계곡
+방법: 발밑 경사를 보고 아래쪽으로 조금씩 이동</code></pre>
+<pre><code class="language-text">        높은 loss
+           ▲
+          / \
+         /   \    ← 현재 위치
+        /     \_
+       /        \____ 낮은 loss</code></pre>
+<p>문제는 산이 아주 복잡하다는 것이다. DNN은 weight가 수백만~수천억 개일 수 있어서, 실제로는 차원이 엄청 높은 산이다.</p>
+<h3 id="backpropagation은-무엇인가">Backpropagation은 무엇인가?</h3>
+<p>Backpropagation은 “누가 얼마나 잘못했는지 책임 소재를 뒤로 추적하는 방법”이다.</p>
+<p>비유하면 회사 사고 보고서다.</p>
+<pre><code class="language-text">최종 결과가 틀림
+  ↓
+마지막 부서가 얼마나 책임 있는지 계산
+  ↓
+그 앞 부서가 얼마나 책임 있는지 계산
+  ↓
+그 앞앞 부서까지 거슬러 올라감
+  ↓
+각 부서의 업무 방식(weight)을 조금씩 수정</code></pre>
+<p>즉 Backpropagation은 신경망 전체에 대해 “각 weight를 어느 방향으로 고쳐야 loss가 줄어드는지” 알려준다.</p>
+<h3 id="sgd-stochastic-gradient-descent">SGD = Stochastic Gradient Descent</h3>
+<p>전체 데이터를 매번 다 보고 고치면 너무 느리다. 그래서 mini-batch를 쓴다.</p>
+<p>비유하면 식당 메뉴 평가다.</p>
+<pre><code class="language-text">전체 손님 100만 명에게 매번 물어보기 → 너무 느림
+오늘 온 손님 128명에게 물어보고 레시피 수정 → 빠름</code></pre>
+<p>SGD는 작은 샘플 묶음으로 대략적인 방향을 잡는 방식이다.</p>
+<pre><code class="language-text">Full GD = 전 국민 설문조사 후 수정
+SGD     = 표본조사 후 빠르게 수정</code></pre>
+<h3 id="voice-interaction-연결-2">Voice Interaction 연결</h3>
+<p>모델 학습 원리를 왜 알아야 할까?</p>
+<p>제품 리더가 직접 backpropagation을 손으로 계산할 필요는 없다. 하지만 이런 질문을 할 수 있어야 한다.</p>
+<pre><code class="language-text">- 학습 데이터가 실제 사용자 발화와 비슷한가?
+- loss는 줄었는데 product metric도 좋아졌는가?
+- offline accuracy는 좋은데 field에서 망가지지 않는가?
+- 특정 억양, 국가, 소음 환경에서만 loss가 큰가?
+- 새 모델을 배포하면 기존 잘되던 intent가 regression 되지 않는가?</code></pre>
+<p>학습은 “시험 점수 올리기”이고, 제품은 “현장에서 손님 응대하기”다. 시험 점수가 올랐다고 매장 서비스가 무조건 좋아지는 것은 아니다.</p>
+<hr>
+<h2 id="7-cnn-convolutional-neural-network는-돋보기-탐정단">7. CNN - Convolutional Neural Network는 “돋보기 탐정단”</h2>
+<h3 id="한-줄-요약-7">한 줄 요약</h3>
+<p><strong>CNN은 작은 필터가 이미지 위를 훑으며 선, 모서리, 질감, 부품 같은 local pattern을 찾아내는 모델 구조다.</strong></p>
+<h3 id="cnn을-한-장면으로-보면">CNN을 한 장면으로 보면</h3>
+<p>CNN은 큰 사진을 한 번에 이해하려 하지 않는다. 작은 돋보기를 들고 여기저기 훑는다.</p>
+<pre><code class="language-text">원본 이미지
+┌────────────────────┐
+│                    │
+│      고양이 얼굴     │
+│    /\_/\           │
+│   ( o.o )          │
+│    &gt; ^ &lt;           │
+│                    │
+└────────────────────┘
+
+돋보기 필터
+┌───┐
+│ ? │  → 이미지 위를 한 칸씩 이동하며 패턴 찾기
+└───┘</code></pre>
+<p>필터마다 찾는 단서가 다르다.</p>
+<pre><code class="language-text">필터 A: 세로선 찾기      |
+필터 B: 가로선 찾기      ─
+필터 C: 모서리 찾기      ┐
+필터 D: 동그라미 찾기    ○
+필터 E: 털 질감 찾기     ////</code></pre>
+<p>처음에는 단순한 것을 찾고, 뒤로 갈수록 복잡한 것을 찾는다.</p>
+<pre><code class="language-text">1층: 선, 점, 모서리
+2층: 눈, 귀, 버튼, 바퀴
+3층: 얼굴, 자동차, 리모컨, TV 화면
+4층: &quot;고양이&quot;, &quot;자동차&quot;, &quot;사람&quot;, &quot;메뉴 UI&quot;</code></pre>
+<h3 id="convolution-도장-찍으면서-훑기">Convolution = 도장 찍으면서 훑기</h3>
+<p>합성곱이라는 말은 어렵지만, 느낌은 간단하다.</p>
+<pre><code class="language-text">작은 필터를 이미지 왼쪽 위에 올린다.
+비슷한 패턴이 있으면 높은 점수.
+한 칸 옆으로 이동한다.
+또 점수.
+아래로 이동한다.
+또 점수.
+전체 이미지를 다 훑는다.</code></pre>
+<p>도장 비유로 보면 이렇다.</p>
+<pre><code class="language-text">세로선 찾기 도장:
+┌─┬─┬─┐
+│ │█│ │
+│ │█│ │
+│ │█│ │
+└─┴─┴─┘
+
+이미지에 이 도장을 여기저기 대보면서
+&quot;여기는 세로선이 강하네&quot;를 표시한다.</code></pre>
+<h3 id="feature-map-보물지도">Feature Map = 보물지도</h3>
+<p>필터가 찾은 결과는 feature map이 된다.</p>
+<pre><code class="language-text">원본 이미지 안에서
+&quot;세로선이 강한 곳&quot;
+&quot;모서리가 강한 곳&quot;
+&quot;동그라미가 있는 곳&quot;
+을 표시한 지도</code></pre>
+<pre><code class="language-text">원본 이미지         세로선 feature map
+□ □ ■ □ □         0 0 9 0 0
+□ □ ■ □ □   →     0 0 9 0 0
+□ □ ■ □ □         0 0 9 0 0</code></pre>
+<p>Feature map은 “탐정들이 찾은 단서 지도”다.</p>
+<h3 id="pooling-중요한-단서만-남기는-요약">Pooling = 중요한 단서만 남기는 요약</h3>
+<p>Max Pooling은 “작은 구역에서 가장 강한 신호만 남기는 것”이다.</p>
+<pre><code class="language-text">원본 단서 점수:
+1 3
+2 9
+
+Max Pooling 결과:
+9</code></pre>
+<p>비유하면 CCTV 관제실이다.</p>
+<pre><code class="language-text">모든 픽셀을 다 저장하지 않고
+&quot;왼쪽 위 구역에 수상한 움직임 있음&quot; 정도로 요약</code></pre>
+<p>왜 이렇게 할까?</p>
+<pre><code class="language-text">- 계산량 감소
+- 작은 위치 변화에 덜 민감
+- 중요한 특징만 유지</code></pre>
+<p>고양이 귀가 정확히 32번째 픽셀에 있든 35번째 픽셀에 있든, 중요한 것은 “왼쪽 위 근처에 귀가 있다”는 사실이다.</p>
+<h3 id="왜-mlp보다-cnn이-이미지에-강한가">왜 MLP보다 CNN이 이미지에 강한가?</h3>
+<p>MLP는 이미지를 한 줄로 쫙 펴서 본다.</p>
+<pre><code class="language-text">이미지 2D 구조 → 일렬 숫자 배열</code></pre>
+<p>이러면 위치 관계가 약해진다. 마치 그림을 갈기갈기 잘라 영수증처럼 늘어놓고 “이게 뭔지 맞혀봐” 하는 느낌이다.</p>
+<p>CNN은 다르다.</p>
+<pre><code class="language-text">근처 픽셀끼리 관계가 중요하다는 사실을 유지한다.
+같은 필터를 여러 위치에 재사용한다.</code></pre>
+<p>즉 CNN은 이미지의 자연스러운 성질을 잘 이용한다.</p>
+<pre><code class="language-text">이미지의 성질:
+- 가까운 픽셀끼리 관련이 크다.
+- 같은 패턴은 어디에 나타나도 의미가 있다.
+- 작은 특징이 모여 큰 물체가 된다.
+
+CNN의 설계:
+- 작은 필터로 local pattern을 본다.
+- 같은 필터를 전체 위치에 공유한다.
+- layer를 쌓아 점점 큰 의미를 만든다.</code></pre>
+<h3 id="cnn-발전사-건축-양식-변화로-보기">CNN 발전사: 건축 양식 변화로 보기</h3>
+<p>강의에는 LeNet-5, AlexNet, GoogleNet, VGGNet, ResNet 같은 대표 CNN이 나온다. 이름을 다 외울 필요는 없다. 건축 양식 변화로 보면 된다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>비유</th><th>핵심 감각</th></tr></thead><tbody><tr><td>LeNet-5</td><td>작은 단층집</td><td>CNN의 초기 성공, 손글씨 인식</td></tr><tr><td>AlexNet</td><td>대형 쇼핑몰</td><td>GPU 시대 CNN 대박, ImageNet 성공</td></tr><tr><td>VGGNet</td><td>벽돌을 규칙적으로 쌓은 건물</td><td>단순한 3x3 필터를 깊게 쌓음</td></tr><tr><td>GoogleNet</td><td>복합 상가</td><td>여러 크기의 필터를 병렬로 사용</td></tr><tr><td>ResNet</td><td>엘리베이터 있는 초고층</td><td>skip connection으로 아주 깊게 쌓음</td></tr></tbody></table></div>
+<p>ResNet의 핵심은 “층이 깊어져도 정보가 길을 잃지 않게 우회도로를 만든다”는 것이다.</p>
+<pre><code class="language-text">일반 깊은 네트워크:
+입력 → 층 → 층 → 층 → 층 → 출력
+중간에 정보가 흐려질 수 있음
+
+ResNet:
+입력 ───────────────┐
+  ↓                 ↓
+층 → 층 → 층 → 더하기 → 출력
+
+원래 정보를 우회도로로 보내서 깊은 네트워크도 학습 가능</code></pre>
+<h3 id="voice-bixby에서-cnn을-왜-알아야-하나">Voice/Bixby에서 CNN을 왜 알아야 하나?</h3>
+<p>CNN은 이미지 모델로 많이 알려져 있지만, Voice Interaction에서도 연결된다.</p>
+<h4 id="1-tv-화면-이해">1) TV 화면 이해</h4>
+<p>사용자가 이렇게 말할 수 있다.</p>
+<pre><code class="language-text">&quot;화면 왼쪽 위에 있는 사람 누구야?&quot;
+&quot;저 자막 번역해줘.&quot;
+&quot;지금 화면에 나온 상품 찾아줘.&quot;</code></pre>
+<p>이런 기능은 음성만으로 안 된다.</p>
+<pre><code class="language-text">음성 이해 + 화면 이해 + context 이해</code></pre>
+<p>화면 이해에는 CNN 또는 Vision Transformer 계열의 vision model이 필요하다.</p>
+<h4 id="2-음성도-그림처럼-바꿔-볼-수-있다">2) 음성도 그림처럼 바꿔 볼 수 있다</h4>
+<p>음성은 파형이지만, spectrogram으로 바꾸면 이미지처럼 보인다.</p>
+<pre><code class="language-text">음성 waveform
+  ↓
+Spectrogram = 시간 x 주파수 그림
+  ↓
+CNN으로 패턴 분석 가능</code></pre>
+<p>Wake-word detection, noise classification, speaker 특징 분석 등에서 이런 사고방식이 쓰인다.</p>
+<h4 id="3-on-device-최적화">3) On-device 최적화</h4>
+<p>CNN 계열은 하드웨어 최적화가 잘 되는 경우가 많다. 그래서 TV, mobile, edge device에서 latency와 power를 맞출 때 중요한 선택지가 된다.</p>
+<p>Part Leader가 물어야 할 질문:</p>
+<pre><code class="language-text">- 이 vision/audio 모델은 on-device에서 돌릴 수 있는가?
+- NPU/GPU 최적화가 가능한 구조인가?
+- 입력 해상도를 줄이면 품질이 얼마나 떨어지는가?
+- cloud로 보낼 경우 privacy와 latency는 괜찮은가?
+- 실패하면 voice flow에서 어떤 fallback을 보여줄 것인가?</code></pre>
+<hr>
+<h2 id="8-rnn-순서를-기억하는-받아쓰기-비서">8. RNN - 순서를 기억하는 “받아쓰기 비서”</h2>
+<h3 id="한-줄-요약-8">한 줄 요약</h3>
+<p><strong>RNN은 문장, 음성, 시간 데이터처럼 순서가 중요한 입력을 앞에서부터 읽으며 이전 정보를 hidden state에 기억하는 구조다.</strong></p>
+<h3 id="비유-3">비유</h3>
+<p>RNN은 회의록 작성 비서다.</p>
+<pre><code class="language-text">첫 단어를 듣는다.
+메모한다.
+다음 단어를 듣는다.
+이전 메모와 합쳐 이해한다.
+또 다음 단어를 듣는다.
+계속 메모를 업데이트한다.</code></pre>
+<pre><code class="language-text">&quot;오늘&quot; → 메모: 오늘에 대한 이야기
+&quot;저녁에&quot; → 메모: 오늘 저녁에 대한 이야기
+&quot;유튜브에서&quot; → 메모: 오늘 저녁, 유튜브 관련
+&quot;축구&quot; → 메모: 유튜브에서 축구
+&quot;틀어줘&quot; → 최종 의도: YouTube에서 축구 콘텐츠 재생</code></pre>
+<h3 id="왜-rnn이-필요했나">왜 RNN이 필요했나?</h3>
+<p>MLP나 CNN은 입력 전체를 고정된 모양으로 보는 데 강하다. 하지만 언어와 음성은 순서가 중요하다.</p>
+<pre><code class="language-text">&quot;개가 사람을 물었다&quot;
+&quot;사람이 개를 물었다&quot;</code></pre>
+<p>단어는 비슷하지만 의미는 완전히 다르다. 순서가 의미를 만든다.</p>
+<h3 id="rnn의-구조를-그림으로">RNN의 구조를 그림으로</h3>
+<pre><code class="language-text">x1 → [RNN] → h1
+x2 → [RNN] → h2
+x3 → [RNN] → h3
+x4 → [RNN] → h4
+
+h는 이전까지의 기억</code></pre>
+<p>펼쳐 그리면 이렇게 보인다.</p>
+<pre><code class="language-text">단어1 → 기억1 →
+단어2 → 기억2 →
+단어3 → 기억3 →
+단어4 → 최종 판단</code></pre>
+<h3 id="문제-기억력이-생각보다-나쁘다">문제: 기억력이 생각보다 나쁘다</h3>
+<p>RNN은 “기억하는 비서”지만, 긴 문서를 읽으면 앞부분을 잊어버린다.</p>
+<pre><code class="language-text">문장 앞부분에 중요한 조건이 있었는데
+뒤로 갈수록 희미해짐</code></pre>
+<p>예를 들어:</p>
+<pre><code class="language-text">&quot;거실 TV는 건드리지 말고, 안방 TV에서 유튜브로 어제 보던 축구 영상 다시 틀어줘&quot;</code></pre>
+<p>이런 문장에서 “거실 TV는 건드리지 말고”를 잊으면 사고가 난다.</p>
+<h3 id="lstm-long-short-term-memory">LSTM = Long Short-Term Memory</h3>
+<p>LSTM은 RNN의 기억력 문제를 개선하려고 나온 구조다.</p>
+<p>비유하면 RNN 비서에게 메모장과 출입문을 달아준 것이다.</p>
+<pre><code class="language-text">Forget Gate  = 버릴 정보 결정
+Input Gate   = 새로 적을 정보 결정
+Output Gate  = 지금 꺼내 쓸 정보 결정
+Cell State   = 장기 메모장</code></pre>
+<p>비유:</p>
+<pre><code class="language-text">비서가 회의록을 작성한다.
+- 중요하지 않은 잡담은 지운다.
+- 중요한 결정은 메모장에 남긴다.
+- 지금 답변에 필요한 내용만 꺼낸다.</code></pre>
+<h3 id="voice-interaction-연결-3">Voice Interaction 연결</h3>
+<p>RNN/LSTM은 예전 ASR = Automatic Speech Recognition, NLU = Natural Language Understanding, translation, dialogue state tracking에서 중요했다.</p>
+<p>지금은 Transformer가 많은 영역을 대체했지만, RNN 계열을 아는 이유는 있다.</p>
+<pre><code class="language-text">- 음성과 문장은 sequence data라는 감각을 준다.
+- streaming 처리의 기본 직관을 이해할 수 있다.
+- Transformer가 왜 나왔는지 이해할 수 있다.
+- latency가 중요한 환경에서는 순차 처리와 chunk 처리 개념이 여전히 중요하다.</code></pre>
+<p>Part Leader 관점 질문:</p>
+<pre><code class="language-text">- 이 기능은 전체 문장을 다 듣고 처리해도 되는가?
+- 아니면 사용자가 말하는 중간에 streaming으로 반응해야 하는가?
+- 긴 대화 context를 어디까지 유지해야 하는가?
+- 이전 발화를 잘못 기억하면 어떤 제품 사고가 나는가?</code></pre>
+<hr>
+<h2 id="9-nlp-단어를-ai-세계의-좌표로-바꾸는-일">9. NLP - 단어를 AI 세계의 좌표로 바꾸는 일</h2>
+<h3 id="한-줄-요약-9">한 줄 요약</h3>
+<p><strong>NLP = Natural Language Processing은 사람 말을 기계가 계산할 수 있는 형태로 바꾸고, 의미를 이해하거나 생성하게 만드는 분야다.</strong></p>
+<h3 id="가장-큰-문제">가장 큰 문제</h3>
+<p>컴퓨터는 단어를 그대로 이해하지 못한다.</p>
+<pre><code class="language-text">사람: &quot;고양이&quot;
+컴퓨터: 글자 코드의 나열</code></pre>
+<p>AI가 단어를 다루려면 단어를 숫자 세계로 옮겨야 한다.</p>
+<h3 id="embedding-단어의-주소-만들기">Embedding = 단어의 주소 만들기</h3>
+<p>Embedding은 단어를 의미 공간의 좌표로 바꾸는 것이다.</p>
+<p>비유하면 단어들을 지도 위에 배치하는 것이다.</p>
+<pre><code class="language-text">동물 동네:
+고양이, 강아지, 호랑이
+
+음식 동네:
+김치, 라면, 피자
+
+전자제품 동네:
+TV, 리모컨, 스마트폰</code></pre>
+<p>좋은 embedding은 의미가 비슷한 단어를 가까운 곳에 둔다.</p>
+<pre><code class="language-text">고양이 ─ 가까움 ─ 강아지
+고양이 ─ 조금 멂 ─ 호랑이
+고양이 ─ 매우 멂 ─ 냉장고</code></pre>
+<h3 id="word2vec-glove를-왜-배우나">Word2Vec / GloVe를 왜 배우나?</h3>
+<p>Word2Vec과 GloVe는 “단어 의미를 숫자 공간에 배치하자”는 대표적인 초기 방법이다.</p>
+<p>비유하면:</p>
+<pre><code class="language-text">Word2Vec = 단어들이 평소 어떤 친구들과 같이 다니는지 보고 성격 파악
+GloVe    = 전체 말뭉치에서 단어들의 동시 등장 통계를 보고 지도 작성</code></pre>
+<p>핵심은 이름 암기가 아니다.</p>
+<blockquote><p>언어 모델은 단어를 숫자 vector로 바꾼 뒤, 그 vector들 사이의 관계를 계산한다.</p></blockquote>
+<h3 id="voice-interaction-연결-4">Voice Interaction 연결</h3>
+<p>Voice assistant에서 text understanding은 거의 항상 embedding과 연결된다.</p>
+<pre><code class="language-text">&quot;넷플릭스 켜줘&quot;
+&quot;Netflix 실행해&quot;
+&quot;영화 앱 열어&quot;</code></pre>
+<p>표현은 다르지만 의미는 비슷하다. Embedding이 좋으면 이런 표현들을 가까운 의미로 볼 수 있다.</p>
+<p>Part Leader 질문:</p>
+<pre><code class="language-text">- 한국어 구어체와 사투리 표현이 embedding에서 잘 잡히는가?
+- TV domain 특화 표현이 일반 언어모델에 부족하지 않은가?
+- 앱 이름, 콘텐츠 제목, 배우 이름 같은 entity가 잘 표현되는가?
+- multilingual 환경에서 같은 intent가 언어별로 일관되게 처리되는가?</code></pre>
+<hr>
+<h2 id="10-language-model-다음에-올-말을-맞히는-자동완성-괴물">10. Language Model - “다음에 올 말을 맞히는 자동완성 괴물”</h2>
+<h3 id="한-줄-요약-10">한 줄 요약</h3>
+<p><strong>Language Model은 앞의 문맥을 보고 다음 단어 또는 문장의 가능성을 예측하는 모델이다.</strong></p>
+<h3 id="비유-4">비유</h3>
+<p>스마트폰 키보드 자동완성을 생각하면 된다.</p>
+<pre><code class="language-text">&quot;오늘 저녁에 뭐&quot;
+→ 먹지?
+→ 볼까?
+→ 할까?</code></pre>
+<p>Language Model은 이 자동완성을 엄청 크게 키운 것이다.</p>
+<pre><code class="language-text">작은 자동완성: 다음 단어 추천
+큰 Language Model: 문장 생성, 요약, 번역, 질의응답, 코드 작성</code></pre>
+<h3 id="왜-중요한가">왜 중요한가?</h3>
+<p>LLM = Large Language Model도 기본적으로는 language model이다. 다만 규모와 학습 데이터가 엄청 크고, instruction tuning, alignment, tool use 등이 붙으면서 범용 assistant처럼 보이게 된다.</p>
+<p>Voice Interaction에서 language model은 다음에 연결된다.</p>
+<pre><code class="language-text">- ASR 후보 문장 중 자연스러운 문장 선택
+- 사용자 발화 intent 해석
+- 답변 문장 생성
+- 대화 context 유지
+- 검색 결과 요약
+- agent action 계획 생성</code></pre>
+<h3 id="중요한-위험">중요한 위험</h3>
+<p>Language Model은 “그럴듯한 말”을 잘 만든다. 하지만 “항상 사실인 말”을 만드는 것은 아니다.</p>
+<pre><code class="language-text">그럴듯함 ≠ 사실성
+자연스러운 답변 ≠ 안전한 action</code></pre>
+<p>Voice assistant에서 LLM을 사용할 때는 반드시 action grounding, policy guardrail, confirmation, logging, rollback이 필요하다.</p>
+<hr>
+<h2 id="11-attention-ai의-시선-처리-장치">11. Attention - AI의 “시선 처리 장치”</h2>
+<h3 id="한-줄-요약-11">한 줄 요약</h3>
+<p><strong>Attention은 지금 처리하는 단어가 입력의 어느 부분을 중요하게 봐야 하는지 정하는 mechanism이다.</strong></p>
+<h3 id="비유-5">비유</h3>
+<p>Attention은 형광펜이다.</p>
+<p>문장을 읽을 때 사람도 모든 단어를 똑같이 보지 않는다.</p>
+<pre><code class="language-text">&quot;거실 TV는 켜지 말고, 안방 TV에서 유튜브 틀어줘&quot;</code></pre>
+<p>여기서 “켜지 말고”, “안방 TV”, “유튜브”, “틀어줘”가 중요하다.</p>
+<p>Attention은 이런 식으로 작동한다고 보면 된다.</p>
+<pre><code class="language-text">현재 이해해야 할 것: &quot;틀어줘&quot;
+중요하게 볼 단어:
+- 안방 TV
+- 유튜브
+- 켜지 말고</code></pre>
+<p>즉 Attention은 AI가 문장을 읽을 때 “어디를 봐야 의미가 사는지” 정하는 시선이다.</p>
+<h3 id="번역-예시">번역 예시</h3>
+<p>영어 문장을 한국어로 번역할 때, 현재 생성하는 한국어 단어가 원문 어디와 연결되는지 봐야 한다.</p>
+<pre><code class="language-text">I turned on the TV in the bedroom.
+
+&quot;침실의&quot;를 만들 때 → bedroom을 봐야 함
+&quot;TV를&quot; 만들 때 → TV를 봐야 함
+&quot;켰다&quot;를 만들 때 → turned on을 봐야 함</code></pre>
+<p>Attention은 이 연결을 동적으로 만든다.</p>
+<h3 id="voice-interaction-연결-5">Voice Interaction 연결</h3>
+<p>Voice 발화에서 Attention은 중요하다.</p>
+<pre><code class="language-text">&quot;방금 말한 그 영화 말고, 어제 보던 축구 영상 다시 틀어줘&quot;</code></pre>
+<p>여기서 “그 영화 말고”는 제외 조건이고, “어제 보던 축구 영상”은 대상이다. 모델이 어디에 attention을 주느냐에 따라 action이 달라진다.</p>
+<p>Part Leader 질문:</p>
+<pre><code class="language-text">- 모델이 부정 표현을 놓치지 않는가?
+- 긴 발화에서 중요한 entity를 유지하는가?
+- 이전 대화 context와 현재 발화를 올바르게 연결하는가?
+- attention이 잘못되었을 때 잘못된 device/action으로 이어지지 않는가?</code></pre>
+<hr>
+<h2 id="12-transformer-회의실-벽에-모든-단어를-붙여놓고-관계선을-긋는-전략가">12. Transformer - 회의실 벽에 모든 단어를 붙여놓고 관계선을 긋는 전략가</h2>
+<h3 id="한-줄-요약-12">한 줄 요약</h3>
+<p><strong>Transformer는 문장의 모든 단어가 서로를 직접 바라보며 관계를 계산하는 구조로, 현대 LLM과 많은 NLP 모델의 핵심이다.</strong></p>
+<h3 id="왜-rnn에서-transformer로-넘어갔나">왜 RNN에서 Transformer로 넘어갔나?</h3>
+<p>RNN은 줄 서서 읽는다.</p>
+<pre><code class="language-text">단어1 → 단어2 → 단어3 → 단어4 → 단어5</code></pre>
+<p>장점은 순서 감각이 자연스럽다는 것. 단점은 느리고, 긴 문맥에서 앞부분이 희미해진다는 것.</p>
+<p>Transformer는 회의실 방식이다.</p>
+<pre><code class="language-text">모든 단어를 회의실 벽에 붙인다.
+각 단어가 다른 단어를 동시에 바라본다.
+중요한 관계에 선을 긋는다.</code></pre>
+<pre><code class="language-text">&quot;거실 TV는 켜지 말고 안방 TV에서 유튜브 틀어줘&quot;
+
+거실 TV ── 켜지 말고
+안방 TV ── 틀어줘
+유튜브 ── 틀어줘</code></pre>
+<h3 id="self-attention">Self-Attention</h3>
+<p>Self-Attention은 같은 문장 안의 단어들끼리 서로를 보는 것이다.</p>
+<pre><code class="language-text">단어 A: 나는 누구와 관련 있지?
+단어 B: 나는 누구를 봐야 하지?
+단어 C: 나를 해석하려면 앞의 어떤 단어가 중요하지?</code></pre>
+<p>비유하면 회의 참석자들이 서로를 바라보며 의견을 조율하는 장면이다.</p>
+<pre><code class="language-text">[회의실]
+&quot;TV&quot; 참석자: 나는 거실 TV야? 안방 TV야?
+&quot;틀어줘&quot; 참석자: 나는 유튜브와 연결돼.
+&quot;말고&quot; 참석자: 나는 앞의 거실 TV action을 막아야 해.</code></pre>
+<h3 id="encoder-decoder-감각">Encoder / Decoder 감각</h3>
+<p>Transformer에는 encoder와 decoder 구조가 있다.</p>
+<pre><code class="language-text">Encoder  = 입력을 이해하고 의미 지도를 만든다.
+Decoder  = 그 의미 지도를 바탕으로 출력을 생성한다.</code></pre>
+<p>비유:</p>
+<pre><code class="language-text">Encoder  = 회의록 분석팀
+Decoder  = 답변 작성팀</code></pre>
+<ul><li>BERT = Bidirectional Encoder Representations from Transformers: 주로 이해에 강한 encoder 계열</li><li>GPT = Generative Pretrained Transformer: 주로 생성에 강한 decoder 계열</li></ul>
+<h3 id="왜-transformer가-지금-ai의-중심인가">왜 Transformer가 지금 AI의 중심인가?</h3>
+<p>Transformer는 다음을 잘한다.</p>
+<pre><code class="language-text">- 긴 문맥에서 중요한 관계 찾기
+- 병렬 처리로 대규모 학습
+- 언어, 이미지, 음성 등 다양한 modality로 확장
+- pretraining 후 다양한 task에 adaptation</code></pre>
+<p>그래서 LLM, VLM, modern ASR, translation, summarization, code model, agent model의 핵심 뼈대가 되었다.</p>
+<h3 id="voice-interaction-연결-6">Voice Interaction 연결</h3>
+<p>Transformer는 Bixby/VAC/TV voice의 미래 구조와 직접 연결된다.</p>
+<pre><code class="language-text">ASR: 음성을 텍스트로 변환
+NLU: intent/slot/context 이해
+Dialogue: 이전 대화와 현재 상태 연결
+NLG: 자연스러운 응답 생성
+Agent: action plan 생성
+Multimodal: 화면/음성/텍스트를 함께 이해</code></pre>
+<p>Part Leader 질문:</p>
+<pre><code class="language-text">- Transformer/LLM을 어디까지 action 결정에 직접 참여시킬 것인가?
+- rule-based / NLU / LLM 사이의 ownership은 어떻게 나눌 것인가?
+- hallucination을 제품 action으로 연결하지 않게 막는 guardrail은 있는가?
+- 긴 context를 넣으면 latency와 cost가 얼마나 증가하는가?
+- on-device small model과 cloud large model을 어떻게 분리할 것인가?</code></pre>
+<hr>
+<h2 id="13-pretraining-gpt-bert-일단-세상-공부를-많이-시킨-뒤-회사-업무를-가르친다">13. Pretraining, GPT, BERT - “일단 세상 공부를 많이 시킨 뒤, 회사 업무를 가르친다”</h2>
+<h3 id="한-줄-요약-13">한 줄 요약</h3>
+<p><strong>Pretraining은 대규모 일반 데이터를 먼저 학습시키고, 이후 특정 업무에 맞게 fine-tuning 또는 prompting하는 방식이다.</strong></p>
+<h3 id="비유-6">비유</h3>
+<p>신입사원을 생각하면 된다.</p>
+<pre><code class="language-text">Pretraining:
+대학/사회에서 기본 지식과 언어 능력을 배움
+
+Fine-tuning:
+회사에 들어와 Bixby/TV/Voice domain 업무 교육을 받음
+
+Prompting:
+지금 이 회의에서 해야 할 일을 지시받음</code></pre>
+<h3 id="gpt와-bert를-쉽게-구분하면">GPT와 BERT를 쉽게 구분하면</h3>
+<pre><code class="language-text">BERT:
+문장을 앞뒤로 읽고 의미를 이해하는 독해형 인재
+→ 분류, 검색, 문장 이해에 강함
+
+GPT:
+앞 문맥을 보고 다음 말을 생성하는 말하기형 인재
+→ 생성, 요약, 대화, 코드 작성에 강함</code></pre>
+<p>물론 현대 모델은 이 구분이 많이 섞이고 확장되었지만, 기본 감각으로는 유용하다.</p>
+<h3 id="voice-interaction-연결-7">Voice Interaction 연결</h3>
+<p>Voice assistant에서는 두 능력이 모두 필요하다.</p>
+<pre><code class="language-text">이해형 능력:
+사용자 intent, slot, device, context 이해
+
+생성형 능력:
+사용자에게 자연스럽게 설명, 요약, 질문, 안내</code></pre>
+<p>주의할 점은 생성형 모델을 action execution에 바로 연결하면 위험하다는 것이다.</p>
+<pre><code class="language-text">LLM 답변 생성 → 괜찮음
+LLM이 기기 제어 action 직접 생성 → guardrail 필요
+LLM이 결제/삭제/개인정보 action 수행 → 강한 confirmation 필요</code></pre>
+<hr>
+<h2 id="14-vlm-눈이-달린-언어-모델">14. VLM - 눈이 달린 언어 모델</h2>
+<h3 id="한-줄-요약-14">한 줄 요약</h3>
+<p><strong>VLM = Vision-Language Model은 이미지와 텍스트를 함께 이해하는 모델로, “보고 말로 설명하고, 말로 물으면 보고 답하는” 능력을 목표로 한다.</strong></p>
+<h3 id="비유-7">비유</h3>
+<p>기존 모델은 역할이 나뉘어 있었다.</p>
+<pre><code class="language-text">CNN: 눈은 좋은데 말을 잘 못함
+NLP 모델: 말은 잘하는데 보지 못함
+VLM: 보고 + 읽고 + 말하는 비서</code></pre>
+<p>VLM은 이런 질문을 처리할 수 있다.</p>
+<pre><code class="language-text">&quot;이 사진에 뭐가 있어?&quot;
+&quot;화면 왼쪽 위 버튼이 뭐야?&quot;
+&quot;이 장면에서 위험한 부분이 있어?&quot;
+&quot;자막 내용 요약해줘.&quot;</code></pre>
+<h3 id="clip을-쉽게-이해하면">CLIP을 쉽게 이해하면</h3>
+<p>CLIP은 이미지와 텍스트를 같은 의미 공간에 올려놓는 모델이다.</p>
+<pre><code class="language-text">이미지: 고양이 사진
+텍스트: &quot;a cat&quot;
+
+둘을 같은 좌표 공간에서 가깝게 배치</code></pre>
+<p>비유하면 소개팅 매칭 앱이다.</p>
+<pre><code class="language-text">이미지 프로필과 텍스트 소개가 잘 맞으면 가깝게
+안 맞으면 멀게</code></pre>
+<p>그래서 zero-shot classification이 가능해진다. 즉, 특정 클래스를 따로 학습하지 않아도 텍스트 후보와 이미지의 궁합을 보고 판단할 수 있다.</p>
+<h3 id="fusion이란">Fusion이란?</h3>
+<p>VLM은 vision 정보와 text 정보를 합쳐야 한다.</p>
+<pre><code class="language-text">이미지 → Vision Encoder → 시각 feature
+텍스트 → Text Encoder → 언어 embedding
+둘을 Fusion Module에서 합침</code></pre>
+<p>비유:</p>
+<pre><code class="language-text">눈 담당 직원이 보고서를 쓴다.
+언어 담당 직원이 질문을 분석한다.
+회의실에서 둘이 만나 답을 만든다.</code></pre>
+<p>Fusion 방식은 크게 이렇게 이해하면 된다.</p>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>비유</th><th>특징</th></tr></thead><tbody><tr><td>Early Fusion</td><td>회의 시작부터 같이 앉음</td><td>초기에 정보를 섞음</td></tr><tr><td>Late Fusion</td><td>각자 분석 후 마지막에 합침</td><td>독립 분석 후 결합</td></tr><tr><td>Cross-Attention</td><td>서로 필요한 부분을 계속 물어봄</td><td>이미지와 텍스트가 동적으로 상호작용</td></tr></tbody></table></div>
+<h3 id="voice-bixby-tv에서-왜-중요한가">Voice/Bixby/TV에서 왜 중요한가?</h3>
+<p>TV voice assistant는 원래 “귀” 중심이었다. 그런데 앞으로는 “눈”도 필요하다.</p>
+<pre><code class="language-text">사용자: &quot;저 배우 누구야?&quot;
+→ 현재 화면을 봐야 함
+
+사용자: &quot;이 자막 번역해줘&quot;
+→ 화면 OCR + 번역 + 음성 응답 필요
+
+사용자: &quot;왼쪽 메뉴로 가서 두 번째 거 선택해줘&quot;
+→ 화면 UI 이해 + action 필요
+
+사용자: &quot;지금 화면에 나온 상품 찾아줘&quot;
+→ object recognition + search + commerce 연결</code></pre>
+<p>이건 단순 voice command가 아니라 multimodal interaction이다.</p>
+<p>Part Leader 질문:</p>
+<pre><code class="language-text">- 화면 frame을 cloud로 보낼 수 있는가? privacy 이슈는?
+- on-device VLM이 가능한가? 품질은 충분한가?
+- 화면 이해 실패 시 사용자에게 어떻게 말할 것인가?
+- VLM 결과를 바로 action으로 연결할 것인가, 확인을 거칠 것인가?
+- TV UI, 영상 콘텐츠, 자막, EPG, 앱 화면을 각각 어떻게 grounding할 것인가?</code></pre>
+<hr>
+<h2 id="15-multimodal-ai-귀-눈-입-손을-합치는-방향">15. Multimodal AI - 귀, 눈, 입, 손을 합치는 방향</h2>
+<h3 id="한-줄-요약-15">한 줄 요약</h3>
+<p><strong>Multimodal AI는 텍스트, 이미지, 음성, 영상 등 여러 종류의 데이터를 함께 처리해 인간처럼 복합적인 상황 이해를 목표로 한다.</strong></p>
+<h3 id="비유-8">비유</h3>
+<p>사람은 대화할 때 귀만 쓰지 않는다.</p>
+<pre><code class="language-text">귀: 상대방 말 듣기
+눈: 표정, 화면, 물체 보기
+기억: 이전 상황 떠올리기
+손: 리모컨/기기 조작
+입: 답변하기</code></pre>
+<p>기존 voice assistant는 주로 귀와 입만 있었다.</p>
+<pre><code class="language-text">ASR로 듣고
+NLU로 이해하고
+TTS로 말함</code></pre>
+<p>Multimodal assistant는 여기에 눈과 상황 인식을 붙인다.</p>
+<pre><code class="language-text">음성 + 화면 + 사용자 context + 기기 상태 + 앱 상태 + 과거 이력</code></pre>
+<h3 id="voice-interaction의-미래형-그림">Voice Interaction의 미래형 그림</h3>
+<pre><code class="language-text">사용자 발화
+  ↓
+ASR = Automatic Speech Recognition
+  ↓
+텍스트 발화
+  ↓                현재 화면 frame
+NLU / LLM  ←→  VLM / Vision Encoder
+  ↓                기기 상태 / 앱 상태
+Dialogue Manager / Agent Planner
+  ↓
+Action Execution
+  ↓
+NLG = Natural Language Generation
+  ↓
+TTS = Text-to-Speech</code></pre>
+<p>핵심은 모델 하나가 아니라 <strong>시스템 전체 설계</strong>다.</p>
+<h3 id="위험">위험</h3>
+<p>Multimodal AI는 강력하지만 위험도 늘어난다.</p>
+<pre><code class="language-text">- 화면을 잘못 이해하면 잘못된 action 수행
+- 음성을 잘못 인식하면 엉뚱한 intent 실행
+- LLM이 그럴듯한 거짓 설명 생성
+- privacy-sensitive 화면이 cloud로 전송될 수 있음
+- latency가 길어지면 voice UX가 망가짐</code></pre>
+<p>그래서 multimodal voice product에서는 model accuracy만 보지 말고 end-to-end 품질을 봐야 한다.</p>
+<hr>
+<h2 id="16-green-ai-모델-경량화-ai-모델-다이어트">16. Green AI / 모델 경량화 - AI 모델 다이어트</h2>
+<h3 id="한-줄-요약-16">한 줄 요약</h3>
+<p><strong>Green AI와 모델 경량화는 모델 성능을 최대한 유지하면서 계산량, 메모리, 전력, 비용을 줄이는 기술이다.</strong></p>
+<h3 id="비유-9">비유</h3>
+<p>거대한 LLM/VLM은 대형 트럭이다.</p>
+<pre><code class="language-text">힘은 좋다.
+짐도 많이 싣는다.
+하지만 기름을 많이 먹고, 좁은 골목에는 못 들어간다.</code></pre>
+<p>On-device AI는 작은 전기 스쿠터가 필요할 때가 많다.</p>
+<pre><code class="language-text">작고 빠르고 조용하고 배터리를 적게 먹어야 한다.</code></pre>
+<p>모델 경량화는 대형 트럭을 상황에 맞게 줄이는 작업이다.</p>
+<h3 id="pruning-가지치기">Pruning = 가지치기</h3>
+<p>중요하지 않은 weight를 제거한다.</p>
+<pre><code class="language-text">나무에서 죽은 가지를 잘라내듯
+모델에서 영향이 작은 연결을 제거</code></pre>
+<h3 id="quantization-숫자-표현-줄이기">Quantization = 숫자 표현 줄이기</h3>
+<p>정밀한 숫자를 덜 정밀한 숫자로 바꾼다.</p>
+<pre><code class="language-text">FP32 → INT8 / INT4</code></pre>
+<p>비유하면 고해상도 사진을 적당히 압축하는 것이다.</p>
+<pre><code class="language-text">원본 사진: 매우 선명하지만 용량 큼
+압축 사진: 조금 덜 선명하지만 훨씬 작음</code></pre>
+<h3 id="knowledge-distillation-과외-선생님">Knowledge Distillation = 과외 선생님</h3>
+<p>큰 모델이 작은 모델을 가르친다.</p>
+<pre><code class="language-text">큰 모델 = 박사급 선생님
+작은 모델 = 현장 투입용 신입
+
+큰 모델의 판단 방식을 작은 모델이 따라 배우게 함</code></pre>
+<h3 id="왜-voice-제품에서-중요할까">왜 Voice 제품에서 중요할까?</h3>
+<p>Voice UX는 latency에 민감하다.</p>
+<pre><code class="language-text">사용자: &quot;TV 켜줘&quot;
+AI: ... 3초 침묵 ...
+사용자: &quot;뭐야, 안 돼?&quot;</code></pre>
+<p>음성 인터랙션은 1초만 늦어도 체감이 크다. 특히 wake-word, command execution, TTS response는 빠르게 반응해야 한다.</p>
+<p>Part Leader 질문:</p>
+<pre><code class="language-text">- 어떤 모델은 on-device로 내려야 하는가?
+- 어떤 모델은 cloud large model을 써도 되는가?
+- privacy-sensitive 데이터는 device 안에서 처리해야 하는가?
+- quantization 후 accuracy regression은 허용 가능한가?
+- NPU 지원 연산으로 모델이 잘 변환되는가?
+- low-end TV에서도 같은 UX를 보장할 수 있는가?</code></pre>
+<hr>
+<h2 id="17-오늘-강의의-안-졸리는-암기-카드">17. 오늘 강의의 “안 졸리는 암기 카드”</h2>
+<pre><code class="language-text">AI History
+= AI는 아이디어보다 제품화 조건이 중요하다는 흥망성쇠 이야기</code></pre>
+<pre><code class="language-text">Perceptron
+= 여러 증거를 점수화해서 통과/거절을 정하는 문지기</code></pre>
+<pre><code class="language-text">Weight
+= 어떤 증거를 얼마나 중요하게 볼지 정하는 가중치</code></pre>
+<pre><code class="language-text">Bias
+= 문지기의 기본 까다로움</code></pre>
+<pre><code class="language-text">Activation Function
+= 신호를 다음 단계로 넘길지 정하는 스위치</code></pre>
+<pre><code class="language-text">MLP / DNN
+= 문지기 여러 명이 층층이 일하는 판단 회사</code></pre>
+<pre><code class="language-text">Loss
+= 모델이 얼마나 틀렸는지 알려주는 불만 점수</code></pre>
+<pre><code class="language-text">Gradient Descent
+= 불만 점수가 줄어드는 방향으로 조금씩 이동하는 산 내려가기</code></pre>
+<pre><code class="language-text">Backpropagation
+= 최종 실수의 책임을 뒤 부서부터 앞 부서까지 추적하는 사고 보고서</code></pre>
+<pre><code class="language-text">CNN
+= 작은 돋보기 필터가 이미지 전체를 훑는 탐정단</code></pre>
+<pre><code class="language-text">Filter
+= 선, 모서리, 눈, 버튼 같은 단서를 찾는 도구</code></pre>
+<pre><code class="language-text">Feature Map
+= 어디에 어떤 단서가 있는지 표시한 보물지도</code></pre>
+<pre><code class="language-text">Pooling
+= 중요한 단서만 남기고 요약하는 CCTV 관제</code></pre>
+<pre><code class="language-text">RNN
+= 앞에서 들은 말을 메모하면서 다음 말을 이해하는 받아쓰기 비서</code></pre>
+<pre><code class="language-text">LSTM
+= 중요한 정보는 메모장에 남기고, 쓸모없는 정보는 버리는 비서</code></pre>
+<pre><code class="language-text">Embedding
+= 단어를 AI 세계의 의미 지도 좌표로 바꾸는 작업</code></pre>
+<pre><code class="language-text">Language Model
+= 다음 말을 맞히는 자동완성 괴물</code></pre>
+<pre><code class="language-text">Attention
+= 지금 어디를 봐야 의미가 사는지 정하는 형광펜/시선</code></pre>
+<pre><code class="language-text">Transformer
+= 모든 단어를 회의실 벽에 붙이고 관계선을 한 번에 긋는 전략가</code></pre>
+<pre><code class="language-text">VLM
+= 눈이 달린 언어 모델</code></pre>
+<pre><code class="language-text">Green AI
+= 모델을 작고 빠르고 싸게 만드는 다이어트 프로그램</code></pre>
+<hr>
+<h2 id="18-voice-interaction-part-leader용-핵심-체크리스트">18. Voice Interaction Part Leader용 핵심 체크리스트</h2>
+<p>강의 내용을 실무 판단으로 바꾸면 다음 질문들이 남아야 한다.</p>
+<h3 id="입력-데이터-성격">입력 데이터 성격</h3>
+<pre><code class="language-text">- 입력이 이미지/화면인가? → CNN/Vision Transformer/VLM 관점
+- 입력이 시간 순서 데이터인가? → RNN/Transformer/Streaming 관점
+- 입력이 자연어인가? → Embedding/Transformer/LLM 관점
+- 입력이 여러 modality인가? → Multimodal/VLM 관점</code></pre>
+<h3 id="제품-적용성">제품 적용성</h3>
+<pre><code class="language-text">- 이 모델은 on-device에서 돌릴 수 있는가?
+- cloud inference가 필요하다면 latency와 privacy는 괜찮은가?
+- 저사양 TV에서도 동작 가능한가?
+- NPU/GPU 가속을 제대로 받을 수 있는가?
+- 모델 크기와 메모리 사용량은 허용 범위인가?</code></pre>
+<h3 id="품질과-안전">품질과 안전</h3>
+<pre><code class="language-text">- offline metric이 좋아졌을 때 online product metric도 좋아지는가?
+- ASR error가 NLU/LLM 단계에서 증폭되지 않는가?
+- LLM hallucination이 실제 action으로 연결되지 않는가?
+- confidence가 낮을 때 confirmation/fallback이 있는가?
+- model update 후 기존 command regression을 어떻게 잡는가?</code></pre>
+<h3 id="운영과-배포">운영과 배포</h3>
+<pre><code class="language-text">- 모델 배포와 software 배포가 함께 관리되는가?
+- tokenizer, feature pipeline, prompt template, runtime config까지 versioning되는가?
+- canary release / A/B Testing / rollback 계획이 있는가?
+- data drift / concept drift monitoring이 있는가?
+- 국가/언어/기기별 품질 편차를 어떻게 볼 것인가?</code></pre>
+<hr>
+<h2 id="19-강의-들을-때-덜-졸리게-만드는-질문법">19. 강의 들을 때 덜 졸리게 만드는 질문법</h2>
+<p>강사가 Perceptron, CNN, RNN을 설명할 때 이렇게 바꿔 듣자.</p>
+<h3 id="지루한-질문">지루한 질문</h3>
+<pre><code class="language-text">Perceptron 공식이 뭐지?
+CNN convolution 계산은 어떻게 하지?
+RNN hidden state 식이 뭐지?</code></pre>
+<h3 id="덜-지루한-질문">덜 지루한 질문</h3>
+<pre><code class="language-text">이 모델은 어떤 종류의 문제를 잘 푸는가?
+왜 이 구조가 그 데이터에 맞는가?
+우리 Voice/TV 제품 어디에 들어갈 수 있는가?
+배포하면 latency/privacy/cost 리스크는 무엇인가?
+틀렸을 때 사용자는 어떻게 느끼는가?
+fallback owner는 어느 component인가?</code></pre>
+<p>이렇게 들으면 강의가 “수식 암기”가 아니라 “제품 설계 무기 고르기”가 된다.</p>
+<hr>
+<h2 id="20-최종-압축">20. 최종 압축</h2>
+<p>오늘 강의를 한 문장으로 줄이면:</p>
+<blockquote><p>AI 모델은 마법이 아니라, 입력에서 작은 단서를 찾고, 그 단서를 여러 단계로 조합해, 최종 판단이나 생성을 수행하는 거대한 판단 파이프라인이다.</p></blockquote>
+<p>Voice Interaction Part Leader 관점에서는:</p>
+<blockquote><p>중요한 것은 모델 이름을 외우는 것이 아니라, 어떤 데이터에는 어떤 architecture가 자연스럽고, 그 선택이 latency, privacy, cost, hallucination, deployment risk에 어떤 영향을 주는지 판단하는 것이다.</p></blockquote>
+<p>마지막으로 머리에 남길 그림은 이것이다.</p>
+<pre><code class="language-text">사용자의 말 / 화면 / 상황
+        ↓
+작은 단서 찾기
+        ↓
+단서 조합하기
+        ↓
+의미 이해하기
+        ↓
+action 또는 답변 만들기
+        ↓
+빠르고 안전하게 사용자에게 전달하기</code></pre>
+<p>이 흐름만 잡으면 Perceptron, CNN, RNN, Transformer, VLM은 서로 따로 노는 이름들이 아니라, <strong>입력의 성격에 따라 다른 도구를 쓰는 AI 제품 설계 도구상자</strong>로 보인다.</p>
+      </article>
+      <nav class="page-nav"><span></span><a class="nav-link" href="../ai-specialist-day3-on-device-ai-teachable-notes-140l6o/">Next<br><strong>AI Specialist Day3 On Device AI Teachable Notes</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: currentTheme() === 'dark' ? 'dark' : 'default'
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>
