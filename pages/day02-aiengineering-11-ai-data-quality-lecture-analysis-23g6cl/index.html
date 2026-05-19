@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11-AI-품질-데이터품질 강의 분석 노트 - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY02-AIEngineering/11-ai_data_quality_lecture_analysis.md</p>
+    <h1>11-AI-품질-데이터품질 강의 분석 노트</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:28:47 UTC</span>
+      <span>16 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day02-aiengineering.html">Day 2 — AI Engineering</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-한-줄-요약">1. 한 줄 요약</a></li><li class="toc-item toc-l2"><a href="#2-왜-데이터-품질이-중요한가">2. 왜 데이터 품질이 중요한가</a></li><li class="toc-item toc-l2"><a href="#3-iso-iec-25012와-iso-iec-5259-2의-차이">3. ISO/IEC 25012와 ISO/IEC 5259-2의 차이</a></li><li class="toc-item toc-l2"><a href="#iso-iec-25012-2008">ISO/IEC 25012:2008</a></li><li class="toc-item toc-l2"><a href="#iso-iec-5259-2-2024">ISO/IEC 5259-2:2024</a></li><li class="toc-item toc-l2"><a href="#4-데이터-품질-특성의-네-가지-관점">4. 데이터 품질 특성의 네 가지 관점</a></li><li class="toc-item toc-l2"><a href="#4-1-데이터-관리-관점-governance">4.1 데이터 관리 관점: Governance</a></li><li class="toc-item toc-l2"><a href="#4-2-데이터-설계-관점-architecture-design">4.2 데이터 설계 관점: Architecture &amp;amp; Design</a></li><li class="toc-item toc-l2"><a href="#4-3-데이터-값-관점-value">4.3 데이터 값 관점: Value</a></li><li class="toc-item toc-l2"><a href="#4-4-데이터-운영-관점-operations">4.4 데이터 운영 관점: Operations</a></li><li class="toc-item toc-l2"><a href="#5-qa별-주요-데이터-품질-특성">5. QA별 주요 데이터 품질 특성</a></li><li class="toc-item toc-l2"><a href="#5-1-기능-정확성">5.1 기능 정확성</a></li><li class="toc-item toc-l2"><a href="#5-2-강건성">5.2 강건성</a></li><li class="toc-item toc-l2"><a href="#5-3-프라이버시">5.3 프라이버시</a></li><li class="toc-item toc-l2"><a href="#5-4-공정성">5.4 공정성</a></li><li class="toc-item toc-l2"><a href="#5-5-수행-효율성">5.5 수행 효율성</a></li><li class="toc-item toc-l2"><a href="#5-6-설명-용이성">5.6 설명 용이성</a></li><li class="toc-item toc-l2"><a href="#6-voice-assistant-실무-관점에서-특히-봐야-할-포인트">6. Voice Assistant 실무 관점에서 특히 봐야 할 포인트</a></li><li class="toc-item toc-l2"><a href="#6-1-모델-성능-보다-데이터-운영-체계-를-봐야-한다">6.1 “모델 성능”보다 “데이터 운영 체계”를 봐야 한다</a></li><li class="toc-item toc-l2"><a href="#6-2-asr-nlu-dialogue-llm-tts마다-필요한-dq-특성이-다르다">6.2 ASR, NLU, Dialogue, LLM, TTS마다 필요한 DQ 특성이 다르다</a></li><li class="toc-item toc-l2"><a href="#6-3-데이터-품질은-release-gate에-들어가야-한다">6.3 데이터 품질은 release gate에 들어가야 한다</a></li><li class="toc-item toc-l2"><a href="#6-4-평균-지표만-보면-안-된다">6.4 평균 지표만 보면 안 된다</a></li><li class="toc-item toc-l2"><a href="#7-이-강의에서-헷갈리기-쉬운-개념-정리">7. 이 강의에서 헷갈리기 쉬운 개념 정리</a></li><li class="toc-item toc-l2"><a href="#accuracy-vs-consistency">Accuracy vs Consistency</a></li><li class="toc-item toc-l2"><a href="#completeness-vs-relevance">Completeness vs Relevance</a></li><li class="toc-item toc-l2"><a href="#diversity-vs-balance-vs-representativeness">Diversity vs Balance vs Representativeness</a></li><li class="toc-item toc-l2"><a href="#currentness-vs-timeliness">Currentness vs Timeliness</a></li><li class="toc-item toc-l2"><a href="#similarity">Similarity</a></li><li class="toc-item toc-l2"><a href="#8-실제-제품-개발에-적용하는-체크리스트">8. 실제 제품 개발에 적용하는 체크리스트</a></li><li class="toc-item toc-l2"><a href="#기능-정확성-체크">기능 정확성 체크</a></li><li class="toc-item toc-l2"><a href="#강건성-체크">강건성 체크</a></li><li class="toc-item toc-l2"><a href="#프라이버시-체크">프라이버시 체크</a></li><li class="toc-item toc-l2"><a href="#공정성-체크">공정성 체크</a></li><li class="toc-item toc-l2"><a href="#수행-효율성-체크">수행 효율성 체크</a></li><li class="toc-item toc-l2"><a href="#설명-용이성-체크">설명 용이성 체크</a></li><li class="toc-item toc-l2"><a href="#9-강의-슬라이드별-핵심-해석">9. 강의 슬라이드별 핵심 해석</a></li><li class="toc-item toc-l2"><a href="#3-page-데이터-품질의-중요성">3 page: 데이터 품질의 중요성</a></li><li class="toc-item toc-l2"><a href="#4-page-데이터-품질-모델">4 page: 데이터 품질 모델</a></li><li class="toc-item toc-l2"><a href="#6-7-page-데이터-품질-특성-분류">6~7 page: 데이터 품질 특성 분류</a></li><li class="toc-item toc-l2"><a href="#8-11-page-관리-설계-관점-예시">8~11 page: 관리/설계 관점 예시</a></li><li class="toc-item toc-l2"><a href="#10-12-page-데이터-값-구성-관점">10~12 page: 데이터 값/구성 관점</a></li><li class="toc-item toc-l2"><a href="#13-14-page-데이터-운영-관점">13~14 page: 데이터 운영 관점</a></li><li class="toc-item toc-l2"><a href="#16-17-page-qa별-주요-dq-특성">16~17 page: QA별 주요 DQ 특성</a></li><li class="toc-item toc-l2"><a href="#10-실무적으로-보완해서-봐야-할-부분">10. 실무적으로 보완해서 봐야 할 부분</a></li><li class="toc-item toc-l2"><a href="#10-1-similarity는-항상-나쁜-것은-아니다">10.1 Similarity는 항상 나쁜 것은 아니다</a></li><li class="toc-item toc-l2"><a href="#10-2-representativeness와-balance는-충돌할-수-있다">10.2 Representativeness와 Balance는 충돌할 수 있다</a></li><li class="toc-item toc-l2"><a href="#10-3-데이터-품질은-한-번-측정하고-끝나는-것이-아니다">10.3 데이터 품질은 한 번 측정하고 끝나는 것이 아니다</a></li><li class="toc-item toc-l2"><a href="#11-시험-강의-답변용으로-정리하면">11. 시험/강의 답변용으로 정리하면</a></li><li class="toc-item toc-l2"><a href="#12-deep-dive-링크">12. Deep-dive 링크</a></li><li class="toc-item toc-l2"><a href="#13-voice-assistant-실무-관점-최종-takeaway">13. Voice Assistant 실무 관점 최종 takeaway</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h1 id="11-ai-품질-데이터품질-강의-분석-노트">11-AI-품질-데이터품질 강의 분석 노트</h1>
+<h2 id="1-한-줄-요약">1. 한 줄 요약</h2>
+<p>이 강의의 핵심은 <strong>AI 품질은 모델만으로 결정되지 않고, 학습·검증·운영에 쓰이는 데이터의 품질이 기능 정확성, 강건성, 공정성, 프라이버시, 설명 가능성, 수행 효율성을 좌우한다</strong>는 것이다.</p>
+<p>특히 AI 시스템에서 데이터 품질은 단순히 “데이터가 깨끗한가?”의 문제가 아니라, 다음 세 가지를 결정한다.</p>
+<ul><li><strong>Intelligence</strong>: 모델이 얼마나 정확하게 예측하는가</li><li><strong>Survival</strong>: 실제 운영 환경 변화에서도 얼마나 오래 버티는가</li><li><strong>Trustworthiness</strong>: 사용자가 시스템을 신뢰하고 사회적으로 수용 가능한가</li></ul>
+<p>Voice Interaction 제품 관점에서는 ASR, NLU, Dialogue Manager, LLM, TTS 각각의 모델 품질뿐 아니라, 이들을 학습·평가·운영하는 데이터의 품질이 제품의 실제 체감 품질을 결정한다.</p>
+<hr>
+<h2 id="2-왜-데이터-품질이-중요한가">2. 왜 데이터 품질이 중요한가</h2>
+<p>강의는 데이터 품질을 “모델의 지능을 넘어 시스템의 수명과 사회적 수용성을 결정하는 아키텍처적 골격”이라고 설명한다.</p>
+<p>이 표현은 상당히 정확하다. AI 제품에서 데이터는 단순 입력 재료가 아니라, 모델의 행동 범위를 결정하는 <strong>운영 자산</strong>이다.</p>
+<p>예를 들어 Voice Assistant 같은 Voice Assistant에서 “불 꺼줘”라는 명령을 처리한다고 하자.</p>
+<p>이 명령이 잘 동작하려면 다음 데이터가 모두 좋아야 한다.</p>
+<ul><li>ASR = Automatic Speech Recognition 학습 데이터: 다양한 억양, 발음, 소음 환경</li><li>NLU = Natural Language Understanding 데이터: intent, slot, domain annotation</li><li>Dialogue 데이터: multi-turn context, clarification, fallback 사례</li><li>Device state 데이터: TV, 조명, 앱, 계정 상태</li><li>평가 데이터: 실제 사용자 발화와 운영 실패 케이스</li><li>로그 데이터: 오류 원인 추적과 재학습에 필요한 trace</li></ul>
+<p>즉, 모델 구조가 좋아도 데이터가 편향되거나 오래되었거나, 운영 환경을 반영하지 못하면 실제 제품 품질은 무너진다.</p>
+<hr>
+<h2 id="3-iso-iec-25012와-iso-iec-5259-2의-차이">3. ISO/IEC 25012와 ISO/IEC 5259-2의 차이</h2>
+<p>강의에서는 두 가지 데이터 품질 모델을 비교한다.</p>
+<h2 id="iso-iec-25012-2008">ISO/IEC 25012:2008</h2>
+<p>이 표준은 전통적인 정보 시스템의 데이터 품질 모델에 가깝다.</p>
+<p>주요 관심은 다음과 같다.</p>
+<ul><li>데이터가 정확한가</li><li>빠진 값이 없는가</li><li>일관적인가</li><li>접근 가능한가</li><li>추적 가능한가</li><li>시스템 간 이동 가능한가</li></ul>
+<p>즉, 데이터베이스나 업무 시스템에서 “저장된 데이터가 신뢰할 만한가?”를 보는 관점이다.</p>
+<h2 id="iso-iec-5259-2-2024">ISO/IEC 5259-2:2024</h2>
+<p>이 표준은 AI/ML 시스템의 데이터 품질을 다루기 때문에 훨씬 더 AI 제품에 가깝다.</p>
+<p>중요한 차이는 다음이다.</p>
+<ul><li>데이터가 모델 학습에 효과적인가</li><li>실제 운영 분포를 대표하는가</li><li>특정 집단이나 상황에 치우치지 않았는가</li><li>학습/검증/운영 생애주기 전체에서 관리 가능한가</li><li>규제, 감사, 추적, 최신성 요구를 만족하는가</li></ul>
+<p>Voice Interaction 제품에서는 ISO/IEC 5259-2 관점이 더 직접적으로 중요하다. ASR corpus나 NLU annotation이 “저장 형식상 완전하다”는 것만으로는 부족하다. 실제 사용자 발화 분포, 신조어, 지역 억양, TV 환경 소음, 새로운 앱 이름, 신규 기능 명령어까지 반영해야 한다.</p>
+<hr>
+<h2 id="4-데이터-품질-특성의-네-가지-관점">4. 데이터 품질 특성의 네 가지 관점</h2>
+<p>강의는 데이터 품질 특성을 크게 네 관점으로 나눈다.</p>
+<h2 id="4-1-데이터-관리-관점-governance">4.1 데이터 관리 관점: Governance</h2>
+<p>핵심 질문은 다음이다.</p>
+<blockquote><p>이 데이터는 법적·윤리적으로 문제없이 수집·처리되었고, 출처와 처리 이력을 추적할 수 있는가?</p></blockquote>
+<p>대표 특성은 다음이다.</p>
+<ul><li>Compliance</li><li>Credibility</li><li>Traceability</li><li>Auditability</li></ul>
+<p>Voice Interaction에서는 특히 중요하다. 음성 데이터는 개인 식별 가능성이 높고, 발화 내용에 민감 정보가 포함될 수 있다. 따라서 데이터 수집 동의, 익명화, 접근 권한, 보존 기간, 삭제 요청 처리, 학습 데이터 반영 여부 추적이 모두 필요하다.</p>
+<p>실무 리스크는 다음이다.</p>
+<ul><li>동의 범위를 벗어난 음성 로그 학습 사용</li><li>특정 국가/지역 규제 위반</li><li>개인정보 삭제 요청 후에도 학습 데이터에 잔존</li><li>문제가 발생했을 때 어떤 데이터가 어떤 모델에 들어갔는지 추적 불가</li></ul>
+<p>Voice Assistant 실무 관점에서는 “모델 성능이 좋아진다”는 이유만으로 로그 데이터를 무조건 학습에 넣으면 안 된다. 데이터 lineage와 compliance gate가 먼저 있어야 한다.</p>
+<hr>
+<h2 id="4-2-데이터-설계-관점-architecture-design">4.2 데이터 설계 관점: Architecture &amp; Design</h2>
+<p>핵심 질문은 다음이다.</p>
+<blockquote><p>모델이 문제를 풀기에 적절한 수준으로 데이터가 설계되어 있는가?</p></blockquote>
+<p>대표 특성은 다음이다.</p>
+<ul><li>Identifiability</li><li>Precision</li><li>Understandability</li></ul>
+<p>Voice Interaction 예시로 보면 다음과 같다.</p>
+<ul><li>Intent label이 너무 coarse하면 모델이 세부 동작을 구분하지 못한다.</li><li>Slot schema가 너무 세밀하면 annotation 비용과 오류가 증가한다.</li><li>Label definition이 불명확하면 annotator마다 다르게 태깅한다.</li><li>같은 발화를 어떤 사람은 <code>PlayContent</code>, 어떤 사람은 <code>LaunchApp</code>으로 라벨링하면 모델이 혼란스러워진다.</li></ul>
+<p>예를 들어 사용자가 “넷플릭스에서 기생충 틀어줘”라고 했을 때 필요한 정보는 다음이다.</p>
+<ul><li>domain: Entertainment</li><li>intent: PlayContent</li><li>app: Netflix</li><li>content_title: 기생충</li><li>device_state: 앱 설치 여부, 로그인 상태, 국가별 콘텐츠 제공 여부</li></ul>
+<p>데이터 설계가 잘못되면 모델 정확도 문제가 아니라 product requirement와 schema 설계 문제가 된다.</p>
+<hr>
+<h2 id="4-3-데이터-값-관점-value">4.3 데이터 값 관점: Value</h2>
+<p>핵심 질문은 다음이다.</p>
+<blockquote><p>실제 데이터 값이 정확하고, 완전하고, 다양하고, 대표성이 있으며, 모델 학습에 유효한가?</p></blockquote>
+<p>대표 특성은 다음이다.</p>
+<ul><li>Accuracy</li><li>Completeness</li><li>Diversity</li><li>Representativeness</li><li>Balance</li><li>Effectiveness</li><li>Relevance</li><li>Similarity</li><li>Consistency</li><li>Currentness</li></ul>
+<p>AI 모델 품질에 가장 직접적으로 영향을 주는 영역이다.</p>
+<p>Voice Interaction 예시로 보면 다음과 같다.</p>
+<ul><li>Accuracy: 발화와 intent/slot label이 맞는가</li><li>Completeness: 필요한 slot이 빠지지 않았는가</li><li>Diversity: 다양한 억양, 속도, 배경 소음, 표현 방식이 포함되었는가</li><li>Representativeness: 실제 사용자 분포와 유사한가</li><li>Balance: 특정 intent, 특정 언어, 특정 연령/성별/지역에 치우치지 않았는가</li><li>Relevance: 실제 제품 기능과 관련 있는 발화인가</li><li>Currentness: 최신 앱, 콘텐츠, 기능, 표현을 반영하는가</li><li>Similarity: 중복 샘플이 너무 많아 overfitting을 유발하지 않는가</li></ul>
+<p>중요한 점은 <code>Diversity</code>, <code>Representativeness</code>, <code>Balance</code>는 비슷해 보이지만 다르다는 것이다.</p>
+<ul><li>Diversity는 다양한 케이스가 포함되어 있는가</li><li>Representativeness는 실제 운영 분포를 잘 대표하는가</li><li>Balance는 특정 집단이나 class가 과도하게 많거나 적지 않은가</li></ul>
+<p>예를 들어 ASR 데이터에 사투리 발화가 많다고 해서 반드시 representative한 것은 아니다. 실제 사용자 중 사투리 비율보다 과도하게 많으면 representativeness는 떨어질 수 있다. 반대로 실제 분포만 따르다 보면 소수 집단 데이터가 너무 적어져 fairness나 robustness 문제가 생길 수 있다.</p>
+<hr>
+<h2 id="4-4-데이터-운영-관점-operations">4.4 데이터 운영 관점: Operations</h2>
+<p>핵심 질문은 다음이다.</p>
+<blockquote><p>데이터가 운영 환경에서 적시에 접근 가능하고, 효율적으로 처리되며, 장애 발생 시 복구 가능한가?</p></blockquote>
+<p>대표 특성은 다음이다.</p>
+<ul><li>Timeliness</li><li>Efficiency</li><li>Accessibility</li><li>Availability</li><li>Recoverability</li><li>Portability</li></ul>
+<p>Voice Interaction 실무에서는 이 부분이 자주 과소평가된다.</p>
+<p>예를 들어 Voice Assistant 운영 중 특정 신규 TV 모델에서 “HDMI 1로 바꿔줘” 명령 실패율이 급증했다고 하자. 이때 다음이 가능해야 한다.</p>
+<ul><li>로그가 빠르게 수집되는가</li><li>장애 발화와 device context를 쉽게 추출할 수 있는가</li><li>annotation/replay/evaluation pipeline에 즉시 넣을 수 있는가</li><li>재학습 또는 prompt/template 수정 후 regression test가 가능한가</li><li>배포 후 지표를 모니터링하고 rollback할 수 있는가</li></ul>
+<p>데이터가 있어도 접근이 어렵고, 추출에 며칠 걸리고, 포맷이 제각각이면 운영 품질은 무너진다.</p>
+<hr>
+<h2 id="5-qa별-주요-데이터-품질-특성">5. QA별 주요 데이터 품질 특성</h2>
+<p>강의 후반부는 시스템 QA별로 어떤 데이터 품질 특성이 중요한지 정리한다.</p>
+<h2 id="5-1-기능-정확성">5.1 기능 정확성</h2>
+<p>긍정적 영향:</p>
+<ul><li>Accuracy</li><li>Completeness</li><li>Consistency</li><li>Currentness</li><li>Effectiveness</li><li>Relevance</li><li>Representativeness</li><li>Diversity</li><li>Balance</li></ul>
+<p>부정적 영향:</p>
+<ul><li>Similarity</li></ul>
+<p>기능 정확성은 모델이 정답을 맞히는 능력이다. 데이터의 참값이 맞고, 빠진 정보가 없고, 최신 상태이며, 실제 사용 환경을 대표해야 정확도가 올라간다.</p>
+<p>하지만 Similarity가 높으면 문제가 생긴다. 같은 패턴의 중복 데이터가 많으면 validation score는 좋아 보일 수 있지만 실제 운영에서는 약하다. 이것은 데이터 leakage 또는 overfitting 문제로 이어진다.</p>
+<p>Voice Interaction에서는 다음이 대표 사례다.</p>
+<ul><li>같은 template 발화만 대량 증강: “TV 켜줘”, “TV를 켜줘”, “텔레비전 켜줘”</li><li>실제 사용자는 “화면 좀 켜봐”, “티비 다시 켜”, “꺼진 거 켜줘”처럼 말함</li><li>offline test accuracy는 높지만 live traffic에서는 실패</li></ul>
+<p>따라서 기능 정확성을 볼 때는 단순 sample count가 아니라 unique pattern, real traffic coverage, long-tail coverage를 봐야 한다.</p>
+<hr>
+<h2 id="5-2-강건성">5.2 강건성</h2>
+<p>긍정적 영향:</p>
+<ul><li>Diversity</li></ul>
+<p>부정적 영향:</p>
+<ul><li>강의 표에서는 N/A</li></ul>
+<p>강건성은 정상 입력뿐 아니라 예외적이고 불완전한 입력에서도 성능을 유지하는 능력이다.</p>
+<p>Voice Interaction에서 강건성은 매우 중요하다. 사용자의 실제 발화는 교과서처럼 들어오지 않는다.</p>
+<ul><li>중간에 말이 끊김</li><li>TV 소리와 겹침</li><li>가족 대화가 섞임</li><li>발음이 부정확함</li><li>“그거 틀어줘”처럼 지시 대상이 생략됨</li><li>네트워크 지연이나 device state mismatch 발생</li><li>ASR partial result가 잘못 들어옴</li></ul>
+<p>Diversity가 부족하면 이런 상황에서 모델이 깨진다.</p>
+<p>단, 여기서 주의할 점이 있다. 강의 표에서는 강건성의 부정적 DQ 특성을 N/A로 두었지만, 실무적으로는 다음도 강건성을 해칠 수 있다.</p>
+<ul><li>잘못 라벨링된 noisy data</li><li>운영 분포와 맞지 않는 synthetic data</li><li>과도한 중복 데이터</li><li>outdated scenario</li><li>adversarial phrase 부족</li><li>edge case만 과도하게 넣어 normal case accuracy가 떨어지는 imbalance</li></ul>
+<p>즉, 강의 표는 간단화를 위해 N/A라고 했지만, 실제 제품에서는 부정적 데이터 요인도 반드시 관리해야 한다.</p>
+<hr>
+<h2 id="5-3-프라이버시">5.3 프라이버시</h2>
+<p>긍정적 영향:</p>
+<ul><li>Compliance</li></ul>
+<p>부정적 영향:</p>
+<ul><li>Identifiability</li></ul>
+<p>프라이버시는 음성 제품에서 핵심 리스크다.</p>
+<p>Compliance는 법적·정책적 방어막이다. 하지만 Identifiability가 높으면 데이터 내 개인을 재식별할 수 있어 위험하다.</p>
+<p>Voice Interaction 데이터는 다음 이유로 민감하다.</p>
+<ul><li>음성 자체가 생체 정보일 수 있음</li><li>발화 내용에 주소, 이름, 계정, 가족 관계, 생활 패턴이 포함될 수 있음</li><li>TV 시청 이력, 앱 사용 패턴, 검색 기록과 결합되면 재식별 가능성이 높아짐</li><li>household device 특성상 여러 사람의 발화가 섞임</li></ul>
+<p>따라서 음성 데이터는 익명화만으로 충분하지 않다. access control, retention policy, purpose limitation, deletion propagation, model training exclusion mechanism이 필요하다.</p>
+<hr>
+<h2 id="5-4-공정성">5.4 공정성</h2>
+<p>긍정적 영향:</p>
+<ul><li>Diversity</li><li>Balance</li></ul>
+<p>부정적 영향:</p>
+<ul><li>강의 표에서는 N/A</li></ul>
+<p>공정성은 특정 사용자 집단에서 시스템 품질이 불리하게 낮아지지 않도록 하는 것이다.</p>
+<p>Voice Interaction에서는 다음이 공정성 이슈가 될 수 있다.</p>
+<ul><li>특정 억양이나 방언 사용자에서 ASR 오류율 증가</li><li>고령층 발화 속도/발음에서 인식률 저하</li><li>어린이 음성 인식 품질 저하</li><li>비원어민 발화에서 intent recognition 실패</li><li>특정 국가/언어에서 fallback rate 증가</li><li>장애가 있는 사용자의 발화 패턴 미지원</li></ul>
+<p>Diversity는 다양한 사용자와 상황을 포함시키고, Balance는 특정 집단이 과소대표되지 않도록 한다.</p>
+<p>단, fairness에서는 실제 분포를 그대로 따르는 것만으로 충분하지 않다. 실제 사용자가 95:5 분포라 하더라도 5% 집단에서 품질이 심각하게 낮으면 제품 리스크가 된다. 따라서 operational metric은 전체 평균뿐 아니라 subgroup metric을 봐야 한다.</p>
+<hr>
+<h2 id="5-5-수행-효율성">5.5 수행 효율성</h2>
+<p>긍정적 영향:</p>
+<ul><li>Efficiency</li><li>Relevance</li><li>Timeliness</li></ul>
+<p>부정적 영향:</p>
+<ul><li>Similarity</li></ul>
+<p>수행 효율성은 학습, 추론, 데이터 처리에 필요한 시간과 자원을 줄이는 품질이다.</p>
+<p>데이터가 효율적으로 저장되고 처리되면 다음이 좋아진다.</p>
+<ul><li>학습 시간 감소</li><li>GPU 비용 절감</li><li>로그 분석 속도 향상</li><li>재학습 cycle 단축</li><li>online evaluation latency 감소</li><li>feature pipeline 안정성 향상</li></ul>
+<p>Relevance가 낮은 데이터는 학습에 노이즈를 넣고 비용만 늘린다. Similarity가 높은 데이터는 중복 학습으로 자원을 낭비한다.</p>
+<p>Voice Interaction에서는 다음이 중요하다.</p>
+<ul><li>ASR audio storage format 최적화</li><li>transcript/annotation schema 표준화</li><li>feature extraction caching</li><li>중복 발화 제거</li><li>real traffic 기반 high-value sample selection</li><li>regression test set과 training set 분리</li><li>latency budget 관리</li></ul>
+<p>수행 효율성은 단순 서버 비용 문제가 아니라 release velocity와 rollback 대응력에 직접 영향을 준다.</p>
+<hr>
+<h2 id="5-6-설명-용이성">5.6 설명 용이성</h2>
+<p>긍정적 영향:</p>
+<ul><li>Understandability</li><li>Traceability</li><li>Auditability</li></ul>
+<p>부정적 영향:</p>
+<ul><li>강의 표에서는 N/A</li></ul>
+<p>설명 용이성은 모델이 왜 그런 결과를 냈는지, 또는 최소한 어떤 데이터와 절차를 통해 그런 모델이 만들어졌는지 설명할 수 있는 능력이다.</p>
+<p>Voice Interaction에서 설명 가능성은 다음 상황에서 필요하다.</p>
+<ul><li>특정 intent가 갑자기 실패율 증가</li><li>사용자가 위험한 명령으로 오인식됨</li><li>신규 모델 배포 후 특정 국가에서 품질 저하</li><li>법무/개인정보/품질 조직이 데이터 사용 근거 요청</li><li>고객 VOC = Voice of Customer 이슈가 임원 보고로 escalated됨</li><li>rollback 여부를 판단해야 함</li></ul>
+<p>이때 필요한 것은 단순히 모델 내부 attention map이 아니다. 더 실무적인 설명은 다음이다.</p>
+<ul><li>이 모델은 어떤 데이터 버전으로 학습되었나</li><li>어떤 annotation guideline을 사용했나</li><li>어떤 evaluation set을 통과했나</li><li>어떤 known limitation이 있었나</li><li>특정 실패 발화가 training/evaluation에 있었나</li><li>이전 모델 대비 어떤 intent/domain에서 regression이 있었나</li><li>누가 승인했고 어떤 gate를 통과했나</li></ul>
+<p>따라서 설명 용이성은 model explainability만의 문제가 아니라 MLOps = Machine Learning Operations와 governance 문제다.</p>
+<hr>
+<h2 id="6-voice-assistant-실무-관점에서-특히-봐야-할-포인트">6. Voice Assistant 실무 관점에서 특히 봐야 할 포인트</h2>
+<h2 id="6-1-모델-성능-보다-데이터-운영-체계-를-봐야-한다">6.1 “모델 성능”보다 “데이터 운영 체계”를 봐야 한다</h2>
+<p>모델 accuracy 하나만 보면 위험하다. 실제 제품에서는 다음 질문이 더 중요하다.</p>
+<ul><li>evaluation data가 real traffic을 대표하는가</li><li>long-tail 발화가 포함되어 있는가</li><li>국가/언어/디바이스별 subgroup metric이 있는가</li><li>신규 기능 추가 시 data schema가 깨지지 않는가</li><li>live issue가 발생했을 때 데이터를 빠르게 추출할 수 있는가</li><li>재학습/재평가/rollback loop가 준비되어 있는가</li></ul>
+<h2 id="6-2-asr-nlu-dialogue-llm-tts마다-필요한-dq-특성이-다르다">6.2 ASR, NLU, Dialogue, LLM, TTS마다 필요한 DQ 특성이 다르다</h2>
+<p>ASR에서는 Diversity, Representativeness, Currentness가 중요하다.</p>
+<ul><li>억양</li><li>소음</li><li>거리</li><li>마이크 품질</li><li>TV 자체 소리</li><li>발화 속도</li><li>지역/언어 차이</li></ul>
+<p>NLU에서는 Accuracy, Consistency, Completeness, Understandability가 중요하다.</p>
+<ul><li>intent/slot annotation 품질</li><li>schema 정의</li><li>label consistency</li><li>ambiguous utterance handling</li></ul>
+<p>Dialogue Manager에서는 Traceability, Completeness, Relevance가 중요하다.</p>
+<ul><li>multi-turn context</li><li>user state</li><li>device state</li><li>fallback path</li><li>clarification history</li></ul>
+<p>LLM 기반 응답에서는 Relevance, Compliance, Traceability, Timeliness가 중요하다.</p>
+<ul><li>RAG = Retrieval-Augmented Generation source freshness</li><li>prompt template version</li><li>tool call log</li><li>hallucination control</li><li>policy filtering</li></ul>
+<p>TTS = Text-to-Speech에서는 Diversity와 Balance가 중요하다.</p>
+<ul><li>음색</li><li>발음</li><li>prosody</li><li>language switching</li><li>accessibility</li><li>감정 표현의 과잉/부족</li></ul>
+<h2 id="6-3-데이터-품질은-release-gate에-들어가야-한다">6.3 데이터 품질은 release gate에 들어가야 한다</h2>
+<p>AI 기능 release 전에는 software test만으로 부족하다. 최소한 다음 gate가 필요하다.</p>
+<ul><li>training data version freeze</li><li>evaluation data freeze</li><li>data leakage check</li><li>duplicate/similarity check</li><li>subgroup metric check</li><li>latency and throughput check</li><li>privacy/compliance check</li><li>rollback dataset compatibility check</li><li>live monitoring dashboard 준비</li><li>canary release 기준 정의</li></ul>
+<h2 id="6-4-평균-지표만-보면-안-된다">6.4 평균 지표만 보면 안 된다</h2>
+<p>Voice Interaction 제품은 전체 success rate가 좋아도 특정 domain에서 치명적이면 실패다.</p>
+<p>예를 들어 전체 성공률이 95%라도 다음이면 문제가 된다.</p>
+<ul><li>고령층 ASR 성공률 75%</li><li>특정 국가의 YouTube 명령 성공률 70%</li><li>신규 TV 모델의 HDMI control 실패율 급증</li><li>특정 앱 이름을 계속 잘못 인식</li><li>noise 환경에서 fallback rate 증가</li></ul>
+<p>따라서 DQ 관점에서 data slice와 subgroup analysis가 필수다.</p>
+<hr>
+<h2 id="7-이-강의에서-헷갈리기-쉬운-개념-정리">7. 이 강의에서 헷갈리기 쉬운 개념 정리</h2>
+<h2 id="accuracy-vs-consistency">Accuracy vs Consistency</h2>
+<p>Accuracy는 데이터가 참값과 맞는지다.</p>
+<p>Consistency는 데이터가 서로 모순되지 않는지다.</p>
+<p>예를 들어 같은 발화 “넷플릭스 켜줘”가 어떤 데이터에서는 <code>LaunchApp</code>, 다른 데이터에서는 <code>PlayContent</code>로 라벨링되어 있다면 consistency 문제가 있다. 둘 중 하나가 제품 정의상 틀렸다면 accuracy 문제도 된다.</p>
+<h2 id="completeness-vs-relevance">Completeness vs Relevance</h2>
+<p>Completeness는 필요한 정보가 빠지지 않았는지다.</p>
+<p>Relevance는 불필요한 데이터나 노이즈가 없는지다.</p>
+<p>예를 들어 “유튜브에서 BTS 영상 틀어줘”에서 app과 content slot이 빠지면 completeness 문제다. 반대로 TV voice command 학습에 무관한 잡담 데이터가 들어가면 relevance 문제다.</p>
+<h2 id="diversity-vs-balance-vs-representativeness">Diversity vs Balance vs Representativeness</h2>
+<p>Diversity는 다양한 케이스가 있는지다.</p>
+<p>Balance는 class나 subgroup이 지나치게 치우치지 않았는지다.</p>
+<p>Representativeness는 실제 운영 환경의 분포와 유사한지다.</p>
+<p>세 개는 동시에 만족하기 어렵다. 실무에서는 목적에 따라 우선순위를 조정해야 한다.</p>
+<ul><li>기능 정확성: representativeness 우선</li><li>강건성: diversity 우선</li><li>공정성: balance와 subgroup coverage 우선</li><li>rare failure 대응: long-tail diversity 우선</li></ul>
+<h2 id="currentness-vs-timeliness">Currentness vs Timeliness</h2>
+<p>Currentness는 데이터 내용이 최신 상태인지다.</p>
+<p>Timeliness는 데이터가 필요한 시점에 지연 없이 사용 가능한지다.</p>
+<p>예를 들어 최신 앱 이름이 반영되어 있으면 currentness가 좋다. 장애 로그가 5분 내 분석 pipeline에 들어오면 timeliness가 좋다.</p>
+<h2 id="similarity">Similarity</h2>
+<p>Similarity는 데이터 간 유사성이다. 적당한 유사성은 일반화에 도움이 될 수 있지만, 중복이 많으면 overfitting과 자원 낭비를 만든다.</p>
+<p>Voice Interaction에서는 template 기반 데이터 증강을 많이 쓰기 때문에 Similarity 관리가 중요하다.</p>
+<hr>
+<h2 id="8-실제-제품-개발에-적용하는-체크리스트">8. 실제 제품 개발에 적용하는 체크리스트</h2>
+<h2 id="기능-정확성-체크">기능 정확성 체크</h2>
+<ul><li>참값 label이 정확한가</li><li>필요한 slot이 누락되지 않았는가</li><li>신규 기능/앱/콘텐츠가 반영되었는가</li><li>evaluation set이 실제 traffic을 대표하는가</li><li>training/evaluation leakage가 없는가</li><li>중복 template 데이터가 과도하지 않은가</li></ul>
+<h2 id="강건성-체크">강건성 체크</h2>
+<ul><li>noise 환경 데이터가 충분한가</li><li>partial utterance와 interrupted utterance가 있는가</li><li>ASR error를 포함한 downstream NLU 평가가 있는가</li><li>device state mismatch scenario가 있는가</li><li>fallback/clarification data가 있는가</li><li>long-tail 발화가 평가에 포함되어 있는가</li></ul>
+<h2 id="프라이버시-체크">프라이버시 체크</h2>
+<ul><li>데이터 사용 동의 범위가 명확한가</li><li>음성/텍스트 로그의 PII = Personally Identifiable Information 제거가 되었는가</li><li>retention policy가 있는가</li><li>삭제 요청이 학습 데이터와 파생 데이터에 반영되는가</li><li>모델 학습 데이터 lineage가 남아 있는가</li></ul>
+<h2 id="공정성-체크">공정성 체크</h2>
+<ul><li>국가/언어/성별/연령/억양/장애 접근성 기준 slice metric이 있는가</li><li>특정 집단에서 오류율이 높지 않은가</li><li>평균 지표가 subgroup 문제를 숨기지 않는가</li><li>low-resource 언어/지역에 대한 보정 전략이 있는가</li></ul>
+<h2 id="수행-효율성-체크">수행 효율성 체크</h2>
+<ul><li>중복 데이터 제거가 되었는가</li><li>데이터 포맷이 학습/분석에 효율적인가</li><li>feature extraction이 재사용 가능한가</li><li>재학습 cycle time이 너무 길지 않은가</li><li>로그 추출과 평가 pipeline이 자동화되어 있는가</li></ul>
+<h2 id="설명-용이성-체크">설명 용이성 체크</h2>
+<ul><li>데이터 버전과 모델 버전이 연결되어 있는가</li><li>annotation guideline과 변경 이력이 남아 있는가</li><li>학습 데이터, 평가 데이터, 배포 모델 lineage가 추적되는가</li><li>품질 gate와 승인 이력이 audit 가능한가</li><li>장애 발생 시 어떤 데이터 문제인지 추적 가능한가</li></ul>
+<hr>
+<h2 id="9-강의-슬라이드별-핵심-해석">9. 강의 슬라이드별 핵심 해석</h2>
+<h2 id="3-page-데이터-품질의-중요성">3 page: 데이터 품질의 중요성</h2>
+<p>데이터 품질을 Intelligence, Survival, Trustworthiness로 나눈 구조가 핵심이다.</p>
+<p>이 구분은 AI 제품 리더가 품질을 볼 때 유용하다.</p>
+<ul><li>Intelligence: 모델 점수</li><li>Survival: 운영 지속성</li><li>Trustworthiness: 사용자/사회/규제 수용성</li></ul>
+<p>Voice Interaction에서는 단순히 “NLU accuracy가 몇 %인가”가 아니라, “이 데이터 체계로 몇 년간 제품 운영이 가능한가”를 봐야 한다.</p>
+<h2 id="4-page-데이터-품질-모델">4 page: 데이터 품질 모델</h2>
+<p>ISO/IEC 25012와 ISO/IEC 5259-2를 비교한다.</p>
+<p>전통 데이터 품질과 AI/ML 데이터 품질의 차이를 보여준다. AI/ML에서는 Diversity, Balance, Representativeness, Effectiveness, Relevance 같은 “모델 학습 영향” 특성이 더 중요해진다.</p>
+<h2 id="6-7-page-데이터-품질-특성-분류">6~7 page: 데이터 품질 특성 분류</h2>
+<p>Governance, Design, Value, Operations 네 관점으로 나눈다.</p>
+<p>실무에서는 이 네 관점이 각각 다른 조직과 연결된다.</p>
+<ul><li>Governance: 개인정보, 법무, 보안, 데이터 정책</li><li>Design: AI architect, domain owner, schema owner</li><li>Value: ML engineer, data scientist, annotation team</li><li>Operations: MLOps, backend, data platform, SRE</li></ul>
+<p>Voice Assistant 실무 관점에서는 이 경계를 이해하고 ownership을 명확히 해야 한다.</p>
+<h2 id="8-11-page-관리-설계-관점-예시">8~11 page: 관리/설계 관점 예시</h2>
+<p>자율주행 객체 인식 예시를 사용해 Compliance, Credibility, Traceability, Auditability, Identifiability, Precision, Understandability를 설명한다.</p>
+<p>Voice Interaction으로 바꾸면 다음과 같다.</p>
+<ul><li>Compliance: 음성 데이터 수집 동의</li><li>Credibility: 발화 출처와 annotation 신뢰도</li><li>Traceability: 어떤 로그가 어떤 학습셋으로 들어갔는지</li><li>Auditability: 품질 gate와 승인 기록</li><li>Identifiability: 사용자/가구/계정 재식별 위험</li><li>Precision: intent/slot schema의 granularity</li><li>Understandability: label guideline과 data dictionary 명확성</li></ul>
+<h2 id="10-12-page-데이터-값-구성-관점">10~12 page: 데이터 값/구성 관점</h2>
+<p>Effectiveness, Relevance, Accuracy, Currentness, Consistency, Completeness, Diversity, Balance, Representativeness, Similarity를 다룬다.</p>
+<p>이 부분이 실제 모델 품질에 가장 직접적이다.</p>
+<p>Voice Interaction에서는 live traffic에서 나온 failure log를 재학습에 넣기 전에 다음을 봐야 한다.</p>
+<ul><li>진짜 실패 원인인가</li><li>label이 정확한가</li><li>기존 데이터와 중복인가</li><li>특정 region/domain에 치우친 sample인가</li><li>신규 기능 반영이 필요한 currentness 이슈인가</li></ul>
+<h2 id="13-14-page-데이터-운영-관점">13~14 page: 데이터 운영 관점</h2>
+<p>Timeliness, Efficiency, Accessibility, Availability, Recoverability, Portability를 설명한다.</p>
+<p>운영 품질의 핵심이다.</p>
+<p>AI 제품에서 장애 대응은 결국 데이터 접근 속도와 pipeline 성숙도에 좌우된다. 로그를 못 찾고, feature를 재현 못 하고, evaluation set으로 돌릴 수 없으면 모델 개선도 rollback도 늦어진다.</p>
+<h2 id="16-17-page-qa별-주요-dq-특성">16~17 page: QA별 주요 DQ 특성</h2>
+<p>각 QA 속성과 관련 DQ 특성을 연결한다.</p>
+<p>이 표는 시험용 암기보다 실무 triage에 유용하다.</p>
+<p>예를 들어 제품 이슈가 발생했을 때 다음처럼 원인을 좁힐 수 있다.</p>
+<ul><li>정확도 하락: Accuracy, Currentness, Representativeness, Similarity 확인</li><li>특정 환경 실패: Diversity 확인</li><li>privacy risk: Compliance, Identifiability 확인</li><li>fairness issue: Diversity, Balance 확인</li><li>latency/cost 증가: Efficiency, Similarity 확인</li><li>설명 불가: Traceability, Auditability, Understandability 확인</li></ul>
+<hr>
+<h2 id="10-실무적으로-보완해서-봐야-할-부분">10. 실무적으로 보완해서 봐야 할 부분</h2>
+<p>강의는 전반적으로 잘 구조화되어 있지만, 실제 제품 관점에서는 몇 가지 보완이 필요하다.</p>
+<h2 id="10-1-similarity는-항상-나쁜-것은-아니다">10.1 Similarity는 항상 나쁜 것은 아니다</h2>
+<p>강의 표에서는 Similarity를 주로 부정적 요인으로 다룬다. 중복 데이터가 overfitting과 자원 낭비를 만드는 것은 맞다.</p>
+<p>하지만 유사한 데이터가 모두 나쁜 것은 아니다.</p>
+<ul><li>ASR에서는 같은 문장을 다양한 화자/소음/마이크 조건으로 녹음하면 유용하다.</li><li>NLU에서는 같은 intent의 paraphrase가 충분히 있어야 한다.</li><li>TTS에서는 비슷한 음소/문장 패턴 반복이 발음 안정성에 도움이 될 수 있다.</li></ul>
+<p>문제는 “의미 있는 variation 없이 중복되는 Similarity”다.</p>
+<h2 id="10-2-representativeness와-balance는-충돌할-수-있다">10.2 Representativeness와 Balance는 충돌할 수 있다</h2>
+<p>실제 사용자 분포를 그대로 반영하면 minority group 데이터가 부족할 수 있다. 반대로 균형을 맞추면 실제 분포와 달라질 수 있다.</p>
+<p>따라서 목적별 dataset을 분리하는 것이 좋다.</p>
+<ul><li>training set: generalization과 coverage 목적</li><li>evaluation set: real traffic representativeness 목적</li><li>fairness set: subgroup balance 목적</li><li>robustness set: edge case diversity 목적</li><li>regression set: known failure 재발 방지 목적</li></ul>
+<p>하나의 dataset으로 모든 목적을 만족시키려 하면 품질 판단이 흐려진다.</p>
+<h2 id="10-3-데이터-품질은-한-번-측정하고-끝나는-것이-아니다">10.3 데이터 품질은 한 번 측정하고 끝나는 것이 아니다</h2>
+<p>AI 시스템은 운영 중에 데이터 분포가 계속 바뀐다.</p>
+<p>Voice Interaction에서는 특히 다음 drift가 많다.</p>
+<ul><li>신규 앱 출시</li><li>콘텐츠 트렌드 변화</li><li>신조어/줄임말</li><li>국가별 사용 패턴 변화</li><li>신규 TV 모델/리모컨/마이크 특성</li><li>OS update 후 device state API 변화</li><li>LLM prompt/template 변경</li></ul>
+<p>따라서 data quality monitoring은 release 전 검사가 아니라 운영 체계여야 한다.</p>
+<hr>
+<h2 id="11-시험-강의-답변용으로-정리하면">11. 시험/강의 답변용으로 정리하면</h2>
+<p>데이터 품질은 AI 시스템에서 모델의 정확도뿐 아니라 운영 지속성, 법적·사회적 신뢰성까지 결정하는 핵심 요소다. 전통적인 ISO/IEC 25012가 구조화된 데이터 자체의 품질을 평가하는 모델이라면, ISO/IEC 5259-2는 AI/ML 생애주기에서 데이터가 모델 성능과 운영 품질에 미치는 영향을 관리하는 모델이다.</p>
+<p>데이터 품질 특성은 Governance, Design, Value, Operations 관점으로 나눌 수 있다. Governance는 Compliance, Traceability, Auditability처럼 데이터의 법적·절차적 정당성을 다루고, Design은 Precision, Identifiability, Understandability처럼 데이터 구조와 명세를 다룬다. Value는 Accuracy, Completeness, Diversity, Representativeness, Balance처럼 모델 학습에 직접 영향을 주는 데이터 값을 다루며, Operations는 Timeliness, Efficiency, Availability, Recoverability처럼 운영 환경에서 데이터가 안정적으로 쓰일 수 있는지를 다룬다.</p>
+<p>AI QA 관점에서는 기능 정확성에는 Accuracy, Completeness, Currentness, Representativeness 등이 중요하고, 강건성에는 Diversity가 중요하다. 프라이버시에는 Compliance가 긍정적이고 Identifiability는 위험 요인이며, 공정성에는 Diversity와 Balance가 중요하다. 수행 효율성에는 Efficiency, Relevance, Timeliness가 중요하고, 설명 용이성에는 Understandability, Traceability, Auditability가 중요하다.</p>
+<p>Voice Interaction 제품에서는 ASR, NLU, Dialogue Manager, LLM, TTS 각각의 데이터 품질이 다르게 작동하므로, 단일 accuracy 지표가 아니라 데이터 출처, annotation 품질, subgroup coverage, drift, privacy, latency, rollback 가능성까지 포함해 관리해야 한다.</p>
+<hr>
+<h2 id="12-deep-dive-링크">12. Deep-dive 링크</h2>
+<ul><li>ISO/IEC 25012:2008 — Data quality model
+<p><a href="https://www.iso.org/standard/35736.html" target="_blank" rel="noopener noreferrer">https://www.iso.org/standard/35736.html</a></p></li><li>ISO/IEC 5259-2:2024 — Data quality measures for analytics and machine learning
+<p><a href="https://www.iso.org/standard/81860.html" target="_blank" rel="noopener noreferrer">https://www.iso.org/standard/81860.html</a></p></li><li>Google Machine Learning Crash Course — Data quality and data preparation
+<p><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">https://developers.google.com/machine-learning/crash-course</a></p></li><li>Google Rules of Machine Learning
+<p><a href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener noreferrer">https://developers.google.com/machine-learning/guides/rules-of-ml</a></p></li><li>Microsoft Responsible AI Standard
+<p><a href="https://www.microsoft.com/en-us/ai/responsible-ai" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/ai/responsible-ai</a></p></li><li>NIST AI Risk Management Framework
+<p><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">https://www.nist.gov/itl/ai-risk-management-framework</a></p></li><li>Google Cloud — MLOps architecture and data validation
+<p><a href="https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning" target="_blank" rel="noopener noreferrer">https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning</a></p></li></ul>
+<hr>
+<h2 id="13-voice-assistant-실무-관점-최종-takeaway">13. Voice Assistant 실무 관점 최종 takeaway</h2>
+<p>이 강의에서 가져갈 핵심은 하나다.</p>
+<p><strong>AI 품질 문제를 모델 문제로만 보지 말고, 데이터 품질 특성별로 원인을 분해해서 봐야 한다.</strong></p>
+<p>실제 제품 이슈가 생기면 다음 식으로 질문해야 한다.</p>
+<ul><li>정확도 문제인가?</li><li>강건성 문제인가?</li><li>데이터 최신성 문제인가?</li><li>label consistency 문제인가?</li><li>실제 traffic을 대표하지 못한 문제인가?</li><li>특정 사용자 집단이 빠진 fairness 문제인가?</li><li>개인정보와 식별성 문제인가?</li><li>로그 접근과 재현이 안 되는 operations 문제인가?</li><li>rollout/rollback을 판단할 traceability가 없는 문제인가?</li></ul>
+<p>이 관점이 있어야 AI 시스템 품질을 “모델 성능 개선”이 아니라 “제품 운영 가능한 AI architecture”로 관리할 수 있다.</p>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day02-aiengineering-10-ai-quality-priority-tradeoff-analysis-rytm8z/index.html">Previous<br><strong>10-ai_quality_priority_tradeoff_analysis</strong></a><a class="nav-link" href="../day03-aifoundation-01-aifoundation-01-data-basics-and-applications-notes-1mgc5n/index.html">Next<br><strong>AIFoundation-01 - 데이터 기본 및 응용 강의 노트</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

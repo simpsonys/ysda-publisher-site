@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AISystemDesign-06 Performance Efficiency Design - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY07-AISystemDesign/06-AISystemDesign_06_Performance_Efficiency_Notes.md</p>
+    <h1>AISystemDesign-06 Performance Efficiency Design</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:05:28 UTC</span>
+      <span>26 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day07-aisystemdesign.html">Day 7 — AI System Design</a></div>
+    <div class="tags"><span>ai-specialist</span><span>ai-system-design</span><span>performance-efficiency</span><span>model-serving</span><span>model-compression</span><span>voice-service</span></div>
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-한-줄-핵심">1. 한 줄 핵심</a></li><li class="toc-item toc-l2"><a href="#2-전체-지도-어디를-최적화하는가">2. 전체 지도: 어디를 최적화하는가?</a></li><li class="toc-item toc-l2"><a href="#3-수행-효율성의-핵심-지표">3. 수행 효율성의 핵심 지표</a></li><li class="toc-item toc-l2"><a href="#4-model-training-관점-1-모델-압축">4. Model Training 관점 1 — 모델 압축</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#4-1-knowledge-distillation-큰-선생님의-판단-감각을-작은-학생에게-복사">4.1 Knowledge Distillation — 큰 선생님의 판단 감각을 작은 학생에게 복사</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유">기억 비유</a></li><li class="toc-item toc-l4"><a href="#왜-수행-효율성에-좋은가">왜 수행 효율성에 좋은가?</a></li><li class="toc-item toc-l4"><a href="#voice-service-적용-예">Voice Service 적용 예</a></li><li class="toc-item toc-l4"><a href="#trade-off">Trade-off</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#4-2-pruning-모델-다이어트">4.2 Pruning — 모델 다이어트</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-2">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-2">기억 비유</a></li><li class="toc-item toc-l4"><a href="#왜-수행-효율성에-좋은가-2">왜 수행 효율성에 좋은가?</a></li><li class="toc-item toc-l4"><a href="#매우-중요한-현실-포인트">매우 중요한 현실 포인트</a></li><li class="toc-item toc-l4"><a href="#trade-off-2">Trade-off</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-2">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#4-3-quantization-숫자의-해상도를-낮추기">4.3 Quantization — 숫자의 해상도를 낮추기</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-3">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-3">기억 비유</a></li><li class="toc-item toc-l4"><a href="#왜-수행-효율성에-좋은가-3">왜 수행 효율성에 좋은가?</a></li><li class="toc-item toc-l4"><a href="#ptq-vs-qat">PTQ vs QAT</a></li><li class="toc-item toc-l4"><a href="#trade-off-3">Trade-off</a></li><li class="toc-item toc-l4"><a href="#voice-service-적용-예-2">Voice Service 적용 예</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-3">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#5-모델-압축-3종-비교">5. 모델 압축 3종 비교</a></li><li class="toc-item toc-l2"><a href="#6-model-training-관점-2-학습-최적화">6. Model Training 관점 2 — 학습 최적화</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#6-1-parallel-training-여러-gpu를-공장-라인처럼-쓰기">6.1 Parallel Training — 여러 GPU를 공장 라인처럼 쓰기</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-4">Essence</a></li><li class="toc-item toc-l4"><a href="#data-parallelism">Data Parallelism</a></li><li class="toc-item toc-l4"><a href="#model-parallelism">Model Parallelism</a></li><li class="toc-item toc-l4"><a href="#주의">주의</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-4">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#6-2-peft-전체-모델을-고치지-말고-어댑터만-붙이기">6.2 PEFT — 전체 모델을 고치지 말고 어댑터만 붙이기</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-5">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-4">기억 비유</a></li><li class="toc-item toc-l4"><a href="#lora-직관">LoRA 직관</a></li><li class="toc-item toc-l4"><a href="#왜-수행-효율성에-좋은가-4">왜 수행 효율성에 좋은가?</a></li><li class="toc-item toc-l4"><a href="#한계">한계</a></li><li class="toc-item toc-l4"><a href="#voice-service-적용-예-3">Voice Service 적용 예</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-5">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#6-3-moe-전문가-콜센터">6.3 MoE — 전문가 콜센터</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-6">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-5">기억 비유</a></li><li class="toc-item toc-l4"><a href="#왜-수행-효율성에-좋은가-5">왜 수행 효율성에 좋은가?</a></li><li class="toc-item toc-l4"><a href="#위험">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-6">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#7-학습-최적화-3종-비교">7. 학습 최적화 3종 비교</a></li><li class="toc-item toc-l2"><a href="#8-data-preparation-관점-빠른-데이터-공급로-만들기">8. Data Preparation 관점 — 빠른 데이터 공급로 만들기</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#8-1-feature-store-매번-요리하지-말고-반조리-재료를-준비">8.1 Feature Store — 매번 요리하지 말고 반조리 재료를 준비</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-7">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-6">기억 비유</a></li><li class="toc-item toc-l4"><a href="#좋은-예">좋은 예</a></li><li class="toc-item toc-l4"><a href="#가장-큰-리스크-freshness">가장 큰 리스크: Freshness</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-7">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#8-2-데이터-경량화-모델이-볼-만큼만-잘라-먹이기">8.2 데이터 경량화 — 모델이 볼 만큼만 잘라 먹이기</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-8">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-7">기억 비유</a></li><li class="toc-item toc-l4"><a href="#예">예</a></li><li class="toc-item toc-l4"><a href="#voice-service-tv-적용-예">Voice Service / TV 적용 예</a></li><li class="toc-item toc-l4"><a href="#trade-off-4">Trade-off</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-8">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#8-3-선행-추론-결과-활용-화면이-안-바뀌면-다시-추론하지-말기">8.3 선행 추론 결과 활용 — 화면이 안 바뀌면 다시 추론하지 말기</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-9">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-8">기억 비유</a></li><li class="toc-item toc-l4"><a href="#좋은-상황">좋은 상황</a></li><li class="toc-item toc-l4"><a href="#리스크">리스크</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-9">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#9-data-preparation-c-c-view-예시">9. Data Preparation C&amp;amp;C View 예시</a></li><li class="toc-item toc-l2"><a href="#10-model-serving-관점-최적-실행-엔진">10. Model Serving 관점 — 최적 실행 엔진</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#10-1-serving-parallelism-복제하거나-쪼개서-serving">10.1 Serving Parallelism — 복제하거나 쪼개서 serving</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-10">Essence</a></li><li class="toc-item toc-l4"><a href="#두-가지-방식">두 가지 방식</a></li><li class="toc-item toc-l4"><a href="#리스크-2">리스크</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-10">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#10-2-dynamic-batching-조금-기다렸다가-한-번에-처리">10.2 Dynamic Batching — 조금 기다렸다가 한 번에 처리</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-11">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-9">기억 비유</a></li><li class="toc-item toc-l4"><a href="#trade-off-5">Trade-off</a></li><li class="toc-item toc-l4"><a href="#voice-service-적용">Voice Service 적용</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-11">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#10-3-inference-caching-같은-질문은-다시-계산하지-않기">10.3 Inference Caching — 같은 질문은 다시 계산하지 않기</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-12">Essence</a></li><li class="toc-item toc-l4"><a href="#좋은-상황-2">좋은 상황</a></li><li class="toc-item toc-l4"><a href="#위험-2">위험</a></li><li class="toc-item toc-l4"><a href="#voice-service-적용-예-4">Voice Service 적용 예</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-12">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#11-adaptive-inference-상황에-따라-지능-투입량-조절">11. Adaptive Inference — 상황에 따라 지능 투입량 조절</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#11-1-model-cascading-쉬운-문제는-작은-모델로-끝내기">11.1 Model Cascading — 쉬운 문제는 작은 모델로 끝내기</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-13">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-10">기억 비유</a></li><li class="toc-item toc-l4"><a href="#좋은-상황-3">좋은 상황</a></li><li class="toc-item toc-l4"><a href="#위험-3">위험</a></li><li class="toc-item toc-l4"><a href="#voice-service-적용-예-5">Voice Service 적용 예</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-13">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#11-2-부하-기반-적응적-추론-시스템이-터지기-전-지능-해상도-낮추기">11.2 부하 기반 적응적 추론 — 시스템이 터지기 전 지능 해상도 낮추기</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#essence-14">Essence</a></li><li class="toc-item toc-l4"><a href="#기억-비유-11">기억 비유</a></li><li class="toc-item toc-l4"><a href="#trigger-예">Trigger 예</a></li><li class="toc-item toc-l4"><a href="#제어-방식">제어 방식</a></li><li class="toc-item toc-l4"><a href="#trade-off-6">Trade-off</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-14">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#12-cascading-vs-load-adaptive-inference">12. Cascading vs Load-adaptive Inference</a></li><li class="toc-item toc-l2"><a href="#13-ensemble-vs-cascading-실습-답안">13. Ensemble vs Cascading 실습 답안</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#13-1-핵심-차이">13.1 핵심 차이</a></li><li class="toc-item toc-l3"><a href="#13-2-bagging-boosting-stacking이-필요한-상황">13.2 Bagging / Boosting / Stacking이 필요한 상황</a></li><li class="toc-item toc-l3"><a href="#13-3-cascading이-필요한-상황">13.3 Cascading이 필요한 상황</a></li><li class="toc-item toc-l3"><a href="#13-4-좋은-답변-예시">13.4 좋은 답변 예시</a></li></ol></li><li class="toc-item toc-l2"><a href="#14-voice-assistant-tv-voice-service-관점의-실무-의미">14. Voice Assistant / TV Voice Service 관점의 실무 의미</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#14-1-왜-이-강의가-중요한가">14.1 왜 이 강의가 중요한가?</a></li><li class="toc-item toc-l3"><a href="#14-2-voice-pipeline에서의-적용-위치">14.2 Voice Pipeline에서의 적용 위치</a></li></ol></li><li class="toc-item toc-l2"><a href="#15-흔한-오해와-방지-포인트">15. 흔한 오해와 방지 포인트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#오해-1-모델을-작게-만들면-무조건-빠르다">오해 1. 모델을 작게 만들면 무조건 빠르다</a></li><li class="toc-item toc-l3"><a href="#오해-2-quantization은-배포-직전-버튼-하나-누르면-끝이다">오해 2. Quantization은 배포 직전 버튼 하나 누르면 끝이다</a></li><li class="toc-item toc-l3"><a href="#오해-3-dynamic-batching은-무조건-좋다">오해 3. Dynamic batching은 무조건 좋다</a></li><li class="toc-item toc-l3"><a href="#오해-4-cache는-공짜-성능-향상이다">오해 4. Cache는 공짜 성능 향상이다</a></li><li class="toc-item toc-l3"><a href="#오해-5-cascading은-품질-손실-없이-비용만-줄인다">오해 5. Cascading은 품질 손실 없이 비용만 줄인다</a></li></ol></li><li class="toc-item toc-l2"><a href="#16-설계-판단-프레임">16. 설계 판단 프레임</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#model-training-compression">Model Training / Compression</a></li><li class="toc-item toc-l3"><a href="#data-preparation">Data Preparation</a></li><li class="toc-item toc-l3"><a href="#model-serving">Model Serving</a></li><li class="toc-item toc-l3"><a href="#operation">Operation</a></li></ol></li><li class="toc-item toc-l2"><a href="#18-실무형-예시-tv-voice-service-성능-효율-설계">18. 실무형 예시: TV Voice Service 성능 효율 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#상황">상황</a></li><li class="toc-item toc-l3"><a href="#효율-설계">효율 설계</a></li><li class="toc-item toc-l3"><a href="#적용-기법">적용 기법</a></li><li class="toc-item toc-l3"><a href="#핵심-판단">핵심 판단</a></li></ol></li><li class="toc-item toc-l2"><a href="#19-시험-과제용-짧은-답변-템플릿">19. 시험/과제용 짧은 답변 템플릿</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#수행-효율성-설계란">수행 효율성 설계란?</a></li><li class="toc-item toc-l3"><a href="#모델-압축-3종-설명">모델 압축 3종 설명</a></li><li class="toc-item toc-l3"><a href="#dynamic-batching-설명">Dynamic Batching 설명</a></li><li class="toc-item toc-l3"><a href="#cascading-설명">Cascading 설명</a></li></ol></li><li class="toc-item toc-l2"><a href="#20-한-달-뒤에도-남길-요약">20. 한 달 뒤에도 남길 요약</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h1 id="aisystemdesign-06-ai-설계-수행-효율성-performance-efficiency">AISystemDesign-06 — AI 설계: 수행 효율성(Performance Efficiency)</h1>
+<h2 id="1-한-줄-핵심">1. 한 줄 핵심</h2>
+<p><strong>수행 효율성 설계는 “AI가 얼마나 똑똑한가”보다 “그 지능을 얼마나 빠르고, 싸고, 안정적으로 돌릴 수 있는가”를 설계하는 영역이다.</strong></p>
+<p>쉬운 비유로 말하면:</p>
+<blockquote><p>정확성 설계가 “실력 좋은 의사 만들기”라면, 수행 효율성 설계는 “그 의사가 병원에서 환자를 밀리지 않게 빠르게 진료하도록 동선, 장비, 인력, 예약 시스템을 설계하는 것”이다.</p></blockquote>
+<hr>
+<h2 id="2-전체-지도-어디를-최적화하는가">2. 전체 지도: 어디를 최적화하는가?</h2>
+<p>강의는 수행 효율성을 크게 세 구간으로 본다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Model Training&lt;br/&gt;가벼운 지능 만들기] --&gt; B[Data Preparation&lt;br/&gt;빠르게 먹일 데이터 만들기]
+    B --&gt; C[Model Serving&lt;br/&gt;빠르게 실행하고 막히지 않게 운영]
+    C --&gt; D[Model Operation&lt;br/&gt;모니터링 / 확장 / 교체 / 제어]"><div class="mermaid">flowchart LR
+    A[Model Training&lt;br/&gt;가벼운 지능 만들기] --&gt; B[Data Preparation&lt;br/&gt;빠르게 먹일 데이터 만들기]
+    B --&gt; C[Model Serving&lt;br/&gt;빠르게 실행하고 막히지 않게 운영]
+    C --&gt; D[Model Operation&lt;br/&gt;모니터링 / 확장 / 교체 / 제어]</div></div>
+<p>핵심은 다음이다.</p>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>질문</th><th>대표 기법</th></tr></thead><tbody><tr><td>Model Training</td><td>모델 자체를 더 가볍고 학습하기 쉽게 만들 수 있나?</td><td>Knowledge Distillation, Pruning, Quantization, Parallel Training, PEFT, MoE</td></tr><tr><td>Data Preparation</td><td>모델에 들어가기 전 데이터 처리 병목을 줄일 수 있나?</td><td>Feature Store, 데이터 경량화, 선행 추론 결과 활용</td></tr><tr><td>Model Serving</td><td>추론 요청을 더 효율적으로 처리할 수 있나?</td><td>Serving Parallelism, Dynamic Batching, Inference Caching, Model Cascading, Load-adaptive Inference</td></tr><tr><td>Model Operation</td><td>부하가 몰릴 때 자동으로 버틸 수 있나?</td><td>성능 모니터링, 모델 전환, 자원 확장, fallback</td></tr></tbody></table></div>
+<p>중요한 점은 <strong>입력/출력 Guardrail을 “성능 관점의 직접 설계 대상”에서는 제외</strong>한다는 것이다. 하지만 이것은 “Guardrail을 실제 제품에서 빼도 된다”는 뜻이 아니다.</p>
+<p>현실적 해석:</p>
+<blockquote><p>수행 효율성 관점에서는 Guardrail이 latency를 늘릴 수 있으므로 최적화 대상이 아니다. 그러나 privacy, robustness, fairness, safety 요구가 있으면 반드시 들어가야 한다. 단지 그 비용을 알고 설계해야 한다.</p></blockquote>
+<hr>
+<h2 id="3-수행-효율성의-핵심-지표">3. 수행 효율성의 핵심 지표</h2>
+<p>성능을 말할 때 “빠르다” 하나로 뭉뚱그리면 설계가 망가진다. 최소한 아래 지표를 분리해서 봐야 한다.</p>
+<div class="table-wrap"><table><thead><tr><th>지표</th><th>의미</th><th>실무 해석</th></tr></thead><tbody><tr><td>Latency</td><td>한 요청이 끝날 때까지 걸리는 시간</td><td>사용자 체감 속도</td></tr><tr><td>P95 / P99 Latency</td><td>느린 상위 5% / 1% 요청의 지연</td><td>실서비스 품질의 핵심. 평균보다 중요</td></tr><tr><td>Throughput</td><td>단위 시간당 처리량</td><td>서버가 몇 명을 동시에 감당하는가</td></tr><tr><td>QPS / RPS</td><td>Queries / Requests Per Second</td><td>API 요청 처리량</td></tr><tr><td>TPS</td><td>Tokens Per Second</td><td>LLM/VLM 생성 속도</td></tr><tr><td>TTFT = Time To First Token</td><td>첫 토큰이 나올 때까지 시간</td><td>대화형 서비스 체감의 시작점</td></tr><tr><td>TPOT = Time Per Output Token</td><td>토큰 하나 생성 시간</td><td>긴 답변의 체감 속도</td></tr><tr><td>GPU Utilization</td><td>GPU 사용률</td><td>낮으면 비싼 GPU를 놀리는 것</td></tr><tr><td>VRAM Usage</td><td>GPU 메모리 사용량</td><td>모델 크기/배치 크기/동시성 한계</td></tr><tr><td>Cache Hit Rate</td><td>캐시가 맞은 비율</td><td>높을수록 중복 연산 제거</td></tr><tr><td>Cost per Request</td><td>요청 1건 처리 비용</td><td>대규모 서비스에서 생존 지표</td></tr></tbody></table></div>
+<p>Voice Assistant / TV Voice Service 관점에서는 <strong>평균 latency보다 P95/P99가 더 중요</strong>하다. 대부분 빠르더라도 가끔 5초씩 멈추면 사용자는 “안 된다”고 느낀다.</p>
+<hr>
+<h2 id="4-model-training-관점-1-모델-압축">4. Model Training 관점 1 — 모델 압축</h2>
+<h3 id="4-1-knowledge-distillation-큰-선생님의-판단-감각을-작은-학생에게-복사">4.1 Knowledge Distillation — 큰 선생님의 판단 감각을 작은 학생에게 복사</h3>
+<h4 id="essence">Essence</h4>
+<p><strong>Knowledge Distillation은 대형 Teacher model의 판단 분포를 작은 Student model이 따라 하게 만들어, 작은 모델이 큰 모델처럼 행동하도록 학습시키는 방법이다.</strong></p>
+<h4 id="기억-비유">기억 비유</h4>
+<p>정답지만 주는 것이 아니라, 선생님이 문제를 풀 때의 “고민 흔적”까지 알려주는 것이다.</p>
+<p>예를 들어 “사과”를 번역할 때:</p>
+<ul><li>Apple: 90%</li><li>App: 8%</li><li>Sand: 0.1%</li></ul>
+<p>일반 학습은 “정답은 Apple”만 알려준다. Distillation은 “Apple이 가장 맞지만 App도 약간 헷갈릴 수 있고 Sand는 거의 아니다”라는 판단의 농도를 알려준다.</p>
+<h4 id="왜-수행-효율성에-좋은가">왜 수행 효율성에 좋은가?</h4>
+<p>큰 모델을 그대로 배포하면 latency, VRAM, 전력, 비용이 커진다. 작은 모델이 Teacher의 판단 습관을 흡수하면 <strong>on-device 또는 edge 환경에서도 쓸 만한 품질</strong>을 확보할 수 있다.</p>
+<h4 id="voice-service-적용-예">Voice Service 적용 예</h4>
+<ul><li>Cloud의 큰 NLU/LLM 판단을 작은 on-device command classifier에 distill</li><li>자주 쓰는 TV control intent는 작은 모델이 빠르게 처리</li><li>애매한 요청만 cloud fallback</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Large Teacher Model&lt;br/&gt;high quality / high cost] --&gt;|soft label / probability distribution| B[Small Student Model]
+    C[Training Data] --&gt; A
+    C --&gt; B
+    B --&gt; D[On-device or Low-cost Serving]"><div class="mermaid">flowchart LR
+    A[Large Teacher Model&lt;br/&gt;high quality / high cost] --&gt;|soft label / probability distribution| B[Small Student Model]
+    C[Training Data] --&gt; A
+    C --&gt; B
+    B --&gt; D[On-device or Low-cost Serving]</div></div>
+<h4 id="trade-off">Trade-off</h4>
+<div class="table-wrap"><table><thead><tr><th>장점</th><th>위험</th></tr></thead><tbody><tr><td>모델 크기와 추론 비용 감소</td><td>Teacher의 bias/error도 같이 전수</td></tr><tr><td>작은 모델의 성능 한계 보완</td><td>Student capacity가 작으면 복잡한 판단을 못 담음</td></tr><tr><td>on-device 가능성 증가</td><td>학습 시 Teacher와 Student를 같이 써서 training cost가 큼</td></tr></tbody></table></div>
+<h4 id="voice-assistant-실무-관점">Voice Assistant 실무 관점</h4>
+<ul><li>Teacher가 틀리는 case가 제품상 치명적인가?</li><li>Student가 처리할 scope를 어디까지 제한할 것인가?</li><li>쉬운 command만 local 처리하고, 애매한 것은 cloud로 넘길 것인가?</li><li>Distillation 후 intent별/언어별/희귀 표현별 accuracy drop을 따로 봤는가?</li></ul>
+<hr>
+<h3 id="4-2-pruning-모델-다이어트">4.2 Pruning — 모델 다이어트</h3>
+<h4 id="essence-2">Essence</h4>
+<p><strong>Pruning은 결과에 영향이 적은 weight, neuron, connection을 제거해 모델을 sparse하게 만드는 구조적 다이어트다.</strong></p>
+<h4 id="기억-비유-2">기억 비유</h4>
+<p>큰 회사 조직도에서 실제로 일하지 않는 보고 라인을 없애는 것과 비슷하다. 조직도는 가벼워지지만, 잘못 자르면 특정 업무가 갑자기 멈춘다.</p>
+<h4 id="왜-수행-효율성에-좋은가-2">왜 수행 효율성에 좋은가?</h4>
+<p>불필요한 weight 이동과 연산 경로를 줄여 모델 파일 크기와 메모리 대역폭 사용량을 낮출 수 있다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Dense Model&lt;br/&gt;many weights] --&gt; B[Find low-importance weights]
+    B --&gt; C[Remove or zero out]
+    C --&gt; D[Fine-tune to recover accuracy]
+    D --&gt; E[Sparse / Smaller Model]"><div class="mermaid">flowchart LR
+    A[Dense Model&lt;br/&gt;many weights] --&gt; B[Find low-importance weights]
+    B --&gt; C[Remove or zero out]
+    C --&gt; D[Fine-tune to recover accuracy]
+    D --&gt; E[Sparse / Smaller Model]</div></div>
+<h4 id="매우-중요한-현실-포인트">매우 중요한 현실 포인트</h4>
+<p><strong>Pruning했다고 항상 inference time이 줄어드는 것은 아니다.</strong></p>
+<p>이유:</p>
+<ul><li>Sparse 연산을 하드웨어/런타임이 제대로 지원하지 않으면 0이 많은 행렬도 dense처럼 계산한다.</li><li>작은 irregular sparse operation은 GPU에서 오히려 비효율적일 수 있다.</li><li>모델 파일은 줄었지만 kernel launch, memory access, framework overhead가 늘 수 있다.</li></ul>
+<p>그래서 Pruning은 반드시 <strong>target hardware + runtime에서 benchmark</strong>해야 한다.</p>
+<h4 id="trade-off-2">Trade-off</h4>
+<div class="table-wrap"><table><thead><tr><th>장점</th><th>위험</th></tr></thead><tbody><tr><td>모델 크기 축소</td><td>희귀 case 담당 neuron이 제거될 수 있음</td></tr><tr><td>특정 sparse accelerator에서 속도 향상</td><td>일반 GPU/CPU에서는 latency 개선이 없거나 악화 가능</td></tr><tr><td>메모리 대역폭 절감</td><td>과도한 pruning은 robustness 저하</td></tr></tbody></table></div>
+<h4 id="voice-assistant-실무-관점-2">Voice Assistant 실무 관점</h4>
+<ul><li>실제 target device에서 latency를 측정했는가?</li><li>모델 크기만 줄었는지, end-to-end latency도 줄었는가?</li><li>structured pruning인가, unstructured pruning인가?</li><li>pruning 후 특정 intent, dialect, noisy input에서 성능이 깨지지 않는가?</li></ul>
+<hr>
+<h3 id="4-3-quantization-숫자의-해상도를-낮추기">4.3 Quantization — 숫자의 해상도를 낮추기</h3>
+<h4 id="essence-3">Essence</h4>
+<p><strong>Quantization은 FP32 같은 고정밀 숫자를 INT8/INT4 같은 낮은 bit 표현으로 바꿔 메모리와 연산 비용을 줄이는 기법이다.</strong></p>
+<h4 id="기억-비유-3">기억 비유</h4>
+<p>4K 사진을 썸네일로 줄이는 것과 비슷하다. 대부분의 내용은 보이지만, 작은 글씨나 미세한 색 차이는 사라질 수 있다.</p>
+<h4 id="왜-수행-효율성에-좋은가-3">왜 수행 효율성에 좋은가?</h4>
+<ul><li>모델 크기 감소</li><li>VRAM 사용량 감소</li><li>memory bandwidth 감소</li><li>INT8/INT4 accelerator 활용 가능</li><li>on-device 배포 가능성 증가</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[FP32 Model&lt;br/&gt;large / accurate] --&gt; B[Calibration or QAT]
+    B --&gt; C[INT8 or INT4 Model]
+    C --&gt; D[Lower memory / faster inference]"><div class="mermaid">flowchart LR
+    A[FP32 Model&lt;br/&gt;large / accurate] --&gt; B[Calibration or QAT]
+    B --&gt; C[INT8 or INT4 Model]
+    C --&gt; D[Lower memory / faster inference]</div></div>
+<h4 id="ptq-vs-qat">PTQ vs QAT</h4>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>의미</th><th>장점</th><th>단점</th></tr></thead><tbody><tr><td>PTQ = Post-Training Quantization</td><td>학습 후 변환</td><td>빠르고 간단</td><td>accuracy drop 가능</td></tr><tr><td>QAT = Quantization-Aware Training</td><td>학습 중 quantization 오차를 시뮬레이션</td><td>정확도 방어에 유리</td><td>학습 비용 증가</td></tr></tbody></table></div>
+<h4 id="trade-off-3">Trade-off</h4>
+<div class="table-wrap"><table><thead><tr><th>장점</th><th>위험</th></tr></thead><tbody><tr><td>모델 용량 대폭 감소</td><td>rounding error</td></tr><tr><td>하드웨어 가속 가능</td><td>outlier activation에 취약</td></tr><tr><td>edge/on-device에 유리</td><td>회귀/랭킹/미세 confidence task에서 오차 누적</td></tr></tbody></table></div>
+<h4 id="voice-service-적용-예-2">Voice Service 적용 예</h4>
+<ul><li>Wake word model, command classifier, on-device NLU model에 INT8 적용</li><li>화면 context embedding encoder를 INT8로 줄여 TV device 메모리 압박 완화</li><li>단, confidence threshold 기반 fallback이 있다면 quantization 후 score calibration 필요</li></ul>
+<h4 id="voice-assistant-실무-관점-3">Voice Assistant 실무 관점</h4>
+<ul><li>PTQ로 충분한가, QAT가 필요한가?</li><li>INT8/INT4가 target SoC/NPU/GPU에서 실제 가속되는가?</li><li>quantization 후 confidence score 분포가 바뀌지 않았는가?</li><li>fallback threshold를 다시 튜닝했는가?</li></ul>
+<hr>
+<h2 id="5-모델-압축-3종-비교">5. 모델 압축 3종 비교</h2>
+<div class="table-wrap"><table><thead><tr><th>기법</th><th>한 줄 비유</th><th>줄이는 것</th><th>좋은 상황</th><th>가장 큰 리스크</th></tr></thead><tbody><tr><td>Knowledge Distillation</td><td>큰 선생님이 작은 학생에게 감각 전수</td><td>파라미터 수 / 모델 체급</td><td>큰 모델을 작은 모델로 이식</td><td>Teacher 오류/편향 전수</td></tr><tr><td>Pruning</td><td>안 쓰는 회로 잘라내기</td><td>weight / connection / memory path</td><td>sparse 지원 환경</td><td>실제 latency가 안 줄 수 있음</td></tr><tr><td>Quantization</td><td>숫자 해상도 낮추기</td><td>bit precision / memory</td><td>대부분의 배포 직전 최적화</td><td>accuracy와 confidence 왜곡</td></tr></tbody></table></div>
+<p>설계 순서로 보면 대략 이렇다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Large baseline model] --&gt; B{Need smaller model?}
+    B --&gt;|Yes| C[Distillation]
+    B --&gt;|No| D[Keep architecture]
+    C --&gt; E[Pruning where safe]
+    D --&gt; E
+    E --&gt; F[Quantization for target hardware]
+    F --&gt; G[Benchmark accuracy + latency + cost]
+    G --&gt; H{SLA safe margin?}
+    H --&gt;|No| I[Reduce compression or use larger model]
+    H --&gt;|Yes| J[Deploy with monitoring + failover]"><div class="mermaid">flowchart TD
+    A[Large baseline model] --&gt; B{Need smaller model?}
+    B --&gt;|Yes| C[Distillation]
+    B --&gt;|No| D[Keep architecture]
+    C --&gt; E[Pruning where safe]
+    D --&gt; E
+    E --&gt; F[Quantization for target hardware]
+    F --&gt; G[Benchmark accuracy + latency + cost]
+    G --&gt; H{SLA safe margin?}
+    H --&gt;|No| I[Reduce compression or use larger model]
+    H --&gt;|Yes| J[Deploy with monitoring + failover]</div></div>
+<hr>
+<h2 id="6-model-training-관점-2-학습-최적화">6. Model Training 관점 2 — 학습 최적화</h2>
+<h3 id="6-1-parallel-training-여러-gpu를-공장-라인처럼-쓰기">6.1 Parallel Training — 여러 GPU를 공장 라인처럼 쓰기</h3>
+<h4 id="essence-4">Essence</h4>
+<p><strong>Parallel Training은 데이터나 모델을 여러 장치에 나누어 동시에 학습해 학습 시간을 줄이는 방법이다.</strong></p>
+<h4 id="data-parallelism">Data Parallelism</h4>
+<p>같은 모델을 여러 GPU에 복사하고, 데이터를 나눠 학습한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    D[Training Data] --&gt; D1[Batch shard 1]
+    D --&gt; D2[Batch shard 2]
+    D --&gt; D3[Batch shard 3]
+
+    M1[Model copy on GPU1] --&gt; G1[Gradient 1]
+    M2[Model copy on GPU2] --&gt; G2[Gradient 2]
+    M3[Model copy on GPU3] --&gt; G3[Gradient 3]
+
+    D1 --&gt; M1
+    D2 --&gt; M2
+    D3 --&gt; M3
+
+    G1 --&gt; A[All-Reduce / Sync]
+    G2 --&gt; A
+    G3 --&gt; A
+    A --&gt; U[Update shared model]"><div class="mermaid">flowchart LR
+    D[Training Data] --&gt; D1[Batch shard 1]
+    D --&gt; D2[Batch shard 2]
+    D --&gt; D3[Batch shard 3]
+
+    M1[Model copy on GPU1] --&gt; G1[Gradient 1]
+    M2[Model copy on GPU2] --&gt; G2[Gradient 2]
+    M3[Model copy on GPU3] --&gt; G3[Gradient 3]
+
+    D1 --&gt; M1
+    D2 --&gt; M2
+    D3 --&gt; M3
+
+    G1 --&gt; A[All-Reduce / Sync]
+    G2 --&gt; A
+    G3 --&gt; A
+    A --&gt; U[Update shared model]</div></div>
+<h4 id="model-parallelism">Model Parallelism</h4>
+<p>모델이 너무 커서 한 GPU에 안 들어갈 때, layer/tensor를 여러 GPU에 쪼개 올린다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    X[Input] --&gt; L1[Layers 1-10&lt;br/&gt;GPU1]
+    L1 --&gt; L2[Layers 11-20&lt;br/&gt;GPU2]
+    L2 --&gt; L3[Layers 21-30&lt;br/&gt;GPU3]
+    L3 --&gt; Y[Output]"><div class="mermaid">flowchart LR
+    X[Input] --&gt; L1[Layers 1-10&lt;br/&gt;GPU1]
+    L1 --&gt; L2[Layers 11-20&lt;br/&gt;GPU2]
+    L2 --&gt; L3[Layers 21-30&lt;br/&gt;GPU3]
+    L3 --&gt; Y[Output]</div></div>
+<h4 id="주의">주의</h4>
+<p>GPU를 많이 붙인다고 자동으로 빨라지는 게 아니다.</p>
+<ul><li>gradient synchronization overhead</li><li>network bottleneck</li><li>batch size 증가로 generalization 저하</li><li>FP16/BF16 mixed precision의 numerical instability</li><li>pipeline bubble</li></ul>
+<h4 id="voice-assistant-실무-관점-4">Voice Assistant 실무 관점</h4>
+<ul><li>학습 시간이 병목인가, 추론 시간이 병목인가?</li><li>GPU 추가가 linear speedup을 내는가?</li><li>batch size 변경으로 accuracy가 떨어지지 않았는가?</li><li>training cost를 줄이는 것이 제품 latency 개선으로 이어지는가?</li></ul>
+<hr>
+<h3 id="6-2-peft-전체-모델을-고치지-말고-어댑터만-붙이기">6.2 PEFT — 전체 모델을 고치지 말고 어댑터만 붙이기</h3>
+<h4 id="essence-5">Essence</h4>
+<p><strong>PEFT(Parameter-Efficient Fine-Tuning)는 pretrained model 대부분을 freeze하고, 작은 adapter나 low-rank matrix만 학습하는 방식이다.</strong></p>
+<p>대표 예: <strong>LoRA = Low-Rank Adaptation</strong></p>
+<h4 id="기억-비유-4">기억 비유</h4>
+<p>거대한 TV 본체를 뜯어고치는 대신, 특정 기능을 위한 작은 외장 모듈을 붙이는 것이다.</p>
+<h4 id="lora-직관">LoRA 직관</h4>
+<p>큰 weight matrix를 직접 바꾸지 않고, 옆에 작은 두 행렬을 붙여 변화분만 학습한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Base Model Weights&lt;br/&gt;Frozen] --&gt; C[Output]
+    B[Small LoRA Adapter&lt;br/&gt;Trainable] --&gt; C
+    D[Domain Data] --&gt; B"><div class="mermaid">flowchart LR
+    A[Base Model Weights&lt;br/&gt;Frozen] --&gt; C[Output]
+    B[Small LoRA Adapter&lt;br/&gt;Trainable] --&gt; C
+    D[Domain Data] --&gt; B</div></div>
+<h4 id="왜-수행-효율성에-좋은가-4">왜 수행 효율성에 좋은가?</h4>
+<ul><li>training memory 감소</li><li>fine-tuning cost 감소</li><li>여러 domain adapter를 따로 관리 가능</li><li>빠르게 domain adaptation 가능</li></ul>
+<h4 id="한계">한계</h4>
+<p>PEFT는 “적응”에는 좋지만, 완전히 새로운 지식/능력을 배우는 데는 한계가 있다. Base model이 모르는 세계를 adapter만으로 억지로 넣으려 하면 underfitting이 발생한다.</p>
+<h4 id="voice-service-적용-예-3">Voice Service 적용 예</h4>
+<ul><li>특정 제품 domain intent adapter</li><li>국가/언어/서비스별 small adapter</li><li>privacy-sensitive domain은 full model 대신 adapter만 별도 관리</li></ul>
+<h4 id="voice-assistant-실무-관점-5">Voice Assistant 실무 관점</h4>
+<ul><li>이 작업은 “도메인 적응”인가, “새 지식 주입”인가?</li><li>LoRA rank가 너무 작아 underfitting이 발생하지 않는가?</li><li>adapter를 serving 때 merge할 것인가, runtime load할 것인가?</li><li>adapter별 regression test가 있는가?</li></ul>
+<hr>
+<h3 id="6-3-moe-전문가-콜센터">6.3 MoE — 전문가 콜센터</h3>
+<h4 id="essence-6">Essence</h4>
+<p><strong>MoE(Mixture of Experts)는 여러 expert network 중 입력에 필요한 일부 expert만 활성화해, 큰 지식 용량과 낮은 연산량을 동시에 노리는 구조다.</strong></p>
+<h4 id="기억-비유-5">기억 비유</h4>
+<p>콜센터에 법률, 코딩, 역사, 예술 전문가가 모두 있지만, 질문마다 필요한 상담원만 연결하는 구조다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    X[Input token/request] --&gt; G[Router / Gate]
+    G --&gt;|top-k| E1[Expert 1&lt;br/&gt;coding]
+    G --&gt;|top-k| E2[Expert 2&lt;br/&gt;language]
+    G -.not selected.-&gt; E3[Expert 3&lt;br/&gt;history]
+    G -.not selected.-&gt; E4[Expert 4&lt;br/&gt;vision]
+    E1 --&gt; O[Combined Output]
+    E2 --&gt; O"><div class="mermaid">flowchart TD
+    X[Input token/request] --&gt; G[Router / Gate]
+    G --&gt;|top-k| E1[Expert 1&lt;br/&gt;coding]
+    G --&gt;|top-k| E2[Expert 2&lt;br/&gt;language]
+    G -.not selected.-&gt; E3[Expert 3&lt;br/&gt;history]
+    G -.not selected.-&gt; E4[Expert 4&lt;br/&gt;vision]
+    E1 --&gt; O[Combined Output]
+    E2 --&gt; O</div></div>
+<h4 id="왜-수행-효율성에-좋은가-5">왜 수행 효율성에 좋은가?</h4>
+<p>전체 parameter는 매우 크지만 실제 token당 활성화되는 parameter는 일부다. 즉 <strong>지식 창고는 크게, 계산은 작게</strong> 만들려는 전략이다.</p>
+<h4 id="위험">위험</h4>
+<ul><li>Expert Bottleneck: 특정 expert에 요청이 몰림</li><li>Load balancing loss 설계 필요</li><li>router가 틀리면 엉뚱한 expert가 답함</li><li>비활성 expert도 memory에는 올라와야 하므로 VRAM 요구량이 큼</li></ul>
+<h4 id="voice-assistant-실무-관점-6">Voice Assistant 실무 관점</h4>
+<ul><li>MoE는 latency를 줄이려는 것인가, capacity를 키우려는 것인가?</li><li>expert별 traffic imbalance가 있는가?</li><li>router error가 특정 domain 품질 저하로 나타나지 않는가?</li><li>VRAM과 serving architecture가 MoE를 감당하는가?</li></ul>
+<hr>
+<h2 id="7-학습-최적화-3종-비교">7. 학습 최적화 3종 비교</h2>
+<div class="table-wrap"><table><thead><tr><th>기법</th><th>핵심</th><th>좋은 상황</th><th>정확성 리스크</th><th>완화</th></tr></thead><tbody><tr><td>Parallel Training</td><td>여러 장치로 학습 분산</td><td>학습 시간이 너무 긴 경우</td><td>batch size/동기화 이슈</td><td>learning rate scaling, loss scaling, sync 최적화</td></tr><tr><td>PEFT</td><td>작은 adapter만 학습</td><td>LLM/VLM domain adaptation</td><td>복잡한 새 패턴 학습 부족</td><td>rank 조정, layer coverage 확대</td></tr><tr><td>MoE</td><td>필요한 expert만 활성화</td><td>큰 모델 capacity 필요</td><td>expert 편중, router 오류</td><td>load balancing, expert monitoring</td></tr></tbody></table></div>
+<hr>
+<h2 id="8-data-preparation-관점-빠른-데이터-공급로-만들기">8. Data Preparation 관점 — 빠른 데이터 공급로 만들기</h2>
+<h3 id="8-1-feature-store-매번-요리하지-말고-반조리-재료를-준비">8.1 Feature Store — 매번 요리하지 말고 반조리 재료를 준비</h3>
+<h4 id="essence-7">Essence</h4>
+<p><strong>Feature Store는 자주 쓰는 feature나 embedding을 미리 계산해 저장하고, 추론 시점에는 lookup으로 빠르게 가져오는 구조다.</strong></p>
+<h4 id="기억-비유-6">기억 비유</h4>
+<p>매번 양파를 씻고 썰고 볶는 대신, 미리 손질된 재료를 냉장고에서 꺼내 쓰는 것이다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Raw Events / Logs / Profile] --&gt; B[Feature Pipeline]
+    B --&gt; C[Feature Store]
+    C --&gt; D[Online Inference]
+    C --&gt; E[Offline Training]"><div class="mermaid">flowchart LR
+    A[Raw Events / Logs / Profile] --&gt; B[Feature Pipeline]
+    B --&gt; C[Feature Store]
+    C --&gt; D[Online Inference]
+    C --&gt; E[Offline Training]</div></div>
+<h4 id="좋은-예">좋은 예</h4>
+<ul><li>사용자 선호 vector</li><li>최근 시청/검색/구매 이력 embedding</li><li>device 상태 feature</li><li>화면 context embedding cache</li><li>자주 쓰는 entity feature</li></ul>
+<h4 id="가장-큰-리스크-freshness">가장 큰 리스크: Freshness</h4>
+<p>Feature가 오래되면 모델은 빠르게 틀린다.</p>
+<p>예:</p>
+<ul><li>사용자가 방금 언어 설정을 바꿨는데 Feature Store에는 예전 언어가 남음</li><li>최근 시청 이력이 반영되지 않아 추천이 어긋남</li><li>account/device state가 stale해서 잘못된 personalization이 발생</li></ul>
+<h4 id="voice-assistant-실무-관점-7">Voice Assistant 실무 관점</h4>
+<ul><li>feature freshness SLA는 몇 초/분/시간인가?</li><li>online serving feature와 offline training feature가 동일한가?</li><li>feature drift를 감시하는가?</li><li>cache invalidation 정책이 있는가?</li></ul>
+<hr>
+<h3 id="8-2-데이터-경량화-모델이-볼-만큼만-잘라-먹이기">8.2 데이터 경량화 — 모델이 볼 만큼만 잘라 먹이기</h3>
+<h4 id="essence-8">Essence</h4>
+<p><strong>데이터 경량화는 입력을 모델이 판단 가능한 최소 정보량으로 줄이는 것이다.</strong></p>
+<h4 id="기억-비유-7">기억 비유</h4>
+<p>지도를 볼 때 전 세계 지도를 펼치는 대신, 목적지 주변만 확대해서 보는 것이다.</p>
+<h4 id="예">예</h4>
+<ul><li>4K image → 640x480 crop</li><li>전체 화면 screenshot → UI element ROI만 추출</li><li>RGB 3채널 → 필요한 channel만 사용</li><li>긴 대화 history → 최근 turn + summary만 유지</li><li>full document → relevant chunk만 검색 후 사용</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Large Raw Input&lt;br/&gt;4K image / long text / full screen] --&gt; B[ROI / Downsample / Chunk / Compress]
+    B --&gt; C[Small Tensor or Context]
+    C --&gt; D[Model Inference]"><div class="mermaid">flowchart LR
+    A[Large Raw Input&lt;br/&gt;4K image / long text / full screen] --&gt; B[ROI / Downsample / Chunk / Compress]
+    B --&gt; C[Small Tensor or Context]
+    C --&gt; D[Model Inference]</div></div>
+<h4 id="voice-service-tv-적용-예">Voice Service / TV 적용 예</h4>
+<ul><li>화면 전체 VLM 분석 대신 focus area / selected app region만 분석</li><li>긴 multi-turn 대화 전체를 매번 LLM에 넣지 않고 summary memory + recent turns만 사용</li><li>command classifier에는 ASR full lattice 대신 N-best / normalized utterance만 사용</li></ul>
+<h4 id="trade-off-4">Trade-off</h4>
+<div class="table-wrap"><table><thead><tr><th>장점</th><th>위험</th></tr></thead><tbody><tr><td>network/VRAM/latency 감소</td><td>중요한 detail 손실</td></tr><tr><td>real-time 처리 가능성 증가</td><td>작은 object/text 인식 실패</td></tr><tr><td>cost 감소</td><td>경량화 기준이 잘못되면 systematic error 발생</td></tr></tbody></table></div>
+<h4 id="voice-assistant-실무-관점-8">Voice Assistant 실무 관점</h4>
+<ul><li>어떤 정보를 버리는가?</li><li>버린 정보가 특정 user group/language/use case에 더 치명적인가?</li><li>downsample/crop 후 품질 metric을 따로 측정했는가?</li><li>ROI detector가 틀렸을 때 fallback이 있는가?</li></ul>
+<hr>
+<h3 id="8-3-선행-추론-결과-활용-화면이-안-바뀌면-다시-추론하지-말기">8.3 선행 추론 결과 활용 — 화면이 안 바뀌면 다시 추론하지 말기</h3>
+<h4 id="essence-9">Essence</h4>
+<p><strong>입력이 직전과 거의 같으면 모델 추론을 생략하고 이전 결과를 재사용하는 방식이다.</strong></p>
+<h4 id="기억-비유-8">기억 비유</h4>
+<p>CCTV 화면이 그대로인데 매 프레임마다 “사람 있나?”를 새로 물어보지 않고, 변화가 있을 때만 다시 확인하는 것이다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[New Input Frame / Context] --&gt; B[Cheap Similarity Check]
+    B --&gt;|Similar| C[Reuse Previous Inference Result]
+    B --&gt;|Changed| D[Run Expensive Model]
+    D --&gt; E[Update Cache]
+    E --&gt; F[Return Result]
+    C --&gt; F"><div class="mermaid">flowchart TD
+    A[New Input Frame / Context] --&gt; B[Cheap Similarity Check]
+    B --&gt;|Similar| C[Reuse Previous Inference Result]
+    B --&gt;|Changed| D[Run Expensive Model]
+    D --&gt; E[Update Cache]
+    E --&gt; F[Return Result]
+    C --&gt; F</div></div>
+<h4 id="좋은-상황">좋은 상황</h4>
+<ul><li>고정형 CCTV</li><li>TV 화면이 정지된 상태</li><li>같은 UI screen에서 반복 질의</li><li>연속 sensor stream</li><li>같은 FAQ/날씨/주가 요청</li></ul>
+<h4 id="리스크">리스크</h4>
+<p>변화 감지 로직이 부정확하면 치명적이다.</p>
+<ul><li>안전 관련 object 변화 놓침</li><li>화면의 작은 text 변화 무시</li><li>사용자의 context 전환을 늦게 반영</li><li>stale result 반환</li></ul>
+<h4 id="voice-assistant-실무-관점-9">Voice Assistant 실무 관점</h4>
+<ul><li>similarity threshold는 어떻게 정했는가?</li><li>cheap check 비용이 expensive inference 절감보다 작은가?</li><li>stale result를 허용 가능한 업무인가?</li><li>“변화 없음” 판단 실패 시 피해가 큰가?</li></ul>
+<hr>
+<h2 id="9-data-preparation-c-c-view-예시">9. Data Preparation C&amp;C View 예시</h2>
+<p>강의 실습의 “기능 정확성, 강건성, 프라이버시, 공정성, 수행 효율성의 데이터 준비 설계를 C&amp;C View로 표현”하라는 문제는, 아래처럼 Component와 Connector 중심으로 그리면 된다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Raw Input Data] --&gt; B[Robustness&lt;br/&gt;Raw Data Integrity Repair]
+    B --&gt; C[Privacy&lt;br/&gt;Collection Filtering / Sensitive Minimization / De-identification / Synthetic Data]
+    C --&gt; D[Fairness&lt;br/&gt;Protected Attribute Minimization / Proxy Precision Reduction]
+    D --&gt; E[Accuracy&lt;br/&gt;Input Standardization / Feature Generation / Context Synthesis]
+    E --&gt; F[Performance Efficiency&lt;br/&gt;Feature Store Lookup / Data Lightweighting / Previous Inference Reuse]
+    F --&gt; G[Prepared Model Input]
+    G --&gt; H[Model Serving]
+
+    FS[(Feature Store)] --&gt; F
+    Cache[(Previous Inference Cache)] --&gt; F
+    Policy[(Privacy/Fairness Policy)] --&gt; C
+    Policy --&gt; D"><div class="mermaid">flowchart LR
+    A[Raw Input Data] --&gt; B[Robustness&lt;br/&gt;Raw Data Integrity Repair]
+    B --&gt; C[Privacy&lt;br/&gt;Collection Filtering / Sensitive Minimization / De-identification / Synthetic Data]
+    C --&gt; D[Fairness&lt;br/&gt;Protected Attribute Minimization / Proxy Precision Reduction]
+    D --&gt; E[Accuracy&lt;br/&gt;Input Standardization / Feature Generation / Context Synthesis]
+    E --&gt; F[Performance Efficiency&lt;br/&gt;Feature Store Lookup / Data Lightweighting / Previous Inference Reuse]
+    F --&gt; G[Prepared Model Input]
+    G --&gt; H[Model Serving]
+
+    FS[(Feature Store)] --&gt; F
+    Cache[(Previous Inference Cache)] --&gt; F
+    Policy[(Privacy/Fairness Policy)] --&gt; C
+    Policy --&gt; D</div></div>
+<p>핵심 설명:</p>
+<ul><li><strong>강건성</strong>은 원천 데이터가 깨졌는지 먼저 본다.</li><li><strong>프라이버시</strong>는 수집/민감속성/비식별화/합성을 통해 위험 정보를 줄인다.</li><li><strong>공정성</strong>은 보호 속성과 proxy 속성이 판단에 과도하게 쓰이지 않게 한다.</li><li><strong>기능 정확성</strong>은 모델이 이해하기 좋은 표준 입력/feature/context를 만든다.</li><li><strong>수행 효율성</strong>은 중복 계산을 줄이고 입력을 작게 만들어 serving 병목을 낮춘다.</li></ul>
+<p>주의할 점:</p>
+<blockquote><p>실제 시스템에서는 이 순서가 항상 고정은 아니다. Privacy filtering이 가장 앞에 와야 하는 경우도 있고, performance cache가 privacy policy 이후에만 허용되는 경우도 있다. C&amp;C View의 목적은 “무슨 component가 있고 어떤 data가 흐르는가”를 설명하는 것이다.</p></blockquote>
+<hr>
+<h2 id="10-model-serving-관점-최적-실행-엔진">10. Model Serving 관점 — 최적 실행 엔진</h2>
+<h3 id="10-1-serving-parallelism-복제하거나-쪼개서-serving">10.1 Serving Parallelism — 복제하거나 쪼개서 serving</h3>
+<h4 id="essence-10">Essence</h4>
+<p><strong>Serving Parallelism은 모델 serving을 여러 instance/device에 나누어 처리하는 방식이다.</strong></p>
+<h4 id="두-가지-방식">두 가지 방식</h4>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>설명</th><th>좋은 상황</th></tr></thead><tbody><tr><td>Data Parallel Serving</td><td>같은 모델을 여러 instance에 복제하고 요청을 나눠 처리</td><td>트래픽이 많고 모델이 한 장치에 들어가는 경우</td></tr><tr><td>Model Parallel Serving</td><td>하나의 큰 모델을 여러 장치에 나눠 올림</td><td>모델이 단일 GPU/장치 메모리를 초과하는 경우</td></tr></tbody></table></div>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    R[Requests] --&gt; LB[Load Balancer]
+    LB --&gt; M1[Model Instance 1]
+    LB --&gt; M2[Model Instance 2]
+    LB --&gt; M3[Model Instance 3]"><div class="mermaid">flowchart TD
+    R[Requests] --&gt; LB[Load Balancer]
+    LB --&gt; M1[Model Instance 1]
+    LB --&gt; M2[Model Instance 2]
+    LB --&gt; M3[Model Instance 3]</div></div>
+<p>Model Parallel 예:</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    R[Request] --&gt; A[Model shard A&lt;br/&gt;GPU1]
+    A --&gt; B[Model shard B&lt;br/&gt;GPU2]
+    B --&gt; C[Model shard C&lt;br/&gt;GPU3]
+    C --&gt; O[Output]"><div class="mermaid">flowchart LR
+    R[Request] --&gt; A[Model shard A&lt;br/&gt;GPU1]
+    A --&gt; B[Model shard B&lt;br/&gt;GPU2]
+    B --&gt; C[Model shard C&lt;br/&gt;GPU3]
+    C --&gt; O[Output]</div></div>
+<h4 id="리스크-2">리스크</h4>
+<ul><li>infrastructure cost 증가</li><li>inter-device communication overhead</li><li>load balancer 설계 필요</li><li>model shard 장애 시 전체 요청 실패 가능</li></ul>
+<h4 id="voice-assistant-실무-관점-10">Voice Assistant 실무 관점</h4>
+<ul><li>트래픽 병목인가, 모델 메모리 병목인가?</li><li>scale-out이 맞는가, model sharding이 맞는가?</li><li>cold start와 autoscaling delay는 감당 가능한가?</li><li>장애 시 graceful degradation이 있는가?</li></ul>
+<hr>
+<h3 id="10-2-dynamic-batching-조금-기다렸다가-한-번에-처리">10.2 Dynamic Batching — 조금 기다렸다가 한 번에 처리</h3>
+<h4 id="essence-11">Essence</h4>
+<p><strong>Dynamic Batching은 짧은 시간 동안 들어온 여러 요청을 묶어 GPU에 한 번에 태우는 방식이다.</strong></p>
+<h4 id="기억-비유-9">기억 비유</h4>
+<p>버스가 승객 한 명마다 출발하지 않고, 아주 잠깐 기다렸다가 여러 명을 태우고 출발하는 것과 같다.</p>
+<div class="mermaid-block" data-mermaid-source="sequenceDiagram
+    participant U1 as User 1
+    participant U2 as User 2
+    participant U3 as User 3
+    participant B as Batch Queue
+    participant G as GPU
+
+    U1-&gt;&gt;B: request
+    U2-&gt;&gt;B: request
+    U3-&gt;&gt;B: request
+    B-&gt;&gt;G: batch inference
+    G--&gt;&gt;B: results
+    B--&gt;&gt;U1: response
+    B--&gt;&gt;U2: response
+    B--&gt;&gt;U3: response"><div class="mermaid">sequenceDiagram
+    participant U1 as User 1
+    participant U2 as User 2
+    participant U3 as User 3
+    participant B as Batch Queue
+    participant G as GPU
+
+    U1-&gt;&gt;B: request
+    U2-&gt;&gt;B: request
+    U3-&gt;&gt;B: request
+    B-&gt;&gt;G: batch inference
+    G--&gt;&gt;B: results
+    B--&gt;&gt;U1: response
+    B--&gt;&gt;U2: response
+    B--&gt;&gt;U3: response</div></div>
+<h4 id="trade-off-5">Trade-off</h4>
+<div class="table-wrap"><table><thead><tr><th>장점</th><th>단점</th></tr></thead><tbody><tr><td>GPU utilization 증가</td><td>batch를 만들기 위한 waiting latency 증가</td></tr><tr><td>throughput 증가</td><td>real-time interaction에는 부담 가능</td></tr><tr><td>cost/request 감소</td><td>tail latency 악화 가능</td></tr></tbody></table></div>
+<h4 id="voice-service-적용">Voice Service 적용</h4>
+<ul><li>Offline batch evaluation, summarization, non-interactive tasks에는 유리</li><li>실시간 음성 대화에서는 batch wait가 사용자 체감 latency를 망칠 수 있음</li><li>Streaming ASR/LLM에서는 micro-batching threshold를 매우 조심해야 함</li></ul>
+<h4 id="voice-assistant-실무-관점-11">Voice Assistant 실무 관점</h4>
+<ul><li>max batch wait time은 몇 ms인가?</li><li>P95/P99 latency가 SLA를 넘지 않는가?</li><li>throughput 증가가 사용자 체감 지연보다 중요한 업무인가?</li><li>short request와 long request를 같은 batch에 묶어 head-of-line blocking이 생기지 않는가?</li></ul>
+<hr>
+<h3 id="10-3-inference-caching-같은-질문은-다시-계산하지-않기">10.3 Inference Caching — 같은 질문은 다시 계산하지 않기</h3>
+<h4 id="essence-12">Essence</h4>
+<p><strong>Inference Caching은 동일하거나 유사한 요청의 결과를 저장했다가, 다음 요청에서 모델을 돌리지 않고 바로 반환하는 구조다.</strong></p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Request] --&gt; B[Normalize / Hash / Semantic Match]
+    B --&gt; C{Cache Hit?}
+    C --&gt;|Yes| D[Return Cached Result]
+    C --&gt;|No| E[Run Model]
+    E --&gt; F[Store Result with TTL/Policy]
+    F --&gt; G[Return New Result]"><div class="mermaid">flowchart TD
+    A[Request] --&gt; B[Normalize / Hash / Semantic Match]
+    B --&gt; C{Cache Hit?}
+    C --&gt;|Yes| D[Return Cached Result]
+    C --&gt;|No| E[Run Model]
+    E --&gt; F[Store Result with TTL/Policy]
+    F --&gt; G[Return New Result]</div></div>
+<h4 id="좋은-상황-2">좋은 상황</h4>
+<ul><li>FAQ</li><li>날씨/주가/일정 조회</li><li>정형화된 command</li><li>같은 화면 context에서 반복 질의</li><li>retrieval 결과가 자주 재사용되는 RAG</li></ul>
+<h4 id="위험-2">위험</h4>
+<ul><li>stale answer</li><li>personalization mismatch</li><li>privacy-sensitive result leakage</li><li>cache key 설계 실패</li><li>semantic cache가 비슷하지만 다른 질문을 같은 것으로 오판</li></ul>
+<h4 id="voice-service-적용-예-4">Voice Service 적용 예</h4>
+<ul><li>“오늘 날씨 알려줘” 같은 정형 query는 cache 가능</li><li>“내 일정 알려줘”는 사용자별/권한별 cache key 필요</li><li>화면 기반 질의는 screen state hash가 달라지면 cache invalidation 필요</li></ul>
+<h4 id="voice-assistant-실무-관점-12">Voice Assistant 실무 관점</h4>
+<ul><li>cache key에 user/session/device/language/context가 포함되어야 하는가?</li><li>TTL(Time To Live)은 얼마인가?</li><li>privacy-sensitive response는 cache 가능한가?</li><li>cache hit rate와 stale error rate를 같이 보고 있는가?</li></ul>
+<hr>
+<h2 id="11-adaptive-inference-상황에-따라-지능-투입량-조절">11. Adaptive Inference — 상황에 따라 지능 투입량 조절</h2>
+<h3 id="11-1-model-cascading-쉬운-문제는-작은-모델로-끝내기">11.1 Model Cascading — 쉬운 문제는 작은 모델로 끝내기</h3>
+<h4 id="essence-13">Essence</h4>
+<p><strong>Model Cascading은 가벼운 모델부터 실행하고, confidence가 낮거나 난도가 높을 때만 무거운 모델로 넘기는 구조다.</strong></p>
+<h4 id="기억-비유-10">기억 비유</h4>
+<p>병원에서 모든 환자를 대학병원 교수에게 바로 보내지 않고, 먼저 동네 의원 → 전문의 → 대학병원 순서로 보는 것과 같다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Request] --&gt; B[Small / Fast Model]
+    B --&gt; C{High confidence?}
+    C --&gt;|Yes| D[Return result]
+    C --&gt;|No| E[Medium Model]
+    E --&gt; F{High confidence?}
+    F --&gt;|Yes| D
+    F --&gt;|No| G[Large / Expensive Model]
+    G --&gt; D"><div class="mermaid">flowchart TD
+    A[Request] --&gt; B[Small / Fast Model]
+    B --&gt; C{High confidence?}
+    C --&gt;|Yes| D[Return result]
+    C --&gt;|No| E[Medium Model]
+    E --&gt; F{High confidence?}
+    F --&gt;|Yes| D
+    F --&gt;|No| G[Large / Expensive Model]
+    G --&gt; D</div></div>
+<h4 id="좋은-상황-3">좋은 상황</h4>
+<ul><li>쉬운 요청과 어려운 요청이 섞여 있음</li><li>모든 요청에 큰 모델을 쓰기엔 비용이 큼</li><li>confidence score가 비교적 신뢰 가능함</li><li>fallback 경로가 명확함</li></ul>
+<h4 id="위험-3">위험</h4>
+<ul><li>gate가 잘못 판단하면 어려운 문제를 작은 모델이 확정해버림</li><li>confidence calibration이 안 되어 있으면 품질 저하</li><li>어려운 요청은 여러 모델을 거쳐 오히려 latency가 증가</li></ul>
+<h4 id="voice-service-적용-예-5">Voice Service 적용 예</h4>
+<ul><li>Local command classifier → cloud NLU → LLM fallback</li><li>자주 쓰는 TV control command는 small model에서 확정</li><li>애매한 자연어/복합 요청은 큰 모델로 escalation</li></ul>
+<h4 id="voice-assistant-실무-관점-13">Voice Assistant 실무 관점</h4>
+<ul><li>작은 모델의 “확정 조건”은 무엇인가?</li><li>confidence threshold는 offline metric만으로 정했는가, online metric도 봤는가?</li><li>잘못 조기 확정한 case를 모니터링하는가?</li><li>사용자에게 빠른 오답과 느린 정답 중 어느 쪽이 더 나쁜가?</li></ul>
+<hr>
+<h3 id="11-2-부하-기반-적응적-추론-시스템이-터지기-전-지능-해상도-낮추기">11.2 부하 기반 적응적 추론 — 시스템이 터지기 전 지능 해상도 낮추기</h3>
+<h4 id="essence-14">Essence</h4>
+<p><strong>Load-adaptive inference는 GPU 점유율, queue delay, error rate 같은 시스템 부하가 임계치를 넘으면 더 가벼운 모델/경로로 전환해 서비스 전체 마비를 막는 전략이다.</strong></p>
+<h4 id="기억-비유-11">기억 비유</h4>
+<p>네트워크가 불안정할 때 동영상이 4K에서 720p로 내려가는 것과 같다. 화질은 떨어지지만 끊김은 막는다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Incoming Requests] --&gt; B[Load Monitor]
+    B --&gt; C{Load OK?}
+    C --&gt;|Yes| D[High Quality Path&lt;br/&gt;FP16 / full model / full context]
+    C --&gt;|No| E[Degraded Path&lt;br/&gt;INT8 / smaller model / early exit / shorter context]
+    D --&gt; F[Response]
+    E --&gt; F
+    F --&gt; G[Metrics Feedback]
+    G --&gt; B"><div class="mermaid">flowchart TD
+    A[Incoming Requests] --&gt; B[Load Monitor]
+    B --&gt; C{Load OK?}
+    C --&gt;|Yes| D[High Quality Path&lt;br/&gt;FP16 / full model / full context]
+    C --&gt;|No| E[Degraded Path&lt;br/&gt;INT8 / smaller model / early exit / shorter context]
+    D --&gt; F[Response]
+    E --&gt; F
+    F --&gt; G[Metrics Feedback]
+    G --&gt; B</div></div>
+<h4 id="trigger-예">Trigger 예</h4>
+<ul><li>GPU utilization &gt; 90%</li><li>queue delay &gt; 300ms</li><li>P95 latency &gt; SLA</li><li>token generation backlog 증가</li><li>memory pressure</li><li>error rate 증가</li></ul>
+<h4 id="제어-방식">제어 방식</h4>
+<ul><li>low precision model로 전환</li><li>smaller model로 전환</li><li>context length 축소</li><li>beam search → greedy decoding</li><li>VLM full screen analysis → ROI-only analysis</li><li>Early Exit</li><li>일부 non-critical feature disable</li></ul>
+<h4 id="trade-off-6">Trade-off</h4>
+<div class="table-wrap"><table><thead><tr><th>장점</th><th>위험</th></tr></thead><tbody><tr><td>서비스 가용성 유지</td><td>부하 상황에서 정확도 하락</td></tr><tr><td>tail latency 방어</td><td>사용자별 품질 편차 발생</td></tr><tr><td>장애 전파 방지</td><td>degradation 정책이 불투명하면 불만 발생</td></tr></tbody></table></div>
+<h4 id="voice-assistant-실무-관점-14">Voice Assistant 실무 관점</h4>
+<ul><li>어떤 metric이 degradation trigger인가?</li><li>degradation 단계별로 어떤 품질이 희생되는가?</li><li>user-visible behavior가 예측 가능한가?</li><li>정상 상태 복귀 hysteresis가 있는가?</li><li>degraded mode에서도 safety/privacy guardrail은 유지되는가?</li></ul>
+<hr>
+<h2 id="12-cascading-vs-load-adaptive-inference">12. Cascading vs Load-adaptive Inference</h2>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>Model Cascading</th><th>Load-adaptive Inference</th></tr></thead><tbody><tr><td>Trigger</td><td>입력 난이도 / confidence</td><td>시스템 부하 / 자원 상태</td></tr><tr><td>기준</td><td>데이터 중심</td><td>자원 중심</td></tr><tr><td>제어</td><td>작은 모델 → 큰 모델 순차 라우팅</td><td>고품질 경로 ↔ 저비용 경로 전환</td></tr><tr><td>목표</td><td>평균 비용/latency 절감</td><td>장애 방지와 tail latency 방어</td></tr><tr><td>위험</td><td>잘못된 조기 확정</td><td>부하 시 정확도 하락</td></tr></tbody></table></div>
+<p>두 기법은 결합 가능하다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Request] --&gt; B[Load Monitor]
+    B --&gt; C{System overloaded?}
+    C --&gt;|No| D[Normal Cascade&lt;br/&gt;Small -&gt; Medium -&gt; Large]
+    C --&gt;|Yes| E[Degraded Cascade&lt;br/&gt;Small INT8 -&gt; Short Context -&gt; Early Exit]
+    D --&gt; F[Response]
+    E --&gt; F"><div class="mermaid">flowchart TD
+    A[Request] --&gt; B[Load Monitor]
+    B --&gt; C{System overloaded?}
+    C --&gt;|No| D[Normal Cascade&lt;br/&gt;Small -&gt; Medium -&gt; Large]
+    C --&gt;|Yes| E[Degraded Cascade&lt;br/&gt;Small INT8 -&gt; Short Context -&gt; Early Exit]
+    D --&gt; F[Response]
+    E --&gt; F</div></div>
+<hr>
+<h2 id="13-ensemble-vs-cascading-실습-답안">13. Ensemble vs Cascading 실습 답안</h2>
+<p>강의 마지막 실습은 “앙상블(Bagging, Boosting, Stacking)과 Cascading이 어떤 상황에서 필요한가”를 묻는다.</p>
+<h3 id="13-1-핵심-차이">13.1 핵심 차이</h3>
+<p><strong>Ensemble은 정확도를 올리기 위해 여러 모델의 판단을 합치는 전략이고, Cascading은 비용과 latency를 줄이기 위해 필요한 만큼만 모델을 쓰는 전략이다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>Ensemble</th><th>Cascading</th></tr></thead><tbody><tr><td>목적</td><td>정확도/안정성 향상</td><td>평균 latency/cost 절감</td></tr><tr><td>실행 방식</td><td>여러 모델을 병렬/조합해서 결과 합산</td><td>작은 모델부터 순차 실행, 필요 시 큰 모델 호출</td></tr><tr><td>비용</td><td>보통 증가</td><td>평균적으로 감소</td></tr><tr><td>좋은 상황</td><td>고위험 판단, accuracy 최우선</td><td>쉬운 요청이 많고 큰 모델 비용이 부담</td></tr><tr><td>위험</td><td>inference cost 증가, latency 증가</td><td>gate 오류, confidence calibration 실패</td></tr></tbody></table></div>
+<h3 id="13-2-bagging-boosting-stacking이-필요한-상황">13.2 Bagging / Boosting / Stacking이 필요한 상황</h3>
+<div class="table-wrap"><table><thead><tr><th>기법</th><th>필요한 상황</th><th>예</th></tr></thead><tbody><tr><td>Bagging</td><td>데이터 noise가 많고 모델 variance를 줄이고 싶을 때</td><td>여러 decision tree로 안정적 예측</td></tr><tr><td>Boosting</td><td>약한 모델을 순차적으로 보완해 accuracy를 끌어올리고 싶을 때</td><td>틀린 sample에 더 집중</td></tr><tr><td>Stacking</td><td>서로 다른 model family의 강점을 meta model로 결합하고 싶을 때</td><td>CNN + Transformer + tabular model 결과 결합</td></tr></tbody></table></div>
+<h3 id="13-3-cascading이-필요한-상황">13.3 Cascading이 필요한 상황</h3>
+<ul><li>요청 난이도가 다양하다.</li><li>대부분은 쉬운 요청이다.</li><li>큰 모델은 비싸고 느리다.</li><li>작은 모델의 confidence를 어느 정도 신뢰할 수 있다.</li><li>틀리면 큰 모델로 넘기는 fallback이 가능하다.</li></ul>
+<p>Voice Service 예:</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[User Utterance] --&gt; B[Fast On-device Command Model]
+    B --&gt; C{Simple command&lt;br/&gt;high confidence?}
+    C --&gt;|Yes| D[Execute TV / Device Command]
+    C --&gt;|No| E[Cloud NLU or LLM]
+    E --&gt; F{Need visual/screen context?}
+    F --&gt;|No| G[Text Response / Action]
+    F --&gt;|Yes| H[VLM / Screen-aware Reasoning]
+    H --&gt; G"><div class="mermaid">flowchart TD
+    A[User Utterance] --&gt; B[Fast On-device Command Model]
+    B --&gt; C{Simple command&lt;br/&gt;high confidence?}
+    C --&gt;|Yes| D[Execute TV / Device Command]
+    C --&gt;|No| E[Cloud NLU or LLM]
+    E --&gt; F{Need visual/screen context?}
+    F --&gt;|No| G[Text Response / Action]
+    F --&gt;|Yes| H[VLM / Screen-aware Reasoning]
+    H --&gt; G</div></div>
+<h3 id="13-4-좋은-답변-예시">13.4 좋은 답변 예시</h3>
+<blockquote><p>Ensemble은 정확성이 최우선인 상황에서 여러 모델의 판단을 결합해 단일 모델의 불안정성을 줄이는 데 적합하다. 예를 들어 의료/금융/안전 판단처럼 오답 비용이 큰 경우 Bagging, Boosting, Stacking을 통해 robustness와 accuracy를 높일 수 있다. 반면 Cascading은 모든 요청에 고비용 모델을 쓰기 어려운 대규모 실시간 서비스에서 적합하다. 쉬운 요청은 경량 모델이 빠르게 처리하고, 낮은 confidence나 복잡한 요청만 고성능 모델로 넘겨 평균 latency와 비용을 줄인다. 따라서 Ensemble은 “더 정확하게 판단하기 위한 다수결/전문가 회의”이고, Cascading은 “먼저 간단한 창구에서 해결하고 어려운 건 상급 전문가에게 넘기는 triage 구조”이다.</p></blockquote>
+<hr>
+<h2 id="14-voice-assistant-tv-voice-service-관점의-실무-의미">14. Voice Assistant / TV Voice Service 관점의 실무 의미</h2>
+<h3 id="14-1-왜-이-강의가-중요한가">14.1 왜 이 강의가 중요한가?</h3>
+<p>Voice Service는 사용자가 “말한 뒤 기다리는 시간”에 매우 민감하다.</p>
+<p>사용자 체감은 대략 이렇다.</p>
+<div class="table-wrap"><table><thead><tr><th>응답 시간</th><th>사용자 느낌</th></tr></thead><tbody><tr><td>&lt; 300ms</td><td>거의 즉각적</td></tr><tr><td>300ms ~ 1s</td><td>빠르다</td></tr><tr><td>1s ~ 2s</td><td>기다림이 느껴짐</td></tr><tr><td>2s ~ 5s</td><td>답답함</td></tr><tr><td>&gt; 5s</td><td>실패로 인식 가능</td></tr></tbody></table></div>
+<p>LLM/VLM이 들어오면 latency와 cost가 폭발하기 쉽다. 그래서 수행 효율성 설계 없이는 “데모는 되는데 제품은 안 되는” 상태가 된다.</p>
+<h3 id="14-2-voice-pipeline에서의-적용-위치">14.2 Voice Pipeline에서의 적용 위치</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Mic Input] --&gt; B[ASR&lt;br/&gt;Automatic Speech Recognition]
+    B --&gt; C[Text Normalization]
+    C --&gt; D[Fast Intent / Command Model]
+    D --&gt; E{High confidence?}
+    E --&gt;|Yes| F[Action Execution]
+    E --&gt;|No| G[Cloud NLU / LLM]
+    G --&gt; H{Need Screen Context?}
+    H --&gt;|Yes| I[VLM / Screen Context Model]
+    H --&gt;|No| J[Dialogue Manager]
+    I --&gt; J
+    J --&gt; K[NLG&lt;br/&gt;Natural Language Generation]
+    K --&gt; L[TTS&lt;br/&gt;Text-to-Speech]"><div class="mermaid">flowchart LR
+    A[Mic Input] --&gt; B[ASR&lt;br/&gt;Automatic Speech Recognition]
+    B --&gt; C[Text Normalization]
+    C --&gt; D[Fast Intent / Command Model]
+    D --&gt; E{High confidence?}
+    E --&gt;|Yes| F[Action Execution]
+    E --&gt;|No| G[Cloud NLU / LLM]
+    G --&gt; H{Need Screen Context?}
+    H --&gt;|Yes| I[VLM / Screen Context Model]
+    H --&gt;|No| J[Dialogue Manager]
+    I --&gt; J
+    J --&gt; K[NLG&lt;br/&gt;Natural Language Generation]
+    K --&gt; L[TTS&lt;br/&gt;Text-to-Speech]</div></div>
+<p>수행 효율성 설계 포인트:</p>
+<div class="table-wrap"><table><thead><tr><th>위치</th><th>최적화</th></tr></thead><tbody><tr><td>ASR</td><td>streaming, on-device small model, quantization</td></tr><tr><td>Intent/Command</td><td>distillation, cascading, confidence threshold</td></tr><tr><td>Screen Context</td><td>ROI extraction, previous inference reuse, image downsample</td></tr><tr><td>LLM/NLG</td><td>caching, dynamic batching, smaller model fallback</td></tr><tr><td>TTS</td><td>streaming synthesis, voice cache</td></tr><tr><td>Operation</td><td>P95/P99 latency monitoring, overload degradation</td></tr></tbody></table></div>
+<hr>
+<h2 id="15-흔한-오해와-방지-포인트">15. 흔한 오해와 방지 포인트</h2>
+<h3 id="오해-1-모델을-작게-만들면-무조건-빠르다">오해 1. 모델을 작게 만들면 무조건 빠르다</h3>
+<p>틀렸다. 작은 모델이라도 runtime overhead, unsupported sparse op, memory access pattern 때문에 느릴 수 있다. <strong>반드시 target device에서 end-to-end benchmark</strong>해야 한다.</p>
+<h3 id="오해-2-quantization은-배포-직전-버튼-하나-누르면-끝이다">오해 2. Quantization은 배포 직전 버튼 하나 누르면 끝이다</h3>
+<p>틀렸다. Score distribution, confidence threshold, rare class accuracy, multilingual accuracy가 바뀔 수 있다. 특히 fallback이 confidence 기반이면 calibration 재검증이 필수다.</p>
+<h3 id="오해-3-dynamic-batching은-무조건-좋다">오해 3. Dynamic batching은 무조건 좋다</h3>
+<p>틀렸다. Throughput은 좋아지지만 latency가 늘 수 있다. 실시간 대화형 서비스에서는 max wait time을 매우 짧게 잡거나 업무별로 분리해야 한다.</p>
+<h3 id="오해-4-cache는-공짜-성능-향상이다">오해 4. Cache는 공짜 성능 향상이다</h3>
+<p>틀렸다. Cache invalidation, privacy leakage, stale answer 문제가 있다. 사용자별/세션별/권한별 cache key 설계가 부실하면 사고가 난다.</p>
+<h3 id="오해-5-cascading은-품질-손실-없이-비용만-줄인다">오해 5. Cascading은 품질 손실 없이 비용만 줄인다</h3>
+<p>틀렸다. Gate와 confidence calibration이 핵심이다. 작은 모델이 어려운 문제를 쉬운 문제로 오판하면 빠른 오답을 낸다.</p>
+<hr>
+<h2 id="16-설계-판단-프레임">16. 설계 판단 프레임</h2>
+<p>성능 문제가 생겼을 때 아래 순서로 질문하면 좋다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Performance Problem] --&gt; B{Where is bottleneck?}
+    B --&gt;|Model too large| C[Compression&lt;br/&gt;Distill / Prune / Quantize]
+    B --&gt;|Training too expensive| D[Parallel Training / PEFT / MoE]
+    B --&gt;|Preprocessing slow| E[Feature Store / Lightweight Data / Reuse]
+    B --&gt;|Serving saturated| F[Parallel Serving / Dynamic Batching / Cache]
+    B --&gt;|Traffic spike| G[Load-adaptive Inference / Autoscaling]
+    B --&gt;|Mixed easy-hard tasks| H[Model Cascading]
+    C --&gt; I[Measure Accuracy + Latency + Cost]
+    D --&gt; I
+    E --&gt; I
+    F --&gt; I
+    G --&gt; I
+    H --&gt; I"><div class="mermaid">flowchart TD
+    A[Performance Problem] --&gt; B{Where is bottleneck?}
+    B --&gt;|Model too large| C[Compression&lt;br/&gt;Distill / Prune / Quantize]
+    B --&gt;|Training too expensive| D[Parallel Training / PEFT / MoE]
+    B --&gt;|Preprocessing slow| E[Feature Store / Lightweight Data / Reuse]
+    B --&gt;|Serving saturated| F[Parallel Serving / Dynamic Batching / Cache]
+    B --&gt;|Traffic spike| G[Load-adaptive Inference / Autoscaling]
+    B --&gt;|Mixed easy-hard tasks| H[Model Cascading]
+    C --&gt; I[Measure Accuracy + Latency + Cost]
+    D --&gt; I
+    E --&gt; I
+    F --&gt; I
+    G --&gt; I
+    H --&gt; I</div></div>
+<hr>
+<p>$1Voice Assistant 실무 관점</p>
+<h3 id="model-training-compression">Model Training / Compression</h3>
+<ul><li>[ ] 정확도 목표와 latency/cost 목표가 동시에 정의되어 있는가?</li><li>[ ] compression 전후 class별/intent별 성능 저하를 비교했는가?</li><li>[ ] target hardware에서 실제 속도 개선을 확인했는가?</li><li>[ ] quantization 후 confidence threshold를 재조정했는가?</li><li>[ ] 원본 모델로 failover 가능한가?</li></ul>
+<h3 id="data-preparation">Data Preparation</h3>
+<ul><li>[ ] feature freshness SLA가 있는가?</li><li>[ ] online/offline feature skew를 모니터링하는가?</li><li>[ ] 데이터 경량화가 특정 use case를 망치지 않는가?</li><li>[ ] previous inference reuse의 stale risk를 측정하는가?</li><li>[ ] privacy/fairness 정책과 cache 정책이 충돌하지 않는가?</li></ul>
+<h3 id="model-serving">Model Serving</h3>
+<ul><li>[ ] P50만 보지 않고 P95/P99 latency를 보는가?</li><li>[ ] dynamic batching의 max wait time이 대화형 UX에 적합한가?</li><li>[ ] cache hit rate와 stale error rate를 같이 보는가?</li><li>[ ] cascading threshold가 online에서 검증되었는가?</li><li>[ ] overload 시 degradation policy가 정의되어 있는가?</li></ul>
+<h3 id="operation">Operation</h3>
+<ul><li>[ ] GPU/VRAM/queue/token latency metric이 dashboard에 있는가?</li><li>[ ] overload trigger와 recovery trigger가 분리되어 있는가?</li><li>[ ] graceful degradation이 safety/privacy를 우회하지 않는가?</li><li>[ ] rollback path가 준비되어 있는가?</li><li>[ ] 모델/데이터/서빙/운영 중 어디가 병목인지 구분할 수 있는가?</li></ul>
+<hr>
+<h2 id="18-실무형-예시-tv-voice-service-성능-효율-설계">18. 실무형 예시: TV Voice Service 성능 효율 설계</h2>
+<h3 id="상황">상황</h3>
+<p>사용자가 TV에서 말한다.</p>
+<blockquote><p>“이 화면에서 저 배우가 나온 다른 영화 찾아줘.”</p></blockquote>
+<p>이 요청은 복합적이다.</p>
+<ul><li>ASR 필요</li><li>화면 context 필요</li><li>배우 인식 또는 화면 OCR/VLM 필요</li><li>검색/추천 필요</li><li>자연어 응답 필요</li></ul>
+<p>무조건 큰 VLM + LLM을 매번 호출하면 latency와 cost가 터진다.</p>
+<h3 id="효율-설계">효율 설계</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[User Voice Request] --&gt; B[ASR Streaming]
+    B --&gt; C[Intent Classifier&lt;br/&gt;quantized small model]
+    C --&gt; D{Needs screen understanding?}
+    D --&gt;|No| E[Text-only NLU / Cache]
+    D --&gt;|Yes| F[Screen Change Detector]
+    F --&gt; G{Screen similar to previous?}
+    G --&gt;|Yes| H[Reuse previous screen embedding/result]
+    G --&gt;|No| I[ROI Crop + Downsample]
+    I --&gt; J[VLM Inference]
+    H --&gt; K[Search / Recommendation]
+    J --&gt; K
+    E --&gt; K
+    K --&gt; L[LLM/NLG response]
+    L --&gt; M[TTS Streaming]"><div class="mermaid">flowchart TD
+    A[User Voice Request] --&gt; B[ASR Streaming]
+    B --&gt; C[Intent Classifier&lt;br/&gt;quantized small model]
+    C --&gt; D{Needs screen understanding?}
+    D --&gt;|No| E[Text-only NLU / Cache]
+    D --&gt;|Yes| F[Screen Change Detector]
+    F --&gt; G{Screen similar to previous?}
+    G --&gt;|Yes| H[Reuse previous screen embedding/result]
+    G --&gt;|No| I[ROI Crop + Downsample]
+    I --&gt; J[VLM Inference]
+    H --&gt; K[Search / Recommendation]
+    J --&gt; K
+    E --&gt; K
+    K --&gt; L[LLM/NLG response]
+    L --&gt; M[TTS Streaming]</div></div>
+<h3 id="적용-기법">적용 기법</h3>
+<div class="table-wrap"><table><thead><tr><th>위치</th><th>기법</th></tr></thead><tbody><tr><td>Intent Classifier</td><td>Distillation + Quantization</td></tr><tr><td>Screen Context</td><td>데이터 경량화 + 선행 추론 결과 활용</td></tr><tr><td>VLM</td><td>Cascading: simple OCR/model first, heavy VLM later</td></tr><tr><td>Search/Recommendation</td><td>Feature Store</td></tr><tr><td>NLG</td><td>Inference Caching / Dynamic batching</td></tr><tr><td>Overload</td><td>shorter context, smaller model, lower precision fallback</td></tr></tbody></table></div>
+<h3 id="핵심-판단">핵심 판단</h3>
+<ul><li>“모든 요청에 heavy VLM”은 제품으로는 비싸다.</li><li>“화면이 바뀌었는지” cheap check를 먼저 해야 한다.</li><li>“배우/영상/저작권/개인정보” 관련 policy guardrail은 성능 때문에 제거하면 안 된다.</li><li>빠른 오답보다 느리지만 안전한 fallback이 나은 경우가 많다.</li></ul>
+<hr>
+<h2 id="19-시험-과제용-짧은-답변-템플릿">19. 시험/과제용 짧은 답변 템플릿</h2>
+<h3 id="수행-효율성-설계란">수행 효율성 설계란?</h3>
+<blockquote><p>수행 효율성 설계는 AI 모델과 시스템이 제한된 연산 자원, 메모리, 네트워크, 비용 조건에서 목표 latency와 throughput을 만족하도록 모델 학습, 데이터 준비, 모델 서빙, 운영 방식을 최적화하는 설계 활동이다. 모델 압축, Feature Store, 데이터 경량화, Dynamic Batching, Inference Caching, Model Cascading, 부하 기반 적응적 추론 등이 대표 기법이다.</p></blockquote>
+<h3 id="모델-압축-3종-설명">모델 압축 3종 설명</h3>
+<blockquote><p>Knowledge Distillation은 큰 Teacher model의 soft label을 작은 Student model에 학습시켜 작은 모델의 성능을 높이는 방법이다. Pruning은 중요도가 낮은 weight나 connection을 제거해 모델을 희소화하는 방법이다. Quantization은 FP32를 INT8/INT4처럼 낮은 bit precision으로 변환해 memory와 연산 비용을 줄이는 방법이다. 세 기법 모두 latency와 cost를 줄일 수 있지만 accuracy degradation과 hardware compatibility를 반드시 검증해야 한다.</p></blockquote>
+<h3 id="dynamic-batching-설명">Dynamic Batching 설명</h3>
+<blockquote><p>Dynamic Batching은 개별 inference request를 짧은 시간 동안 모아 batch로 처리함으로써 GPU utilization과 throughput을 높이는 서빙 기법이다. 다만 batch를 구성하기 위해 대기 시간이 생기므로 real-time service에서는 P95/P99 latency와 max wait threshold를 신중히 설계해야 한다.</p></blockquote>
+<h3 id="cascading-설명">Cascading 설명</h3>
+<blockquote><p>Model Cascading은 입력 난이도나 confidence에 따라 작은 모델부터 큰 모델까지 순차적으로 실행하는 adaptive inference 방식이다. 쉬운 요청은 경량 모델에서 빠르게 처리하고, 어려운 요청만 고성능 모델로 넘겨 평균 latency와 cost를 줄인다. 단, confidence calibration이 잘못되면 작은 모델이 어려운 요청을 잘못 확정해 품질 문제가 생길 수 있다.</p></blockquote>
+<hr>
+<h2 id="20-한-달-뒤에도-남길-요약">20. 한 달 뒤에도 남길 요약</h2>
+<ul><li><strong>Distillation</strong>: 큰 선생님의 판단 감각을 작은 학생에게 복사한다.</li><li><strong>Pruning</strong>: 안 쓰는 회로를 잘라 모델을 다이어트한다. 하지만 hardware가 sparse를 못 쓰면 안 빨라질 수 있다.</li><li><strong>Quantization</strong>: 숫자의 해상도를 낮춰 memory와 연산을 줄인다. 정확도와 confidence calibration을 다시 봐야 한다.</li><li><strong>Parallel Training</strong>: 여러 GPU로 학습 공장을 돌린다. 통신 비용 때문에 무조건 빨라지지는 않는다.</li><li><strong>PEFT/LoRA</strong>: 거대한 모델 전체를 고치지 말고 작은 adapter만 학습한다.</li><li><strong>MoE</strong>: 모든 전문가를 다 부르지 않고 필요한 전문가만 부른다. Router와 load balancing이 핵심이다.</li><li><strong>Feature Store</strong>: 자주 쓰는 feature는 미리 계산해 둔다. Freshness가 생명이다.</li><li><strong>데이터 경량화</strong>: 모델이 판단할 만큼만 잘라 먹인다. 너무 줄이면 중요한 정보가 날아간다.</li><li><strong>선행 추론 결과 활용</strong>: 안 바뀐 입력은 다시 추론하지 않는다. 변화 감지 실패가 위험이다.</li><li><strong>Dynamic Batching</strong>: 버스처럼 여러 요청을 모아 GPU에 태운다. Throughput은 좋아지지만 latency가 늘 수 있다.</li><li><strong>Inference Caching</strong>: 같은 질문은 다시 계산하지 않는다. Cache key와 TTL이 핵심이다.</li><li><strong>Cascading</strong>: 쉬운 문제는 작은 모델, 어려운 문제만 큰 모델.</li><li><strong>Load-adaptive Inference</strong>: 서버가 터지기 전에 지능 해상도를 낮춰 서비스 마비를 막는다.</li></ul>
+<p>최종적으로 기억할 문장:</p>
+<blockquote><p>수행 효율성은 “AI를 작고 빠르게 만드는 기술”이 아니라, <strong>정확도·latency·throughput·cost·안전성을 함께 조율해 제품이 실제 트래픽에서 버티게 만드는 시스템 설계</strong>다.</p></blockquote>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day06-aisystemdesign-05-ai-fairness-design-notes-1he54e/index.html">Previous<br><strong>AI Fairness Design Notes</strong></a><a class="nav-link" href="../day07-aisystemdesign-07-aisystemdesign-07-ai-system-operation-notes-1oxt2h/index.html">Next<br><strong>AISystemDesign-07 AI 설계 — 시스템 운영 상세 학습 노트</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

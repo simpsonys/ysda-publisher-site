@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI System Design Patterns - Lecture Notes - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY07-AISystemDesign/11-ai_system_design_patterns_lecture_notes.md</p>
+    <h1>AI System Design Patterns - Lecture Notes</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:05:28 UTC</span>
+      <span>27 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/ai-specialist.html">AI Specialist</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#ai-시스템-디자인-패턴-큰-그림">AI 시스템 디자인 패턴 - 큰 그림</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#기억용-비유">기억용 비유</a></li><li class="toc-item toc-l3"><a href="#이-강의의-8개-설계-문제">이 강의의 8개 설계 문제</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점에서의-핵심">Voice Assistant 실무 관점에서의 핵심</a></li></ol></li><li class="toc-item toc-l2"><a href="#problem-1-ml-model-task-composition">Problem 1. ML Model / Task Composition</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#essence">Essence</a></li><li class="toc-item toc-l3"><a href="#sticky-analogy">Sticky analogy</a></li><li class="toc-item toc-l3"><a href="#주요-질문">주요 질문</a></li><li class="toc-item toc-l3"><a href="#pattern-1-1-정적-선형-ml-모델-체인">Pattern 1-1. 정적 선형 ML 모델 체인</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-2">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#구조">구조</a></li><li class="toc-item toc-l4"><a href="#쉽게-설명">쉽게 설명</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점">장점</a></li><li class="toc-item toc-l4"><a href="#위험">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-1-2-중앙-집중형-ml-모델-오케스트레이션">Pattern 1-2. 중앙 집중형 ML 모델 오케스트레이션</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-3">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#구조-2">구조</a></li><li class="toc-item toc-l4"><a href="#쉽게-설명-2">쉽게 설명</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-2">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-2">장점</a></li><li class="toc-item toc-l4"><a href="#위험-2">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-2">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-1-3-계단식-모델-조합">Pattern 1-3. 계단식 모델 조합</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-4">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#구조-3">구조</a></li><li class="toc-item toc-l4"><a href="#쉽게-설명-3">쉽게 설명</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-3">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-3">장점</a></li><li class="toc-item toc-l4"><a href="#가장-큰-위험">가장 큰 위험</a></li><li class="toc-item toc-l4"><a href="#실무-방어책">실무 방어책</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-3">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#problem-1-요약-비교">Problem 1 요약 비교</a></li></ol></li><li class="toc-item toc-l2"><a href="#problem-2-model-selection-routing">Problem 2. Model Selection &amp;amp; Routing</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#essence-2">Essence</a></li><li class="toc-item toc-l3"><a href="#sticky-analogy-2">Sticky analogy</a></li><li class="toc-item toc-l3"><a href="#pattern-2-1-정적-모델-엔드포인트-바인딩">Pattern 2-1. 정적 모델 엔드포인트 바인딩</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-5">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-4">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-4">장점</a></li><li class="toc-item toc-l4"><a href="#위험-3">위험</a></li><li class="toc-item toc-l4"><a href="#적합-상황">적합 상황</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-2-2-애플리케이션-주도-모델-선택">Pattern 2-2. 애플리케이션 주도 모델 선택</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-6">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-5">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-5">장점</a></li><li class="toc-item toc-l4"><a href="#위험-4">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-4">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-2-3-정책-기반-모델-브로커-라우터">Pattern 2-3. 정책 기반 모델 브로커 / 라우터</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-7">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-6">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-6">장점</a></li><li class="toc-item toc-l4"><a href="#위험-5">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-5">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#problem-3-model-serving-deployment">Problem 3. Model Serving Deployment</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#essence-3">Essence</a></li><li class="toc-item toc-l3"><a href="#sticky-analogy-3">Sticky analogy</a></li><li class="toc-item toc-l3"><a href="#pattern-3-1-로컬-엣지-배포-패턴">Pattern 3-1. 로컬 엣지 배포 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-8">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-tv-예시">Voice Assistant / TV 예시</a></li><li class="toc-item toc-l4"><a href="#장점-7">장점</a></li><li class="toc-item toc-l4"><a href="#단점">단점</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-6">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-3-2-중앙-서버-배포-패턴">Pattern 3-2. 중앙 서버 배포 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-9">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-tv-예시-2">Voice Assistant / TV 예시</a></li><li class="toc-item toc-l4"><a href="#장점-8">장점</a></li><li class="toc-item toc-l4"><a href="#단점-2">단점</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-7">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-3-3-하이브리드-분할-배포-패턴">Pattern 3-3. 하이브리드 분할 배포 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-10">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-tv-예시-3">Voice Assistant / TV 예시</a></li><li class="toc-item toc-l4"><a href="#장점-9">장점</a></li><li class="toc-item toc-l4"><a href="#위험-6">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-8">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#problem-4-state-feature-acquisition-accuracy">Problem 4. State / Feature Acquisition Accuracy</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#essence-4">Essence</a></li><li class="toc-item toc-l3"><a href="#sticky-analogy-4">Sticky analogy</a></li><li class="toc-item toc-l3"><a href="#주요-용어">주요 용어</a></li><li class="toc-item toc-l3"><a href="#pattern-4-1-원시-이벤트-이력-보존-패턴">Pattern 4-1. 원시 이벤트 이력 보존 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-11">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#쉽게-설명-4">쉽게 설명</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-7">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-10">장점</a></li><li class="toc-item toc-l4"><a href="#위험-7">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-9">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-4-2-시간-창-기반-상태-집계-패턴">Pattern 4-2. 시간 창 기반 상태 집계 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-12">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#시간-창-종류">시간 창 종류</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-8">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-11">장점</a></li><li class="toc-item toc-l4"><a href="#위험-8">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-10">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-4-3-예측-시점-기준-피처-조회-패턴">Pattern 4-3. 예측 시점 기준 피처 조회 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-13">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#쉽게-설명-5">쉽게 설명</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-9">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-12">장점</a></li><li class="toc-item toc-l4"><a href="#위험-9">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-11">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#problem-5-feature-serving-efficiency">Problem 5. Feature Serving Efficiency</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#essence-5">Essence</a></li><li class="toc-item toc-l3"><a href="#sticky-analogy-5">Sticky analogy</a></li><li class="toc-item toc-l3"><a href="#pattern-5-1-요청-동봉-피처-전달-패턴">Pattern 5-1. 요청 동봉 피처 전달 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-14">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-10">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-13">장점</a></li><li class="toc-item toc-l4"><a href="#위험-10">위험</a></li><li class="toc-item toc-l4"><a href="#적합-상황-2">적합 상황</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-5-2-요청-시점-피처-계산-패턴">Pattern 5-2. 요청 시점 피처 계산 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-15">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-11">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-14">장점</a></li><li class="toc-item toc-l4"><a href="#위험-11">위험</a></li><li class="toc-item toc-l4"><a href="#적합-상황-3">적합 상황</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-5-3-사전-구체화-피처-조회-패턴">Pattern 5-3. 사전 구체화 피처 조회 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-16">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-12">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-15">장점</a></li><li class="toc-item toc-l4"><a href="#위험-12">위험</a></li><li class="toc-item toc-l4"><a href="#적합-상황-4">적합 상황</a></li></ol></li><li class="toc-item toc-l3"><a href="#problem-5-핵심-trade-off">Problem 5 핵심 trade-off</a></li></ol></li><li class="toc-item toc-l2"><a href="#problem-6-prediction-reliability-control">Problem 6. Prediction Reliability Control</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#essence-6">Essence</a></li><li class="toc-item toc-l3"><a href="#sticky-analogy-6">Sticky analogy</a></li><li class="toc-item toc-l3"><a href="#pattern-6-1-입력-피처-검증-게이트-패턴">Pattern 6-1. 입력/피처 검증 게이트 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-17">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#검증-항목">검증 항목</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-13">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-16">장점</a></li><li class="toc-item toc-l4"><a href="#위험-13">위험</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-6-2-신뢰도-기반-판정-게이트-패턴">Pattern 6-2. 신뢰도 기반 판정 게이트 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-18">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#핵심-포인트">핵심 포인트</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-14">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#위험-14">위험</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-6-3-독립-검증-및-검토-패턴">Pattern 6-3. 독립 검증 및 검토 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-19">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-15">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-17">장점</a></li><li class="toc-item toc-l4"><a href="#위험-15">위험</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#problem-7-inference-serving-performance-efficiency">Problem 7. Inference Serving Performance Efficiency</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#essence-7">Essence</a></li><li class="toc-item toc-l3"><a href="#sticky-analogy-7">Sticky analogy</a></li><li class="toc-item toc-l3"><a href="#pattern-7-1-실시간-단일-추론-패턴">Pattern 7-1. 실시간 단일 추론 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-20">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-16">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-18">장점</a></li><li class="toc-item toc-l4"><a href="#단점-3">단점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-7-2-동적-배치-추론-패턴">Pattern 7-2. 동적 배치 추론 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-21">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#batch-실행-조건">batch 실행 조건</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-17">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-19">장점</a></li><li class="toc-item toc-l4"><a href="#위험-16">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-12">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-7-3-비동기-큐-기반-추론-패턴">Pattern 7-3. 비동기 큐 기반 추론 패턴</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-22">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-tv-예시-4">Voice Assistant / TV 예시</a></li><li class="toc-item toc-l4"><a href="#장점-20">장점</a></li><li class="toc-item toc-l4"><a href="#위험-17">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-13">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#problem-8-model-monitoring-evolution-support">Problem 8. Model Monitoring &amp;amp; Evolution Support</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#essence-8">Essence</a></li><li class="toc-item toc-l3"><a href="#sticky-analogy-8">Sticky analogy</a></li><li class="toc-item toc-l3"><a href="#pattern-8-1-operational-logging-drift-monitoring">Pattern 8-1. Operational Logging &amp;amp; Drift Monitoring</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-23">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#감시-대상">감시 대상</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-18">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-21">장점</a></li><li class="toc-item toc-l4"><a href="#위험-18">위험</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-8-2-shadow-evaluation-safe-model-swap">Pattern 8-2. Shadow Evaluation &amp;amp; Safe Model Swap</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-24">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#핵심-개념">핵심 개념</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-19">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-22">장점</a></li><li class="toc-item toc-l4"><a href="#위험-19">위험</a></li></ol></li><li class="toc-item toc-l3"><a href="#pattern-8-3-continuous-retraining-pipeline">Pattern 8-3. Continuous Retraining Pipeline</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#한-줄-핵심-25">한 줄 핵심</a></li><li class="toc-item toc-l4"><a href="#retraining-trigger">retraining trigger</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-예시-20">Voice Assistant 예시</a></li><li class="toc-item toc-l4"><a href="#장점-23">장점</a></li><li class="toc-item toc-l4"><a href="#위험-20">위험</a></li><li class="toc-item toc-l4"><a href="#voice-assistant-실무-관점-14">Voice Assistant 실무 관점</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#shadow-mode-canary-a-b-test-차이">Shadow Mode, Canary, A/B Test 차이</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#실무-판단">실무 판단</a></li></ol></li><li class="toc-item toc-l2"><a href="#voice-assistant-tv-적용-시나리오-맵">Voice Assistant / TV 적용 시나리오 맵</a></li><li class="toc-item toc-l2"><a href="#전체-패턴을-한-장으로-기억하기">전체 패턴을 한 장으로 기억하기</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-문장-teach-back">한 문장 teach-back</a></li><li class="toc-item toc-l3"><a href="#model-task-composition">Model / Task Composition</a></li><li class="toc-item toc-l3"><a href="#model-selection-routing">Model Selection &amp;amp; Routing</a></li><li class="toc-item toc-l3"><a href="#model-serving-deployment">Model Serving Deployment</a></li><li class="toc-item toc-l3"><a href="#state-feature-acquisition">State / Feature Acquisition</a></li><li class="toc-item toc-l3"><a href="#feature-serving-efficiency">Feature Serving Efficiency</a></li><li class="toc-item toc-l3"><a href="#prediction-reliability-control">Prediction Reliability Control</a></li><li class="toc-item toc-l3"><a href="#inference-serving-performance">Inference Serving Performance</a></li><li class="toc-item toc-l3"><a href="#monitoring-evolution">Monitoring &amp;amp; Evolution</a></li></ol></li><li class="toc-item toc-l2"><a href="#흔한-오해와-바로잡기">흔한 오해와 바로잡기</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#오해-1-좋은-모델이면-좋은-ai-시스템이다">오해 1. “좋은 모델이면 좋은 AI 시스템이다.”</a></li><li class="toc-item toc-l3"><a href="#오해-2-confidence가-높으면-믿어도-된다">오해 2. “confidence가 높으면 믿어도 된다.”</a></li><li class="toc-item toc-l3"><a href="#오해-3-offline-metric이-좋아졌으니-바로-배포하면-된다">오해 3. “offline metric이 좋아졌으니 바로 배포하면 된다.”</a></li><li class="toc-item toc-l3"><a href="#오해-4-feature는-많이-넣을수록-좋다">오해 4. “feature는 많이 넣을수록 좋다.”</a></li><li class="toc-item toc-l3"><a href="#오해-5-batching은-항상-좋다">오해 5. “batching은 항상 좋다.”</a></li></ol></li><li class="toc-item toc-l2"><a href="#최종-암기-문장">최종 암기 문장</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-달-뒤에도-남아야-할-핵심">한 달 뒤에도 남아야 할 핵심</a></li></ol></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h2 id="ai-시스템-디자인-패턴-큰-그림">AI 시스템 디자인 패턴 - 큰 그림</h2>
+<h3 id="한-줄-핵심">한 줄 핵심</h3>
+<p>AI Design Pattern은 “모델을 어떻게 만들까?”보다 한 단계 위에서, <strong>여러 ML = Machine Learning 모델과 데이터, feature, serving, monitoring을 어떤 구조로 엮어 운영 가능한 AI System으로 만들 것인가</strong>에 대한 반복 가능한 설계 답안이다.</p>
+<h3 id="기억용-비유">기억용 비유</h3>
+<p>AI 모델 하나는 “요리사”다. 하지만 실제 식당 운영에는 요리사만 있으면 안 된다.</p>
+<ul><li>주문을 받는 사람</li><li>어떤 주방으로 보낼지 정하는 사람</li><li>재료를 준비하는 사람</li><li>음식 품질을 검사하는 사람</li><li>손님이 몰릴 때 대기열을 관리하는 사람</li><li>메뉴가 오래되면 바꾸는 사람</li></ul>
+<p>AI 시스템 디자인 패턴은 이 전체 식당 운영 방식이다. “정확한 모델”은 중요하지만, 운영 구조가 나쁘면 좋은 모델도 제품에서는 느리고, 비싸고, 위험하고, 고치기 어렵다.</p>
+<h3 id="이-강의의-8개-설계-문제">이 강의의 8개 설계 문제</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[AI System Design Patterns] --&gt; P1[Model / Task Composition&lt;br/&gt;여러 모델과 task를 어떻게 연결할까]
+    A --&gt; P2[Model Selection &amp; Routing&lt;br/&gt;어떤 모델이나 endpoint를 선택할까]
+    A --&gt; P3[Model Serving Deployment&lt;br/&gt;모델을 어디서 실행할까]
+    A --&gt; P4[State / Feature Acquisition&lt;br/&gt;필요한 상태와 feature를 정확히 얻을까]
+    A --&gt; P5[Feature Serving Efficiency&lt;br/&gt;feature를 빠르고 효율적으로 공급할까]
+    A --&gt; P6[Prediction Reliability Control&lt;br/&gt;예측을 어디까지 믿고 통제할까]
+    A --&gt; P7[Inference Serving Performance&lt;br/&gt;요청을 어떻게 빠르고 많이 처리할까]
+    A --&gt; P8[Monitoring &amp; Evolution Support&lt;br/&gt;운영 모델을 어떻게 감시하고 개선할까]"><div class="mermaid">flowchart TD
+    A[AI System Design Patterns] --&gt; P1[Model / Task Composition&lt;br/&gt;여러 모델과 task를 어떻게 연결할까]
+    A --&gt; P2[Model Selection &amp; Routing&lt;br/&gt;어떤 모델이나 endpoint를 선택할까]
+    A --&gt; P3[Model Serving Deployment&lt;br/&gt;모델을 어디서 실행할까]
+    A --&gt; P4[State / Feature Acquisition&lt;br/&gt;필요한 상태와 feature를 정확히 얻을까]
+    A --&gt; P5[Feature Serving Efficiency&lt;br/&gt;feature를 빠르고 효율적으로 공급할까]
+    A --&gt; P6[Prediction Reliability Control&lt;br/&gt;예측을 어디까지 믿고 통제할까]
+    A --&gt; P7[Inference Serving Performance&lt;br/&gt;요청을 어떻게 빠르고 많이 처리할까]
+    A --&gt; P8[Monitoring &amp; Evolution Support&lt;br/&gt;운영 모델을 어떻게 감시하고 개선할까]</div></div>
+<h3 id="voice-assistant-실무-관점에서의-핵심">Voice Assistant 실무 관점에서의 핵심</h3>
+<p>Voice Assistant는 “모델 하나”가 아니라 pipeline이다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Mic Input] --&gt; B[ASR&lt;br/&gt;Automatic Speech Recognition]
+    B --&gt; C[NLU&lt;br/&gt;Natural Language Understanding]
+    C --&gt; D[Dialogue Manager]
+    D --&gt; E[Action / API]
+    D --&gt; F[NLG&lt;br/&gt;Natural Language Generation]
+    F --&gt; G[TTS&lt;br/&gt;Text-to-Speech]
+    C --&gt; H[LLM / VLM&lt;br/&gt;Large / Vision-Language Model]
+    H --&gt; D"><div class="mermaid">flowchart LR
+    A[Mic Input] --&gt; B[ASR&lt;br/&gt;Automatic Speech Recognition]
+    B --&gt; C[NLU&lt;br/&gt;Natural Language Understanding]
+    C --&gt; D[Dialogue Manager]
+    D --&gt; E[Action / API]
+    D --&gt; F[NLG&lt;br/&gt;Natural Language Generation]
+    F --&gt; G[TTS&lt;br/&gt;Text-to-Speech]
+    C --&gt; H[LLM / VLM&lt;br/&gt;Large / Vision-Language Model]
+    H --&gt; D</div></div>
+<p>이 pipeline에서 실무 문제는 이런 식으로 터진다.</p>
+<ul><li>ASR 결과가 애매한데 바로 실행할 것인가?</li><li>on-device model로 처리할 것인가, cloud LLM으로 보낼 것인가?</li><li>TV 화면 상태를 feature로 쓸 때 최신 상태인가?</li><li>같은 명령이 반복될 때 cache할 수 있는가?</li><li>후보 모델을 바로 배포해도 되는가?</li><li>drift가 생긴 것을 어떻게 알 것인가?</li></ul>
+<p>따라서 이 강의는 “모델 학습 기법”보다 <strong>운영 가능한 AI 제품 구조</strong>를 보는 눈을 키우는 내용이다.</p>
+<hr>
+<h2 id="problem-1-ml-model-task-composition">Problem 1. ML Model / Task Composition</h2>
+<h3 id="essence">Essence</h3>
+<p>여러 ML task를 <strong>어떤 순서와 구조로 조합해서 하나의 AI 기능으로 만들 것인가</strong>를 정하는 문제다.</p>
+<h3 id="sticky-analogy">Sticky analogy</h3>
+<p>자동차 공장 조립 라인을 생각하면 된다. 바퀴를 붙이고, 엔진을 넣고, 검사하고, 출고한다. 모든 차가 같은 순서를 타면 단순하지만, 고급 옵션 차량이나 결함 의심 차량은 별도 라인으로 보내야 한다. AI pipeline도 같다.</p>
+<h3 id="주요-질문">주요 질문</h3>
+<ul><li>어떤 task를 먼저 실행할 것인가?</li><li>한 모델의 출력이 다음 모델의 입력이 되는가?</li><li>중간 결과를 어떻게 검증할 것인가?</li><li>쉬운 요청과 어려운 요청을 같은 경로로 처리할 것인가?</li><li>오류가 났을 때 어디서 멈추고 어디로 fallback할 것인가?</li></ul>
+<h3 id="pattern-1-1-정적-선형-ml-모델-체인">Pattern 1-1. 정적 선형 ML 모델 체인</h3>
+<h4 id="한-줄-핵심-2">한 줄 핵심</h4>
+<p>고정된 순서로 여러 ML task를 직렬 연결하는 구조다.</p>
+<h4 id="구조">구조</h4>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Input] --&gt; B[Model A]
+    B --&gt; C[Model B]
+    C --&gt; D[Model C]
+    D --&gt; E[Result]"><div class="mermaid">flowchart LR
+    A[Input] --&gt; B[Model A]
+    B --&gt; C[Model B]
+    C --&gt; D[Model C]
+    D --&gt; E[Result]</div></div>
+<h4 id="쉽게-설명">쉽게 설명</h4>
+<p>“컨베이어 벨트” 방식이다. 모든 요청이 같은 순서로 지나간다. 단순하고 예측 가능하다. 대신 한 단계가 틀리면 뒤 단계가 모두 영향을 받는다.</p>
+<h4 id="voice-assistant-예시">Voice Assistant 예시</h4>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[User Voice] --&gt; B[ASR]
+    B --&gt; C[Intent Classification]
+    C --&gt; D[Slot Filling]
+    D --&gt; E[Action Execution]
+    E --&gt; F[TTS Response]"><div class="mermaid">flowchart LR
+    A[User Voice] --&gt; B[ASR]
+    B --&gt; C[Intent Classification]
+    C --&gt; D[Slot Filling]
+    D --&gt; E[Action Execution]
+    E --&gt; F[TTS Response]</div></div>
+<p>예: “거실 TV 볼륨 10으로 낮춰줘”</p>
+<ul><li>ASR이 문장을 텍스트로 변환</li><li>NLU가 <code>volume_control</code> intent 판단</li><li>slot filling이 <code>device=거실 TV</code>, <code>volume=10</code> 추출</li><li>action executor가 실제 제어</li><li>TTS가 응답</li></ul>
+<h4 id="장점">장점</h4>
+<ul><li>구조가 단순하다.</li><li>latency 예측이 쉽다.</li><li>debugging point가 명확하다.</li><li>규제/감사 환경에서 설명하기 쉽다.</li></ul>
+<h4 id="위험">위험</h4>
+<ul><li>upstream error propagation: 앞단 오류가 뒤로 전파된다.</li><li>조건 분기나 예외 처리가 많아지면 chain이 지저분해진다.</li><li>모든 요청이 같은 비용을 쓰므로 쉬운 요청도 불필요하게 무거워질 수 있다.</li></ul>
+<h4 id="voice-assistant-실무-관점">Voice Assistant 실무 관점</h4>
+<ul><li>어떤 단계가 품질 병목인가?</li><li>ASR 오류와 NLU 오류를 분리해서 측정하고 있는가?</li><li>fallback owner가 각 단계별로 정의되어 있는가?</li><li>중간 결과를 log로 남겨 재현 가능한가?</li></ul>
+<hr>
+<h3 id="pattern-1-2-중앙-집중형-ml-모델-오케스트레이션">Pattern 1-2. 중앙 집중형 ML 모델 오케스트레이션</h3>
+<h4 id="한-줄-핵심-3">한 줄 핵심</h4>
+<p>중앙 orchestrator가 요청 조건에 따라 어떤 모델을 어떤 순서로 호출할지 결정한다.</p>
+<h4 id="구조-2">구조</h4>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Input] --&gt; B[ML Orchestrator]
+    B --&gt; C[Model A]
+    B --&gt; D[Model B]
+    B --&gt; E[Model C]
+    C --&gt; F[Result Merge]
+    D --&gt; F
+    E --&gt; F
+    F --&gt; G[Final Result]"><div class="mermaid">flowchart LR
+    A[Input] --&gt; B[ML Orchestrator]
+    B --&gt; C[Model A]
+    B --&gt; D[Model B]
+    B --&gt; E[Model C]
+    C --&gt; F[Result Merge]
+    D --&gt; F
+    E --&gt; F
+    F --&gt; G[Final Result]</div></div>
+<h4 id="쉽게-설명-2">쉽게 설명</h4>
+<p>“교통 관제 센터”다. 모든 차량이 한 줄로 가는 것이 아니라, 관제 센터가 상황을 보고 어느 도로로 보낼지 결정한다.</p>
+<h4 id="voice-assistant-예시-2">Voice Assistant 예시</h4>
+<p>사용자 요청이 들어왔을 때 orchestrator가 다음을 판단한다.</p>
+<ul><li>단순 기기 제어인가?</li><li>지식 질의인가?</li><li>화면 상태 이해가 필요한가?</li><li>개인화 정보가 필요한가?</li><li>cloud LLM 호출이 필요한가?</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Voice Request] --&gt; B[Request Orchestrator]
+    B --&gt; C[On-device Command Model]
+    B --&gt; D[Cloud LLM]
+    B --&gt; E[Screen Context Analyzer]
+    B --&gt; F[User Preference Store]
+    C --&gt; G[Response Composer]
+    D --&gt; G
+    E --&gt; G
+    F --&gt; G"><div class="mermaid">flowchart TD
+    A[Voice Request] --&gt; B[Request Orchestrator]
+    B --&gt; C[On-device Command Model]
+    B --&gt; D[Cloud LLM]
+    B --&gt; E[Screen Context Analyzer]
+    B --&gt; F[User Preference Store]
+    C --&gt; G[Response Composer]
+    D --&gt; G
+    E --&gt; G
+    F --&gt; G</div></div>
+<h4 id="장점-2">장점</h4>
+<ul><li>유연하다.</li><li>조건 기반 routing, fallback, retry를 넣기 좋다.</li><li>여러 모델을 재사용하기 쉽다.</li><li>기능 확장이 쉬워진다.</li></ul>
+<h4 id="위험-2">위험</h4>
+<ul><li>orchestrator가 병목 또는 SPOF = Single Point of Failure가 될 수 있다.</li><li>정책이 복잡해지면 “왜 이 모델이 호출됐는지” 설명하기 어려워진다.</li><li>orchestration log가 없으면 debugging이 어려워진다.</li></ul>
+<h4 id="voice-assistant-실무-관점-2">Voice Assistant 실무 관점</h4>
+<ul><li>orchestrator decision log가 남는가?</li><li>모델 호출 순서와 fallback rule이 명시되어 있는가?</li><li>특정 모델 장애 시 graceful degradation이 가능한가?</li><li>rule과 model decision이 뒤섞여 있지 않은가?</li></ul>
+<hr>
+<h3 id="pattern-1-3-계단식-모델-조합">Pattern 1-3. 계단식 모델 조합</h3>
+<h4 id="한-줄-핵심-4">한 줄 핵심</h4>
+<p>쉬운 요청은 작은 모델이 처리하고, 어려운 요청만 더 큰 모델로 넘기는 구조다.</p>
+<h4 id="구조-3">구조</h4>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Input] --&gt; B[Small / Fast Model]
+    B --&gt; C{Confidence / Risk OK?}
+    C --&gt;|Yes| D[Return Result]
+    C --&gt;|No| E[Large / Accurate Model]
+    E --&gt; F[Return Result]"><div class="mermaid">flowchart TD
+    A[Input] --&gt; B[Small / Fast Model]
+    B --&gt; C{Confidence / Risk OK?}
+    C --&gt;|Yes| D[Return Result]
+    C --&gt;|No| E[Large / Accurate Model]
+    E --&gt; F[Return Result]</div></div>
+<h4 id="쉽게-설명-3">쉽게 설명</h4>
+<p>“동네 의원 -&gt; 종합병원 -&gt; 전문센터” 구조다. 감기 같은 쉬운 문제는 동네 의원에서 처리하고, 애매하거나 위험한 케이스만 큰 병원으로 보낸다.</p>
+<h4 id="voice-assistant-예시-3">Voice Assistant 예시</h4>
+<ul><li>on-device small intent model이 “볼륨 올려줘”, “채널 11번 틀어줘” 같은 명령을 즉시 처리</li><li>confidence가 낮거나 복합 질문이면 cloud LLM으로 escalation</li><li>TV 화면 이해가 필요하면 VLM = Vision-Language Model 호출</li></ul>
+<h4 id="장점-3">장점</h4>
+<ul><li>평균 latency와 inference cost를 줄인다.</li><li>쉬운 요청은 빠르게 처리한다.</li><li>큰 모델 사용량을 제어할 수 있다.</li></ul>
+<h4 id="가장-큰-위험">가장 큰 위험</h4>
+<p>작은 모델이 어려운 요청을 잘못 “자신 있게” 처리하는 것이다. 이 경우 큰 모델로 갈 기회가 없어지고, 사용자는 틀린 결과를 받는다.</p>
+<h4 id="실무-방어책">실무 방어책</h4>
+<ul><li>confidence calibration을 반드시 해야 한다.</li><li>margin, entropy, OOD = Out-of-Distribution score를 같이 본다.</li><li>irreversible action은 작은 모델 단독 확정을 금지한다.</li><li>“애매하면 넘긴다” 정책을 기본값으로 둔다.</li><li>작은 모델의 false accept rate를 별도 KPI로 본다.</li></ul>
+<h4 id="voice-assistant-실무-관점-3">Voice Assistant 실무 관점</h4>
+<ul><li>작은 모델이 처리해도 되는 request class가 명확한가?</li><li>작은 모델의 reject threshold를 운영 데이터로 조정하는가?</li><li>cloud fallback 비용과 latency budget이 계산되어 있는가?</li><li>작은 모델의 확정 오류를 shadow log로 추적하는가?</li></ul>
+<hr>
+<h3 id="problem-1-요약-비교">Problem 1 요약 비교</h3>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>핵심 구조</th><th>좋은 상황</th><th>주요 위험</th></tr></thead><tbody><tr><td>정적 선형 체인</td><td>고정 순서 pipeline</td><td>단순하고 안정적인 workflow</td><td>앞단 오류 전파</td></tr><tr><td>중앙 오케스트레이션</td><td>중앙 조정자가 모델 호출</td><td>조건 분기, fallback, 복합 기능</td><td>orchestrator 병목/SPOF</td></tr><tr><td>계단식 조합</td><td>작은 모델에서 큰 모델로 escalation</td><td>latency/cost 최적화</td><td>작은 모델의 잘못된 조기 확정</td></tr></tbody></table></div>
+<hr>
+<h2 id="problem-2-model-selection-routing">Problem 2. Model Selection &amp; Routing</h2>
+<h3 id="essence-2">Essence</h3>
+<p>같은 task라도 여러 model version, endpoint, provider, runtime이 있을 수 있다. 이 중 <strong>어떤 모델을 호출할지 선택하는 구조</strong>가 Model Selection &amp; Routing이다.</p>
+<h3 id="sticky-analogy-2">Sticky analogy</h3>
+<p>택배를 보낼 때 “무조건 한 택배사”를 쓰는 방법도 있고, 물건 종류와 지역, 급한 정도에 따라 택배사를 고르는 방법도 있다. AI routing도 같다.</p>
+<hr>
+<h3 id="pattern-2-1-정적-모델-엔드포인트-바인딩">Pattern 2-1. 정적 모델 엔드포인트 바인딩</h3>
+<h4 id="한-줄-핵심-5">한 줄 핵심</h4>
+<p>application이 호출할 model endpoint를 사전에 고정한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[AI Application] --&gt; B[Fixed Endpoint Config]
+    B --&gt; C[Model Runtime]
+    C --&gt; D[Prediction]"><div class="mermaid">flowchart LR
+    A[AI Application] --&gt; B[Fixed Endpoint Config]
+    B --&gt; C[Model Runtime]
+    C --&gt; D[Prediction]</div></div>
+<h4 id="voice-assistant-예시-4">Voice Assistant 예시</h4>
+<ul><li>특정 region의 ASR endpoint를 고정</li><li>특정 TV model line은 특정 NLU model version을 고정 사용</li><li>offline command model을 firmware에 고정 탑재</li></ul>
+<h4 id="장점-4">장점</h4>
+<ul><li>단순하다.</li><li>예측 가능하다.</li><li>latency overhead가 낮다.</li><li>검증된 안정 모델에 적합하다.</li></ul>
+<h4 id="위험-3">위험</h4>
+<ul><li>endpoint 변경, 장애, version 전환에 취약하다.</li><li>A/B test나 canary 배포가 어렵다.</li><li>app release 없이는 변경이 어려울 수 있다.</li></ul>
+<h4 id="적합-상황">적합 상황</h4>
+<ul><li>변경 빈도가 낮다.</li><li>검증된 단일 모델이다.</li><li>초저 latency가 중요하다.</li><li>fallback 요구가 낮다.</li></ul>
+<hr>
+<h3 id="pattern-2-2-애플리케이션-주도-모델-선택">Pattern 2-2. 애플리케이션 주도 모델 선택</h3>
+<h4 id="한-줄-핵심-6">한 줄 핵심</h4>
+<p>application 내부 logic이 여러 후보 모델을 조회하고 직접 선택한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[AI Application] --&gt; B[Selection Logic]
+    B --&gt; C[Model Registry]
+    B --&gt; D[Model A Endpoint]
+    B --&gt; E[Model B Endpoint]
+    B --&gt; F[Model C Endpoint]"><div class="mermaid">flowchart TD
+    A[AI Application] --&gt; B[Selection Logic]
+    B --&gt; C[Model Registry]
+    B --&gt; D[Model A Endpoint]
+    B --&gt; E[Model B Endpoint]
+    B --&gt; F[Model C Endpoint]</div></div>
+<h4 id="voice-assistant-예시-5">Voice Assistant 예시</h4>
+<ul><li>사용자의 language, region, device type에 따라 다른 ASR model 선택</li><li>TV memory 상태가 낮으면 lightweight NLU model 선택</li><li>network가 불안정하면 on-device model 우선 선택</li></ul>
+<h4 id="장점-5">장점</h4>
+<ul><li>application이 context를 가장 잘 알 때 유리하다.</li><li>빠르게 조건 분기를 넣을 수 있다.</li><li>app-specific UX 정책을 반영하기 쉽다.</li></ul>
+<h4 id="위험-4">위험</h4>
+<ul><li>app마다 routing logic이 중복된다.</li><li>정책 변경 시 여러 client를 업데이트해야 한다.</li><li>governance가 약해지면 version chaos가 생긴다.</li></ul>
+<h4 id="voice-assistant-실무-관점-4">Voice Assistant 실무 관점</h4>
+<ul><li>모델 선택 조건이 app code에 흩어져 있지 않은가?</li><li>policy 변경 시 배포 범위가 얼마나 큰가?</li><li>실험군/대조군 분리와 log가 가능한가?</li><li>개인정보나 region policy를 client가 안전하게 처리하는가?</li></ul>
+<hr>
+<h3 id="pattern-2-3-정책-기반-모델-브로커-라우터">Pattern 2-3. 정책 기반 모델 브로커 / 라우터</h3>
+<h4 id="한-줄-핵심-7">한 줄 핵심</h4>
+<p>중앙 broker/router가 정책에 따라 model endpoint를 선택한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[AI Application] --&gt; B[Model Broker / Router]
+    B --&gt; C[Policy Engine]
+    B --&gt; D[Model Registry]
+    B --&gt; E[Health Monitor]
+    B --&gt; F[Fallback / Traffic Splitter]
+    F --&gt; G[Model A]
+    F --&gt; H[Model B]
+    F --&gt; I[Model C]"><div class="mermaid">flowchart LR
+    A[AI Application] --&gt; B[Model Broker / Router]
+    B --&gt; C[Policy Engine]
+    B --&gt; D[Model Registry]
+    B --&gt; E[Health Monitor]
+    B --&gt; F[Fallback / Traffic Splitter]
+    F --&gt; G[Model A]
+    F --&gt; H[Model B]
+    F --&gt; I[Model C]</div></div>
+<h4 id="voice-assistant-예시-6">Voice Assistant 예시</h4>
+<ul><li>region별 model compliance 정책 적용</li><li>canary 5%만 candidate ASR model로 전송</li><li>장애 발생 시 backup endpoint로 자동 fallback</li><li>premium device는 high-accuracy model, low-end device는 low-latency model</li></ul>
+<h4 id="장점-6">장점</h4>
+<ul><li>운영 정책을 중앙화한다.</li><li>version switch, canary, A/B test가 쉽다.</li><li>fallback과 health check를 체계화할 수 있다.</li><li>application code를 단순하게 유지한다.</li></ul>
+<h4 id="위험-5">위험</h4>
+<ul><li>broker 자체가 병목/SPOF가 될 수 있다.</li><li>infrastructure complexity가 높다.</li><li>정책 오류가 전체 서비스에 영향을 줄 수 있다.</li></ul>
+<h4 id="voice-assistant-실무-관점-5">Voice Assistant 실무 관점</h4>
+<ul><li>broker 장애 시 fallback 경로가 있는가?</li><li>policy 변경 이력이 audit 가능한가?</li><li>model registry와 endpoint health가 자동 동기화되는가?</li><li>A/B test와 canary 기준이 제품 KPI와 연결되어 있는가?</li></ul>
+<hr>
+<h2 id="problem-3-model-serving-deployment">Problem 3. Model Serving Deployment</h2>
+<h3 id="essence-3">Essence</h3>
+<p>선택한 ML model을 <strong>어디에 배치하고 어디서 실행할 것인가</strong>를 정하는 문제다.</p>
+<h3 id="sticky-analogy-3">Sticky analogy</h3>
+<p>전문가를 “현장에 상주시킬지”, “본사에 두고 전화로 물어볼지”, “현장에는 초급 담당자를 두고 본사 전문가에게 escalation할지”를 정하는 것과 같다.</p>
+<hr>
+<h3 id="pattern-3-1-로컬-엣지-배포-패턴">Pattern 3-1. 로컬 엣지 배포 패턴</h3>
+<h4 id="한-줄-핵심-8">한 줄 핵심</h4>
+<p>모델을 데이터가 발생하는 기기/장비 내부에 배치해 local inference를 수행한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Sensor / User Data] --&gt; B[Local Application]
+    B --&gt; C[Local ML Runtime]
+    C --&gt; D[Local Model]
+    D --&gt; E[Immediate Result]"><div class="mermaid">flowchart LR
+    A[Sensor / User Data] --&gt; B[Local Application]
+    B --&gt; C[Local ML Runtime]
+    C --&gt; D[Local Model]
+    D --&gt; E[Immediate Result]</div></div>
+<h4 id="voice-assistant-tv-예시">Voice Assistant / TV 예시</h4>
+<ul><li>wake word detection</li><li>offline command recognition</li><li>privacy-sensitive command filtering</li><li>remote control voice command의 빠른 intent 판단</li><li>TV 내 화면 상태 기반 가벼운 classification</li></ul>
+<h4 id="장점-7">장점</h4>
+<ul><li>latency가 낮다.</li><li>network 장애에 강하다.</li><li>raw data를 외부로 보내지 않아 privacy에 유리하다.</li><li>real-time response가 필요한 기능에 적합하다.</li></ul>
+<h4 id="단점">단점</h4>
+<ul><li>device resource 제약이 크다.</li><li>model update가 어렵다.</li><li>device fragmentation 문제가 생긴다.</li><li>local log 수집과 monitoring이 제한될 수 있다.</li></ul>
+<h4 id="voice-assistant-실무-관점-6">Voice Assistant 실무 관점</h4>
+<ul><li>NPU/GPU/CPU 예산 내에서 돌아가는가?</li><li>OTA = Over-The-Air update 전략이 있는가?</li><li>device별 model compatibility matrix가 있는가?</li><li>offline fallback 품질이 명확히 정의되어 있는가?</li></ul>
+<hr>
+<h3 id="pattern-3-2-중앙-서버-배포-패턴">Pattern 3-2. 중앙 서버 배포 패턴</h3>
+<h4 id="한-줄-핵심-9">한 줄 핵심</h4>
+<p>모델을 중앙 서버나 cloud에 배치하고 client가 network로 inference를 요청한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Client / Device] --&gt; B[API Gateway]
+    B --&gt; C[Model Serving Runtime]
+    C --&gt; D[Central ML Model]
+    D --&gt; E[Logging / Monitoring]
+    E --&gt; F[Response]"><div class="mermaid">flowchart LR
+    A[Client / Device] --&gt; B[API Gateway]
+    B --&gt; C[Model Serving Runtime]
+    C --&gt; D[Central ML Model]
+    D --&gt; E[Logging / Monitoring]
+    E --&gt; F[Response]</div></div>
+<h4 id="voice-assistant-tv-예시-2">Voice Assistant / TV 예시</h4>
+<ul><li>high-accuracy ASR</li><li>LLM-based dialogue response</li><li>screen-aware VLM analysis</li><li>cross-device personalization</li><li>대규모 ranking/recommendation</li></ul>
+<h4 id="장점-8">장점</h4>
+<ul><li>고성능 모델을 사용할 수 있다.</li><li>model update와 rollback이 쉽다.</li><li>centralized monitoring이 쉽다.</li><li>A/B test와 canary가 쉽다.</li></ul>
+<h4 id="단점-2">단점</h4>
+<ul><li>network latency가 발생한다.</li><li>cloud inference cost가 크다.</li><li>privacy/security 심사가 중요하다.</li><li>장애 발생 시 서비스 영향이 크다.</li></ul>
+<h4 id="voice-assistant-실무-관점-7">Voice Assistant 실무 관점</h4>
+<ul><li>P95/P99 latency가 사용자 체감 기준을 만족하는가?</li><li>cloud cost가 요청량 증가에 따라 감당 가능한가?</li><li>data residency와 개인정보 정책을 만족하는가?</li><li>cloud 장애 시 local fallback이 있는가?</li></ul>
+<hr>
+<h3 id="pattern-3-3-하이브리드-분할-배포-패턴">Pattern 3-3. 하이브리드 분할 배포 패턴</h3>
+<h4 id="한-줄-핵심-10">한 줄 핵심</h4>
+<p>쉬운 판단은 edge/local에서 처리하고, 복잡한 분석은 server/cloud로 보낸다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Device Input] --&gt; B[Local Lightweight Model]
+    B --&gt; C{Need Cloud?}
+    C --&gt;|No| D[Local Result]
+    C --&gt;|Yes| E[Cloud Heavy Model]
+    E --&gt; F[Final Result]"><div class="mermaid">flowchart TD
+    A[Device Input] --&gt; B[Local Lightweight Model]
+    B --&gt; C{Need Cloud?}
+    C --&gt;|No| D[Local Result]
+    C --&gt;|Yes| E[Cloud Heavy Model]
+    E --&gt; F[Final Result]</div></div>
+<h4 id="voice-assistant-tv-예시-3">Voice Assistant / TV 예시</h4>
+<ul><li>wake word와 단순 command는 on-device</li><li>복잡한 자연어 질의는 cloud LLM</li><li>privacy-sensitive preprocessing은 local</li><li>화면의 metadata만 server로 보내고 raw image는 local에서 처리</li></ul>
+<h4 id="장점-9">장점</h4>
+<ul><li>latency, privacy, cost, quality 균형을 맞출 수 있다.</li><li>network가 불안정해도 최소 기능 유지가 가능하다.</li><li>cloud 사용량을 줄인다.</li></ul>
+<h4 id="위험-6">위험</h4>
+<ul><li>설계/운영 복잡도가 높다.</li><li>local-cloud feature consistency 문제가 생길 수 있다.</li><li>동기화, version mismatch, fallback policy가 어려워진다.</li></ul>
+<h4 id="voice-assistant-실무-관점-8">Voice Assistant 실무 관점</h4>
+<ul><li>local과 cloud의 책임 경계가 명확한가?</li><li>local 결과와 cloud 결과가 충돌할 때 누가 최종 결정하는가?</li><li>privacy boundary가 명확한가?</li><li>cloud escalation 기준이 측정 가능한가?</li></ul>
+<hr>
+<h2 id="problem-4-state-feature-acquisition-accuracy">Problem 4. State / Feature Acquisition Accuracy</h2>
+<h3 id="essence-4">Essence</h3>
+<p>모델이 정확히 판단하려면 필요한 상태와 feature를 <strong>정확한 대상, 정확한 시점, 정확한 정의</strong>로 가져와야 한다.</p>
+<h3 id="sticky-analogy-4">Sticky analogy</h3>
+<p>의사가 진단할 때 “오늘 체온”이 필요한데, 어제 체온이나 옆 사람 체온을 가져오면 진단이 틀린다. AI feature도 마찬가지다.</p>
+<h3 id="주요-용어">주요 용어</h3>
+<ul><li>Event: 발생한 원본 사건. 예: 버튼 클릭, 음성 명령, 센서 값, 앱 실행.</li><li>Entity: 상태를 추적하는 대상. 예: 사용자, TV, 계정, 기기, 세션.</li><li>Feature: 모델이 쓰기 좋게 가공된 입력 값. 예: 최근 10분 명령 횟수, 최근 시청 장르, 현재 device state.</li><li>State: 특정 시점의 대상 상태. 예: 현재 볼륨, 현재 앱, 네트워크 상태.</li><li>Leakage: 예측 시점에는 몰랐어야 할 미래 정보가 feature에 섞이는 문제.</li></ul>
+<hr>
+<h3 id="pattern-4-1-원시-이벤트-이력-보존-패턴">Pattern 4-1. 원시 이벤트 이력 보존 패턴</h3>
+<h4 id="한-줄-핵심-11">한 줄 핵심</h4>
+<p>feature만 저장하지 말고, feature 계산의 근거가 되는 원시 event를 보존한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Event Source] --&gt; B[Event Collection]
+    B --&gt; C[Raw Event Store]
+    C --&gt; D[Feature Recompute / Audit]
+    D --&gt; E[ML Feature]"><div class="mermaid">flowchart LR
+    A[Event Source] --&gt; B[Event Collection]
+    B --&gt; C[Raw Event Store]
+    C --&gt; D[Feature Recompute / Audit]
+    D --&gt; E[ML Feature]</div></div>
+<h4 id="쉽게-설명-4">쉽게 설명</h4>
+<p>요약본만 보관하지 말고 원본 영수증을 보관하는 것이다. 나중에 계산 방식이 바뀌거나 문제가 생겼을 때 다시 계산할 수 있다.</p>
+<h4 id="voice-assistant-예시-7">Voice Assistant 예시</h4>
+<ul><li>음성 명령 원문 transcript, confidence, device state, time, locale을 raw event로 보존</li><li>나중에 intent 분류 오류가 발견되면 같은 raw event로 feature 재생성</li><li>사용자 동의와 privacy policy에 맞게 retention 기간 관리</li></ul>
+<h4 id="장점-10">장점</h4>
+<ul><li>재현성이 높다.</li><li>audit이 가능하다.</li><li>feature definition 변경 시 재계산할 수 있다.</li><li>label correction과 retraining에 유리하다.</li></ul>
+<h4 id="위험-7">위험</h4>
+<ul><li>storage cost가 증가한다.</li><li>schema evolution이 필요하다.</li><li>privacy risk가 커질 수 있다.</li></ul>
+<h4 id="voice-assistant-실무-관점-9">Voice Assistant 실무 관점</h4>
+<ul><li>raw event retention policy가 있는가?</li><li>개인정보/민감정보 masking이 조기 적용되는가?</li><li>feature lineage를 추적할 수 있는가?</li><li>특정 예측 결과를 나중에 재현할 수 있는가?</li></ul>
+<hr>
+<h3 id="pattern-4-2-시간-창-기반-상태-집계-패턴">Pattern 4-2. 시간 창 기반 상태 집계 패턴</h3>
+<h4 id="한-줄-핵심-12">한 줄 핵심</h4>
+<p>시간 window 기준으로 대상별 상태를 집계해 최신 상태를 유지한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Event Stream] --&gt; B[Event Time Ordering]
+    B --&gt; C[Window Manager]
+    C --&gt; D[State Aggregator]
+    D --&gt; E[State Store]
+    E --&gt; F[Feature Vector]"><div class="mermaid">flowchart LR
+    A[Event Stream] --&gt; B[Event Time Ordering]
+    B --&gt; C[Window Manager]
+    C --&gt; D[State Aggregator]
+    D --&gt; E[State Store]
+    E --&gt; F[Feature Vector]</div></div>
+<h4 id="시간-창-종류">시간 창 종류</h4>
+<ul><li>Sliding Window: 최근 N분/시간 데이터를 계속 유지한다.</li><li>Tumbling Window: 고정 구간 단위로 나누어 집계한다.</li><li>Count-based Window: 최근 N건의 event 기준으로 집계한다.</li><li>Current State: 마지막 event와 최신 집계 값으로 표현한다.</li></ul>
+<h4 id="voice-assistant-예시-8">Voice Assistant 예시</h4>
+<ul><li>최근 5분 내 같은 명령 반복 횟수</li><li>최근 1시간 내 음성 인식 실패율</li><li>최근 10개 command의 domain 분포</li><li>현재 TV foreground app과 volume state</li></ul>
+<h4 id="장점-11">장점</h4>
+<ul><li>최신 상태를 반영한다.</li><li>monitoring과 anomaly detection에 유리하다.</li><li>실시간 운영 제어에 적합하다.</li></ul>
+<h4 id="위험-8">위험</h4>
+<ul><li>window 설정이 잘못되면 noise가 커지거나 반응이 늦어진다.</li><li>event time과 processing time이 섞이면 오류가 난다.</li><li>중복 event와 지연 event 처리가 필요하다.</li></ul>
+<h4 id="voice-assistant-실무-관점-10">Voice Assistant 실무 관점</h4>
+<ul><li>event time 기준인가, server arrival time 기준인가?</li><li>late event와 duplicate event 처리 정책이 있는가?</li><li>window size가 product behavior와 맞는가?</li><li>상태 집계가 model training과 serving에서 동일한가?</li></ul>
+<hr>
+<h3 id="pattern-4-3-예측-시점-기준-피처-조회-패턴">Pattern 4-3. 예측 시점 기준 피처 조회 패턴</h3>
+<h4 id="한-줄-핵심-13">한 줄 핵심</h4>
+<p>예측 시점 이전에 실제로 사용 가능했던 데이터만 조회해 feature를 구성한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Prediction Request] --&gt; B[Prediction Time T]
+    B --&gt; C[Point-in-Time Feature Lookup]
+    C --&gt; D[Feature Vector]
+    D --&gt; E[ML Model]
+    E --&gt; F[Prediction]"><div class="mermaid">flowchart LR
+    A[Prediction Request] --&gt; B[Prediction Time T]
+    B --&gt; C[Point-in-Time Feature Lookup]
+    C --&gt; D[Feature Vector]
+    D --&gt; E[ML Model]
+    E --&gt; F[Prediction]</div></div>
+<h4 id="쉽게-설명-5">쉽게 설명</h4>
+<p>시험 볼 때 답안지를 미리 본 정보를 사용하면 안 된다. 모델도 예측 시점 이후의 정보를 feature로 쓰면 안 된다.</p>
+<h4 id="voice-assistant-예시-9">Voice Assistant 예시</h4>
+<ul><li>오늘 10시에 command success를 예측한다면, 10시 이후의 user correction log를 feature로 쓰면 leakage다.</li><li>특정 intent 추천 모델을 학습할 때, 실제 서비스 시점에는 없던 future click/result 정보를 쓰면 offline 성능만 좋아진다.</li></ul>
+<h4 id="장점-12">장점</h4>
+<ul><li>data leakage를 막는다.</li><li>train-serving consistency를 확보한다.</li><li>offline evaluation이 현실에 가까워진다.</li></ul>
+<h4 id="위험-9">위험</h4>
+<ul><li>point-in-time join 구현이 어렵다.</li><li>feature store에 history versioning이 필요하다.</li><li>잘못된 join은 매우 조용하게 성능 착시를 만든다.</li></ul>
+<h4 id="voice-assistant-실무-관점-11">Voice Assistant 실무 관점</h4>
+<ul><li>offline training feature와 online serving feature가 같은 정의인가?</li><li>feature table에 valid time / event time / ingestion time이 구분되어 있는가?</li><li>평가 dataset에 future information이 섞이지 않았는가?</li><li>feature lineage와 point-in-time query를 감사할 수 있는가?</li></ul>
+<hr>
+<h2 id="problem-5-feature-serving-efficiency">Problem 5. Feature Serving Efficiency</h2>
+<h3 id="essence-5">Essence</h3>
+<p>Problem 4가 “feature가 정확한가?”라면 Problem 5는 “그 feature를 <strong>어떻게 빠르고 효율적으로 공급할 것인가?</strong>”다.</p>
+<h3 id="sticky-analogy-5">Sticky analogy</h3>
+<p>식당에서 재료를 준비하는 방식이다.</p>
+<ul><li>손님이 재료를 직접 가져오게 할 것인가?</li><li>주문이 들어오면 주방에서 바로 손질할 것인가?</li><li>미리 손질해 냉장고에 넣어둘 것인가?</li></ul>
+<hr>
+<h3 id="pattern-5-1-요청-동봉-피처-전달-패턴">Pattern 5-1. 요청 동봉 피처 전달 패턴</h3>
+<h4 id="한-줄-핵심-14">한 줄 핵심</h4>
+<p>client/application이 feature를 미리 준비해 prediction request payload에 함께 보낸다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Client App] --&gt; B[Feature Collection]
+    B --&gt; C[Prediction Request with Features]
+    C --&gt; D[Stateless Inference Server]
+    D --&gt; E[ML Model]
+    E --&gt; F[Result]"><div class="mermaid">flowchart LR
+    A[Client App] --&gt; B[Feature Collection]
+    B --&gt; C[Prediction Request with Features]
+    C --&gt; D[Stateless Inference Server]
+    D --&gt; E[ML Model]
+    E --&gt; F[Result]</div></div>
+<h4 id="voice-assistant-예시-10">Voice Assistant 예시</h4>
+<ul><li>device가 현재 app, volume, locale, network status를 함께 전송</li><li>remote control command에서 device context를 payload에 포함</li><li>offline preprocessing으로 생성한 lightweight feature를 cloud에 전달</li></ul>
+<h4 id="장점-13">장점</h4>
+<ul><li>inference server가 stateless해진다.</li><li>server-side lookup이 줄어 latency가 낮다.</li><li>초기 구조가 단순하다.</li></ul>
+<h4 id="위험-10">위험</h4>
+<ul><li>payload가 커진다.</li><li>client별 feature 정의가 달라질 수 있다.</li><li>client가 오래된 feature를 보낼 수 있다.</li><li>security/trust 검증이 필요하다.</li></ul>
+<h4 id="적합-상황-2">적합 상황</h4>
+<ul><li>feature 수가 적다.</li><li>client가 이미 데이터를 보유한다.</li><li>server lookup 비용을 줄이고 싶다.</li></ul>
+<hr>
+<h3 id="pattern-5-2-요청-시점-피처-계산-패턴">Pattern 5-2. 요청 시점 피처 계산 패턴</h3>
+<h4 id="한-줄-핵심-15">한 줄 핵심</h4>
+<p>요청이 들어오면 server가 원천 데이터를 조회하고 실시간으로 feature를 계산한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Prediction Request] --&gt; B[Feature Computation Service]
+    B --&gt; C[Raw Stores]
+    C --&gt; D[Join / Aggregate / Transform]
+    D --&gt; E[Feature Vector]
+    E --&gt; F[Inference Server]"><div class="mermaid">flowchart LR
+    A[Prediction Request] --&gt; B[Feature Computation Service]
+    B --&gt; C[Raw Stores]
+    C --&gt; D[Join / Aggregate / Transform]
+    D --&gt; E[Feature Vector]
+    E --&gt; F[Inference Server]</div></div>
+<h4 id="voice-assistant-예시-11">Voice Assistant 예시</h4>
+<ul><li>user ID만 받아 최근 command history, preference, device state를 서버에서 조회</li><li>최신 TV state와 service history를 묶어 intent disambiguation feature 생성</li><li>최근 오류 이력을 반영해 fallback 필요성을 판단</li></ul>
+<h4 id="장점-14">장점</h4>
+<ul><li>freshness가 높다.</li><li>feature logic을 중앙에서 관리할 수 있다.</li><li>client를 단순하게 유지한다.</li></ul>
+<h4 id="위험-11">위험</h4>
+<ul><li>lookup과 aggregation 때문에 latency가 증가한다.</li><li>storage/API bottleneck이 생길 수 있다.</li><li>장애 지점이 늘어난다.</li></ul>
+<h4 id="적합-상황-3">적합 상황</h4>
+<ul><li>최신 상태 반영이 중요하다.</li><li>feature 정의가 자주 바뀐다.</li><li>client가 필요한 데이터를 갖고 있지 않다.</li></ul>
+<hr>
+<h3 id="pattern-5-3-사전-구체화-피처-조회-패턴">Pattern 5-3. 사전 구체화 피처 조회 패턴</h3>
+<h4 id="한-줄-핵심-16">한 줄 핵심</h4>
+<p>feature를 미리 계산해 online feature store에 저장하고, inference 시점에는 빠르게 lookup한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Raw Data / Event Stream] --&gt; B[Batch or Streaming Pipeline]
+    B --&gt; C[Feature Transformation]
+    C --&gt; D[Online Feature Store]
+    E[Prediction Request] --&gt; F[Feature Lookup]
+    F --&gt; D
+    D --&gt; G[Inference Server]"><div class="mermaid">flowchart TD
+    A[Raw Data / Event Stream] --&gt; B[Batch or Streaming Pipeline]
+    B --&gt; C[Feature Transformation]
+    C --&gt; D[Online Feature Store]
+    E[Prediction Request] --&gt; F[Feature Lookup]
+    F --&gt; D
+    D --&gt; G[Inference Server]</div></div>
+<h4 id="voice-assistant-예시-12">Voice Assistant 예시</h4>
+<ul><li>사용자별 최근 사용 domain 분포를 미리 계산</li><li>device별 command success rate를 미리 저장</li><li>인기 content/entity embedding을 미리 생성</li><li>intent personalization feature를 online store에서 즉시 조회</li></ul>
+<h4 id="장점-15">장점</h4>
+<ul><li>latency가 낮다.</li><li>throughput이 높다.</li><li>대규모 traffic에 적합하다.</li></ul>
+<h4 id="위험-12">위험</h4>
+<ul><li>staleness: feature가 오래될 수 있다.</li><li>pipeline 운영 비용이 증가한다.</li><li>feature version 관리가 필요하다.</li></ul>
+<h4 id="적합-상황-4">적합 상황</h4>
+<ul><li>대량 traffic</li><li>빠른 응답 필요</li><li>feature 계산이 비싸지만 자주 재사용됨</li></ul>
+<hr>
+<h3 id="problem-5-핵심-trade-off">Problem 5 핵심 trade-off</h3>
+<div class="table-wrap"><table><thead><tr><th>선택 기준</th><th>5-1 요청 동봉</th><th>5-2 요청 시점 계산</th><th>5-3 사전 구체화</th></tr></thead><tbody><tr><td>Freshness</td><td>client 상태에 의존</td><td>가장 높음</td><td>pipeline 주기에 의존</td></tr><tr><td>Latency</td><td>낮음</td><td>높아질 수 있음</td><td>가장 낮음</td></tr><tr><td>운영 복잡도</td><td>낮음</td><td>중간</td><td>높음</td></tr><tr><td>서버 상태</td><td>stateless</td><td>computation 필요</td><td>feature store 필요</td></tr><tr><td>Voice Assistant 추천</td><td>단순 context 전달</td><td>최신 personalization</td><td>대규모 personalization/ranking</td></tr></tbody></table></div>
+<hr>
+<h2 id="problem-6-prediction-reliability-control">Problem 6. Prediction Reliability Control</h2>
+<h3 id="essence-6">Essence</h3>
+<p>모델 예측은 확정 정답이 아니라 통계적 추정이다. 따라서 prediction result를 <strong>어디까지 신뢰하고, 언제 보류/대체/검토/재판정할지</strong> 통제해야 한다.</p>
+<h3 id="sticky-analogy-6">Sticky analogy</h3>
+<p>신입 직원이 “아마 맞는 것 같습니다”라고 말했을 때, 바로 고객에게 실행할지, 선임 검토를 받을지, 규칙으로 한 번 더 확인할지를 정하는 것과 같다.</p>
+<hr>
+<h3 id="pattern-6-1-입력-피처-검증-게이트-패턴">Pattern 6-1. 입력/피처 검증 게이트 패턴</h3>
+<h4 id="한-줄-핵심-17">한 줄 핵심</h4>
+<p>모델 호출 전에 잘못된 입력이나 feature를 차단한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Prediction Request] --&gt; B[Input / Feature Validation Gate]
+    B --&gt; C{Valid?}
+    C --&gt;|Yes| D[ML Model]
+    C --&gt;|No| E[Controlled Response]"><div class="mermaid">flowchart LR
+    A[Prediction Request] --&gt; B[Input / Feature Validation Gate]
+    B --&gt; C{Valid?}
+    C --&gt;|Yes| D[ML Model]
+    C --&gt;|No| E[Controlled Response]</div></div>
+<h4 id="검증-항목">검증 항목</h4>
+<ul><li>Schema: field, type, dimension</li><li>Range: allowed range, outlier</li><li>Missingness: missing field, null, sensor error</li><li>Quality: corrupted image, noisy audio, broken text</li><li>Distribution: OOD, unseen condition</li></ul>
+<h4 id="voice-assistant-예시-13">Voice Assistant 예시</h4>
+<ul><li>ASR confidence가 너무 낮은 transcript 차단</li><li>audio SNR = Signal-to-Noise Ratio가 낮으면 재질문</li><li>screen context capture가 실패하면 screen-aware answer 금지</li><li>slot 값이 허용 범위를 벗어나면 action 실행 금지</li></ul>
+<h4 id="장점-16">장점</h4>
+<ul><li>model 앞단에서 품질 문제를 차단한다.</li><li>이상 입력으로 인한 hallucination/오판을 줄인다.</li><li>system reliability가 높아진다.</li></ul>
+<h4 id="위험-13">위험</h4>
+<ul><li>과도하게 reject하면 UX가 나빠진다.</li><li>gate rule이 오래되면 정상 입력도 막을 수 있다.</li><li>validation bypass 경로가 생기면 효과가 떨어진다.</li></ul>
+<hr>
+<h3 id="pattern-6-2-신뢰도-기반-판정-게이트-패턴">Pattern 6-2. 신뢰도 기반 판정 게이트 패턴</h3>
+<h4 id="한-줄-핵심-18">한 줄 핵심</h4>
+<p>모델 출력의 confidence, margin, uncertainty, 업무 위험도를 함께 보고 자동화 수준을 결정한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[ML Model] --&gt; B[Prediction + Confidence]
+    B --&gt; C[Decision Gate]
+    C --&gt; D[Auto Accept]
+    C --&gt; E[Abstain / Hold]
+    C --&gt; F[Fallback]
+    C --&gt; G[Human Review]"><div class="mermaid">flowchart LR
+    A[ML Model] --&gt; B[Prediction + Confidence]
+    B --&gt; C[Decision Gate]
+    C --&gt; D[Auto Accept]
+    C --&gt; E[Abstain / Hold]
+    C --&gt; F[Fallback]
+    C --&gt; G[Human Review]</div></div>
+<h4 id="핵심-포인트">핵심 포인트</h4>
+<ul><li>raw score는 그대로 confidence가 아니다.</li><li>calibration이 필요하다.</li><li>confidence만 보지 말고 업무 위험도를 같이 봐야 한다.</li><li>경계 영역은 자동 확정하지 않는 것이 안전하다.</li></ul>
+<h4 id="voice-assistant-예시-14">Voice Assistant 예시</h4>
+<ul><li>“에어컨 꺼줘”는 낮은 위험이라 confidence가 높으면 자동 실행 가능</li><li>“결제해줘”, “개인정보 보여줘”, “삭제해줘”는 높은 confidence라도 추가 확인 필요</li><li>intent top-1과 top-2 margin이 작으면 재질문</li></ul>
+<h4 id="위험-14">위험</h4>
+<ul><li>confidence calibration이 부정확하면 과신한다.</li><li>threshold를 고정하면 운영 환경 변화에 약하다.</li><li>business risk를 반영하지 않으면 위험한 action을 자동화할 수 있다.</li></ul>
+<hr>
+<h3 id="pattern-6-3-독립-검증-및-검토-패턴">Pattern 6-3. 독립 검증 및 검토 패턴</h3>
+<h4 id="한-줄-핵심-19">한 줄 핵심</h4>
+<p>하나의 모델 결과만 믿지 않고 규칙, 독립 모델, 앙상블, 사람 검토로 최종 신뢰를 확보한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Primary Prediction] --&gt; B[Validation Controller]
+    B --&gt; C[Rule-based Check]
+    B --&gt; D[Independent Model]
+    B --&gt; E[Ensemble / Consensus]
+    B --&gt; F[Human Review]
+    C --&gt; G[Final Decision]
+    D --&gt; G
+    E --&gt; G
+    F --&gt; G"><div class="mermaid">flowchart TD
+    A[Primary Prediction] --&gt; B[Validation Controller]
+    B --&gt; C[Rule-based Check]
+    B --&gt; D[Independent Model]
+    B --&gt; E[Ensemble / Consensus]
+    B --&gt; F[Human Review]
+    C --&gt; G[Final Decision]
+    D --&gt; G
+    E --&gt; G
+    F --&gt; G</div></div>
+<h4 id="voice-assistant-예시-15">Voice Assistant 예시</h4>
+<ul><li>고위험 device control은 rule-based safety check 후 실행</li><li>LLM 응답은 policy checker와 factuality checker를 통과해야 노출</li><li>screen-aware answer는 화면 capture freshness 검증 후 사용</li><li>아이 계정/결제/삭제 관련 요청은 사람 또는 추가 인증 필요</li></ul>
+<h4 id="장점-17">장점</h4>
+<ul><li>고위험 오류를 줄인다.</li><li>단일 모델 실패가 사고로 이어지는 것을 막는다.</li><li>감사와 설명 가능성이 높아진다.</li></ul>
+<h4 id="위험-15">위험</h4>
+<ul><li>latency와 cost가 증가한다.</li><li>검증 구조가 복잡해진다.</li><li>검증 모델도 drift될 수 있다.</li></ul>
+<hr>
+<h2 id="problem-7-inference-serving-performance-efficiency">Problem 7. Inference Serving Performance Efficiency</h2>
+<h3 id="essence-7">Essence</h3>
+<p>모델이 배포된 후, 들어오는 요청을 <strong>즉시 처리할지, 묶어서 처리할지, queue로 분리할지</strong> 결정하는 문제다.</p>
+<h3 id="sticky-analogy-7">Sticky analogy</h3>
+<p>은행 창구 운영이다.</p>
+<ul><li>손님 한 명 오면 바로 처리: 빠르지만 창구 효율 낮음</li><li>여러 명 모아서 처리: 창구 효율 높지만 대기 발생</li><li>번호표 뽑고 나중에 처리: 안정적이지만 즉시 응답 불가</li></ul>
+<hr>
+<h3 id="pattern-7-1-실시간-단일-추론-패턴">Pattern 7-1. 실시간 단일 추론 패턴</h3>
+<h4 id="한-줄-핵심-20">한 줄 핵심</h4>
+<p>요청이 들어오면 즉시 하나의 입력을 추론하고 바로 반환한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Client] --&gt; B[Inference API]
+    B --&gt; C[Request Handler]
+    C --&gt; D[Model Runtime]
+    D --&gt; E[ML Model]
+    E --&gt; F[Prediction Result]"><div class="mermaid">flowchart LR
+    A[Client] --&gt; B[Inference API]
+    B --&gt; C[Request Handler]
+    C --&gt; D[Model Runtime]
+    D --&gt; E[ML Model]
+    E --&gt; F[Prediction Result]</div></div>
+<h4 id="voice-assistant-예시-16">Voice Assistant 예시</h4>
+<ul><li>wake word 후 즉시 command 판단</li><li>TV 음성 제어의 실시간 intent classification</li><li>“볼륨 올려줘” 같은 즉각 action</li></ul>
+<h4 id="장점-18">장점</h4>
+<ul><li>latency가 낮다.</li><li>구조가 단순하다.</li><li>사용자 체감 반응성이 좋다.</li></ul>
+<h4 id="단점-3">단점</h4>
+<ul><li>GPU/NPU utilization이 낮을 수 있다.</li><li>traffic burst에 취약하다.</li><li>timeout/fallback이 중요하다.</li></ul>
+<hr>
+<h3 id="pattern-7-2-동적-배치-추론-패턴">Pattern 7-2. 동적 배치 추론 패턴</h3>
+<h4 id="한-줄-핵심-21">한 줄 핵심</h4>
+<p>짧은 시간 동안 여러 요청을 모아 batch로 추론해 throughput과 resource utilization을 높인다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Requests] --&gt; B[Request Buffer / Batcher]
+    B --&gt; C[Batch Scheduler]
+    C --&gt; D[Batched Runtime]
+    D --&gt; E[ML Model]
+    E --&gt; F[Result Splitter]
+    F --&gt; G[Responses]"><div class="mermaid">flowchart LR
+    A[Requests] --&gt; B[Request Buffer / Batcher]
+    B --&gt; C[Batch Scheduler]
+    C --&gt; D[Batched Runtime]
+    D --&gt; E[ML Model]
+    E --&gt; F[Result Splitter]
+    F --&gt; G[Responses]</div></div>
+<h4 id="batch-실행-조건">batch 실행 조건</h4>
+<ul><li>Max batch size에 도달</li><li>Max waiting time 초과</li></ul>
+<h4 id="voice-assistant-예시-17">Voice Assistant 예시</h4>
+<ul><li>여러 TV에서 들어오는 ASR 후처리 request를 batch 처리</li><li>cloud NLU inference를 micro-batch로 묶기</li><li>추천/ranking request를 짧은 window로 batch 처리</li></ul>
+<h4 id="장점-19">장점</h4>
+<ul><li>throughput이 높아진다.</li><li>GPU utilization이 좋아진다.</li><li>inference cost를 줄일 수 있다.</li></ul>
+<h4 id="위험-16">위험</h4>
+<ul><li>batch waiting time 때문에 latency가 증가한다.</li><li>latency jitter가 생긴다.</li><li>real-time command에는 부적합할 수 있다.</li></ul>
+<h4 id="voice-assistant-실무-관점-12">Voice Assistant 실무 관점</h4>
+<ul><li>batch size와 waiting time이 UX latency budget을 넘지 않는가?</li><li>P95/P99 latency가 악화되지 않는가?</li><li>traffic pattern이 batch에 적합한가?</li><li>high-priority request는 batch에서 bypass 가능한가?</li></ul>
+<hr>
+<h3 id="pattern-7-3-비동기-큐-기반-추론-패턴">Pattern 7-3. 비동기 큐 기반 추론 패턴</h3>
+<h4 id="한-줄-핵심-22">한 줄 핵심</h4>
+<p>요청 접수와 실제 inference 실행을 queue로 분리하고, 나중에 결과를 조회하거나 callback한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Client] --&gt; B[Job Submission API]
+    B --&gt; C[Message Queue]
+    C --&gt; D[Inference Worker Pool]
+    D --&gt; E[ML Runtime]
+    E --&gt; F[Result Store]
+    F --&gt; G[Polling / Callback]"><div class="mermaid">flowchart LR
+    A[Client] --&gt; B[Job Submission API]
+    B --&gt; C[Message Queue]
+    C --&gt; D[Inference Worker Pool]
+    D --&gt; E[ML Runtime]
+    E --&gt; F[Result Store]
+    F --&gt; G[Polling / Callback]</div></div>
+<h4 id="voice-assistant-tv-예시-4">Voice Assistant / TV 예시</h4>
+<ul><li>대량 품질 로그 분석</li><li>long-running personalization update</li><li>offline speech quality analysis</li><li>대규모 media metadata embedding 생성</li></ul>
+<h4 id="장점-20">장점</h4>
+<ul><li>traffic burst를 흡수한다.</li><li>worker scale-out이 쉽다.</li><li>장시간 작업에 적합하다.</li><li>system stability가 높다.</li></ul>
+<h4 id="위험-17">위험</h4>
+<ul><li>즉시 결과 제공이 어렵다.</li><li>retry, timeout, dead-letter queue가 필요하다.</li><li>job state tracking이 복잡하다.</li></ul>
+<h4 id="voice-assistant-실무-관점-13">Voice Assistant 실무 관점</h4>
+<ul><li>사용자가 기다려야 하는 기능인가, 나중에 받아도 되는 기능인가?</li><li>job status와 retry policy가 있는가?</li><li>duplicate job 처리와 idempotency가 보장되는가?</li><li>dead-letter queue와 monitoring이 있는가?</li></ul>
+<hr>
+<h2 id="problem-8-model-monitoring-evolution-support">Problem 8. Model Monitoring &amp; Evolution Support</h2>
+<h3 id="essence-8">Essence</h3>
+<p>모델은 배포 후에도 세상과 데이터가 변하기 때문에 지속적으로 감시, 평가, 교체, 재학습되어야 한다.</p>
+<h3 id="sticky-analogy-8">Sticky analogy</h3>
+<p>자동차를 출고했다고 끝이 아니다. 운행 데이터, 정비 기록, 리콜, 소프트웨어 업데이트가 계속 필요하다. AI 모델도 배포 후 운영 관리가 핵심이다.</p>
+<hr>
+<h3 id="pattern-8-1-operational-logging-drift-monitoring">Pattern 8-1. Operational Logging &amp; Drift Monitoring</h3>
+<h4 id="한-줄-핵심-23">한 줄 핵심</h4>
+<p>운영 log를 기록하고 input/output distribution, performance degradation, drift를 감시한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Prediction Request] --&gt; B[ML Model]
+    B --&gt; C[Inference Logger]
+    C --&gt; D[Operational Data Store]
+    D --&gt; E[Feature Drift Monitor]
+    D --&gt; F[Performance Monitor]
+    D --&gt; G[Alert / Dashboard]"><div class="mermaid">flowchart LR
+    A[Prediction Request] --&gt; B[ML Model]
+    B --&gt; C[Inference Logger]
+    C --&gt; D[Operational Data Store]
+    D --&gt; E[Feature Drift Monitor]
+    D --&gt; F[Performance Monitor]
+    D --&gt; G[Alert / Dashboard]</div></div>
+<h4 id="감시-대상">감시 대상</h4>
+<ul><li>input data distribution 변화</li><li>feature distribution 변화</li><li>output score distribution 변화</li><li>confidence distribution 변화</li><li>latency/cost/error rate</li><li>실제 label 기반 accuracy/precision/recall</li><li>drift와 성능 저하 상관관계</li></ul>
+<h4 id="voice-assistant-예시-18">Voice Assistant 예시</h4>
+<ul><li>ASR confidence 분포가 특정 region에서 하락</li><li>특정 TV model에서 intent fallback rate 증가</li><li>새 firmware 이후 command latency 증가</li><li>특정 발화 패턴에서 LLM escalation rate 증가</li></ul>
+<h4 id="장점-21">장점</h4>
+<ul><li>문제를 조기에 발견한다.</li><li>원인 분석이 가능하다.</li><li>retraining trigger를 만들 수 있다.</li></ul>
+<h4 id="위험-18">위험</h4>
+<ul><li>log 저장 비용이 증가한다.</li><li>label delay 때문에 성능 판단이 늦어진다.</li><li>privacy-safe logging 설계가 필요하다.</li></ul>
+<hr>
+<h3 id="pattern-8-2-shadow-evaluation-safe-model-swap">Pattern 8-2. Shadow Evaluation &amp; Safe Model Swap</h3>
+<h4 id="한-줄-핵심-24">한 줄 핵심</h4>
+<p>후보 모델을 실제 운영에 바로 쓰지 않고 shadow로 검증한 뒤 안전하게 교체한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Production Traffic] --&gt; B[Traffic Mirror]
+    B --&gt; C[Champion Model&lt;br/&gt;Production Result]
+    B --&gt; D[Challenger Model&lt;br/&gt;Shadow Result]
+    C --&gt; E[Comparator]
+    D --&gt; E
+    E --&gt; F[Promotion Decision]
+    F --&gt; G[Canary]
+    F --&gt; H[Rollback]"><div class="mermaid">flowchart TD
+    A[Production Traffic] --&gt; B[Traffic Mirror]
+    B --&gt; C[Champion Model&lt;br/&gt;Production Result]
+    B --&gt; D[Challenger Model&lt;br/&gt;Shadow Result]
+    C --&gt; E[Comparator]
+    D --&gt; E
+    E --&gt; F[Promotion Decision]
+    F --&gt; G[Canary]
+    F --&gt; H[Rollback]</div></div>
+<h4 id="핵심-개념">핵심 개념</h4>
+<ul><li>Champion: 현재 운영 모델</li><li>Challenger: 후보 모델</li><li>Shadow: 후보 모델이 실제 요청을 받아 결과는 내지만 사용자에게 노출하지 않음</li><li>Comparator: champion과 challenger 결과를 비교</li><li>Promotion: 기준을 만족하면 canary 또는 full rollout으로 전환</li></ul>
+<h4 id="voice-assistant-예시-19">Voice Assistant 예시</h4>
+<ul><li>새 ASR model을 shadow로 돌려 기존 ASR과 transcript 차이를 비교</li><li>새 NLU model의 intent/slot 결과를 실제 traffic에서 비교하되 사용자에게는 기존 결과 제공</li><li>LLM response policy model을 shadow 검증 후 일부 region에 canary</li></ul>
+<h4 id="장점-22">장점</h4>
+<ul><li>운영 영향 없이 후보 모델을 검증한다.</li><li>실제 traffic 기반 품질 비교가 가능하다.</li><li>rollback 기준을 미리 정할 수 있다.</li></ul>
+<h4 id="위험-19">위험</h4>
+<ul><li>shadow inference cost가 추가된다.</li><li>비교 metric 설계가 어렵다.</li><li>shadow 결과와 실제 사용자 반응이 완전히 같지는 않다.</li></ul>
+<hr>
+<h3 id="pattern-8-3-continuous-retraining-pipeline">Pattern 8-3. Continuous Retraining Pipeline</h3>
+<h4 id="한-줄-핵심-25">한 줄 핵심</h4>
+<p>운영 데이터와 feedback을 기반으로 모델을 반복 개선하되, 자동 검증과 안전 배포를 포함한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Operational Data / Feedback] --&gt; B[Data Validation]
+    B --&gt; C[Training Dataset]
+    C --&gt; D[Model Retraining]
+    D --&gt; E[Offline Evaluation]
+    E --&gt; F[Model Registry]
+    F --&gt; G[Safe Deployment]
+    G --&gt; H[Monitoring]
+    H --&gt; A"><div class="mermaid">flowchart LR
+    A[Operational Data / Feedback] --&gt; B[Data Validation]
+    B --&gt; C[Training Dataset]
+    C --&gt; D[Model Retraining]
+    D --&gt; E[Offline Evaluation]
+    E --&gt; F[Model Registry]
+    F --&gt; G[Safe Deployment]
+    G --&gt; H[Monitoring]
+    H --&gt; A</div></div>
+<h4 id="retraining-trigger">retraining trigger</h4>
+<ul><li>feature drift 증가</li><li>실제 performance 저하</li><li>신규 제품군/언어/region 추가</li><li>label data 축적</li><li>정기 주기 도래</li></ul>
+<h4 id="voice-assistant-예시-20">Voice Assistant 예시</h4>
+<ul><li>사용자의 correction feedback을 모아 NLU model 재학습</li><li>새 TV app/domain이 추가되어 intent model 재학습</li><li>특정 region ASR 성능 저하가 확인되어 acoustic/language adaptation</li><li>command success/failure log 기반 personalization model 개선</li></ul>
+<h4 id="장점-23">장점</h4>
+<ul><li>모델이 현실 변화에 적응한다.</li><li>장기 품질 저하를 방지한다.</li><li>운영 feedback loop를 제품 개선에 연결한다.</li></ul>
+<h4 id="위험-20">위험</h4>
+<ul><li>잘못된 label이나 biased feedback이 모델을 망칠 수 있다.</li><li>자동 재학습이 regression을 만들 수 있다.</li><li>MLOps = Machine Learning Operations 복잡도가 높다.</li></ul>
+<h4 id="voice-assistant-실무-관점-14">Voice Assistant 실무 관점</h4>
+<ul><li>retraining trigger가 명확한가?</li><li>데이터 검증 없이 자동 학습하지 않는가?</li><li>offline metric과 online metric이 모두 통과해야 배포되는가?</li><li>shadow/canary/rollback이 pipeline에 포함되어 있는가?</li></ul>
+<hr>
+<h2 id="shadow-mode-canary-a-b-test-차이">Shadow Mode, Canary, A/B Test 차이</h2>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>Shadow Mode</th><th>Canary</th><th>A/B Test</th></tr></thead><tbody><tr><td>핵심 목적</td><td>새 모델을 운영 영향 없이 관찰</td><td>새 모델을 점진적으로 배포</td><td>두 대안의 성과 비교</td></tr><tr><td>traffic 처리</td><td>기존 모델과 후보 모델이 같은 요청을 처리</td><td>일부 요청만 새 모델로 처리</td><td>그룹별로 다른 모델 적용</td></tr><tr><td>결과 사용</td><td>후보 결과는 log/비교용</td><td>후보 결과가 실제 업무에 사용</td><td>각 그룹 결과가 실제 업무에 사용</td></tr><tr><td>주요 관심</td><td>기존 모델과 후보 모델의 차이</td><td>오류율, latency, rollback 가능성</td><td>어느 모델이 더 좋은 성과를 내는가</td></tr><tr><td>적합 상황</td><td>새 모델을 안전 검증</td><td>안전한 단계적 교체</td><td>사용자 반응/성과 비교</td></tr><tr><td>Voice Assistant 예</td><td>새 NLU 결과를 기록만 함</td><td>5% 사용자에게 새 NLU 적용</td><td>두 response strategy 비교</td></tr></tbody></table></div>
+<h3 id="실무-판단">실무 판단</h3>
+<ul><li>Shadow Mode는 “안전 관찰”이다.</li><li>Canary는 “조심스러운 실제 배포”다.</li><li>A/B Test는 “성과 비교 실험”이다.</li></ul>
+<p>세 개를 섞어 쓰면 안 된다. 후보 모델 결과가 사용자에게 실제 사용되는 순간, shadow가 아니라 canary 또는 A/B test다.</p>
+<hr>
+<h2 id="voice-assistant-tv-적용-시나리오-맵">Voice Assistant / TV 적용 시나리오 맵</h2>
+<div class="table-wrap"><table><thead><tr><th>시나리오</th><th>관련 Pattern</th><th>실무 판단</th></tr></thead><tbody><tr><td>단순 음성 명령 pipeline</td><td>1-1, 3-1, 7-1</td><td>ASR -&gt; NLU -&gt; Action chain은 단순하지만 앞단 오류 전파를 log로 분리해야 함</td></tr><tr><td>복합 질의와 device control 혼재</td><td>1-2, 2-3</td><td>orchestrator/broker가 request type, risk, latency 기준으로 route해야 함</td></tr><tr><td>쉬운 명령은 on-device, 어려운 질문은 cloud</td><td>1-3, 3-3</td><td>cascade와 hybrid deployment 조합. 작은 모델 false accept를 특히 조심</td></tr><tr><td>region/language별 ASR model 선택</td><td>2-2, 2-3</td><td>app context만으로 충분하면 app-led, 중앙 정책 필요하면 broker</td></tr><tr><td>화면 상태 기반 답변</td><td>4-2, 4-3, 5-2</td><td>screen state freshness와 point-in-time 기준이 중요</td></tr><tr><td>개인화 intent ranking</td><td>4-1, 5-3, 8-3</td><td>raw event 보존, pre-materialized feature, continuous retraining 필요</td></tr><tr><td>결제/삭제/개인정보 요청</td><td>6-2, 6-3</td><td>confidence가 높아도 high-risk action은 추가 검증 필요</td></tr><tr><td>LLM 응답 품질 통제</td><td>6-1, 6-2, 6-3</td><td>input guard, confidence/risk gate, policy/factuality checker 필요</td></tr><tr><td>cloud inference 비용 급증</td><td>1-3, 3-3, 7-2</td><td>cascade, hybrid, dynamic batching 검토</td></tr><tr><td>대량 로그 분석</td><td>7-3, 8-1</td><td>async queue와 monitoring이 적합</td></tr><tr><td>신규 NLU model 배포</td><td>8-2</td><td>shadow -&gt; canary -&gt; full rollout. rollback 기준 선정</td></tr><tr><td>특정 firmware 이후 성능 하락</td><td>8-1</td><td>model 문제가 아니라 input distribution/device state 변화일 수 있음</td></tr></tbody></table></div>
+<hr>
+<h2 id="전체-패턴을-한-장으로-기억하기">전체 패턴을 한 장으로 기억하기</h2>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[User / Device Request] --&gt; B[Composition&lt;br/&gt;task 연결 구조]
+    B --&gt; C[Routing&lt;br/&gt;어떤 모델 선택]
+    C --&gt; D[Deployment&lt;br/&gt;어디서 실행]
+    D --&gt; E[State / Feature&lt;br/&gt;무엇을 근거로 판단]
+    E --&gt; F[Feature Serving&lt;br/&gt;어떻게 빠르게 공급]
+    F --&gt; G[Reliability Gate&lt;br/&gt;어디까지 믿을지 통제]
+    G --&gt; H[Inference Execution&lt;br/&gt;즉시 / batch / queue]
+    H --&gt; I[Monitoring&lt;br/&gt;drift와 성능 감시]
+    I --&gt; J[Evolution&lt;br/&gt;shadow / retrain / rollout]
+    J --&gt; C"><div class="mermaid">flowchart TD
+    A[User / Device Request] --&gt; B[Composition&lt;br/&gt;task 연결 구조]
+    B --&gt; C[Routing&lt;br/&gt;어떤 모델 선택]
+    C --&gt; D[Deployment&lt;br/&gt;어디서 실행]
+    D --&gt; E[State / Feature&lt;br/&gt;무엇을 근거로 판단]
+    E --&gt; F[Feature Serving&lt;br/&gt;어떻게 빠르게 공급]
+    F --&gt; G[Reliability Gate&lt;br/&gt;어디까지 믿을지 통제]
+    G --&gt; H[Inference Execution&lt;br/&gt;즉시 / batch / queue]
+    H --&gt; I[Monitoring&lt;br/&gt;drift와 성능 감시]
+    I --&gt; J[Evolution&lt;br/&gt;shadow / retrain / rollout]
+    J --&gt; C</div></div>
+<h3 id="한-문장-teach-back">한 문장 teach-back</h3>
+<p>AI 시스템 설계는 <strong>모델을 고르는 문제</strong>가 아니라, “요청을 어떤 경로로 보내고, 어떤 feature를 어떤 시점 기준으로 가져오며, 어떤 신뢰도 기준으로 실행하고, 배포 후 어떻게 감시하고 교체할지”를 정하는 문제다.</p>
+<hr>
+<p>$1Voice Assistant 실무 관점</p>
+<h3 id="model-task-composition">Model / Task Composition</h3>
+<ul><li>여러 model/task의 입출력 contract가 명확한가?</li><li>중간 결과 오류가 뒤 단계에 어떻게 전파되는가?</li><li>fallback owner는 어디인가?</li><li>orchestration log가 있는가?</li></ul>
+<h3 id="model-selection-routing">Model Selection &amp; Routing</h3>
+<ul><li>모델 선택 기준이 latency, cost, quality, risk를 반영하는가?</li><li>version switch와 rollback이 code release 없이 가능한가?</li><li>routing policy 변경 이력이 남는가?</li><li>broker/router 장애 시 대체 경로가 있는가?</li></ul>
+<h3 id="model-serving-deployment">Model Serving Deployment</h3>
+<ul><li>on-device로 가능한가, cloud가 필요한가?</li><li>privacy-sensitive data는 어디까지 외부로 나가는가?</li><li>P95/P99 latency가 사용자 체감 기준을 만족하는가?</li><li>device resource와 cloud cost를 둘 다 계산했는가?</li></ul>
+<h3 id="state-feature-acquisition">State / Feature Acquisition</h3>
+<ul><li>feature가 정확한 entity와 정확한 시점 기준인가?</li><li>future data leakage가 없는가?</li><li>raw event와 feature lineage가 보존되는가?</li><li>training과 serving의 feature definition이 같은가?</li></ul>
+<h3 id="feature-serving-efficiency">Feature Serving Efficiency</h3>
+<ul><li>feature를 client가 보낼지, server가 계산할지, 미리 계산할지 정했는가?</li><li>freshness와 latency 중 무엇이 더 중요한가?</li><li>feature store staleness를 감시하는가?</li><li>feature payload size와 network cost가 감당 가능한가?</li></ul>
+<h3 id="prediction-reliability-control">Prediction Reliability Control</h3>
+<ul><li>입력 검증 없이 모델을 호출하지 않는가?</li><li>raw score를 confidence로 오해하지 않는가?</li><li>high-risk action은 confidence가 높아도 추가 검증하는가?</li><li>abstain/fallback/review 경로가 정의되어 있는가?</li></ul>
+<h3 id="inference-serving-performance">Inference Serving Performance</h3>
+<ul><li>real-time 단일 추론, dynamic batching, async queue 중 무엇이 맞는가?</li><li>latency와 throughput trade-off가 명시되어 있는가?</li><li>traffic burst와 timeout을 처리하는가?</li><li>retry와 dead-letter queue가 있는가?</li></ul>
+<h3 id="monitoring-evolution">Monitoring &amp; Evolution</h3>
+<ul><li>input drift, output drift, performance drift를 모두 보는가?</li><li>label delay를 고려한 monitoring 설계인가?</li><li>새 모델은 shadow/canary를 거쳐 배포되는가?</li><li>retraining pipeline에 data validation과 rollback이 포함되는가?</li></ul>
+<hr>
+<h2 id="흔한-오해와-바로잡기">흔한 오해와 바로잡기</h2>
+<h3 id="오해-1-좋은-모델이면-좋은-ai-시스템이다">오해 1. “좋은 모델이면 좋은 AI 시스템이다.”</h3>
+<p>아니다. 좋은 모델도 잘못된 feature, 잘못된 routing, 불안정한 serving, monitoring 부재가 있으면 제품에서는 실패한다.</p>
+<h3 id="오해-2-confidence가-높으면-믿어도-된다">오해 2. “confidence가 높으면 믿어도 된다.”</h3>
+<p>아니다. raw score는 calibration되지 않았을 수 있고, 업무 위험도와 별개다. 삭제/결제/보안 같은 action은 high confidence라도 추가 확인이 필요하다.</p>
+<h3 id="오해-3-offline-metric이-좋아졌으니-바로-배포하면-된다">오해 3. “offline metric이 좋아졌으니 바로 배포하면 된다.”</h3>
+<p>아니다. offline metric은 data leakage, train-serving skew, 실제 traffic mismatch를 숨길 수 있다. shadow/canary가 필요하다.</p>
+<h3 id="오해-4-feature는-많이-넣을수록-좋다">오해 4. “feature는 많이 넣을수록 좋다.”</h3>
+<p>아니다. 오래된 feature, 미래 정보가 섞인 feature, client마다 정의가 다른 feature는 오히려 모델을 망친다.</p>
+<h3 id="오해-5-batching은-항상-좋다">오해 5. “batching은 항상 좋다.”</h3>
+<p>아니다. throughput은 좋아질 수 있지만 latency와 jitter가 증가한다. real-time voice command에는 부적합할 수 있다.</p>
+<hr>
+<h2 id="최종-암기-문장">최종 암기 문장</h2>
+<ul><li>Pattern 1은 task를 어떻게 엮을지다.</li><li>Pattern 2는 어떤 모델로 보낼지다.</li><li>Pattern 3은 어디서 실행할지다.</li><li>Pattern 4는 어떤 상태와 feature를 정확히 가져올지다.</li><li>Pattern 5는 feature를 어떻게 빠르게 공급할지다.</li><li>Pattern 6은 모델 예측을 어디까지 믿을지다.</li><li>Pattern 7은 inference 요청을 어떻게 처리할지다.</li><li>Pattern 8은 배포 후 모델을 어떻게 감시하고 진화시킬지다.</li></ul>
+<h3 id="한-달-뒤에도-남아야-할-핵심">한 달 뒤에도 남아야 할 핵심</h3>
+<p><strong>AI 시스템은 모델보다 운영 구조가 더 크다.</strong> 모델은 판단 엔진이고, design pattern은 그 엔진을 제품 안에서 안전하고 빠르고 저렴하고 개선 가능하게 쓰는 구조다.</p>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day07-aisystemdesign-10-aisystemdesign-10-explainability-design-notes-18k51u/index.html">Previous<br><strong>AISystemDesign-10 — AI 설계: 설명용이성(Explainability) 학습 노트</strong></a><a class="nav-link" href="../day07-aisystemdesign-12-agentic-ai-system-architecture-notes-1rsehr/index.html">Next<br><strong>Agentic AI System Architecture — Study Notes</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

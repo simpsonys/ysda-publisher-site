@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01-AI_Specialist_Day3_On_Device_AI_Study_Notes - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY05-AIFoundation/01-AI_Specialist_Day3_On_Device_AI_Study_Notes.md</p>
+    <h1>01-AI_Specialist_Day3_On_Device_AI_Study_Notes</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:26:32 UTC</span>
+      <span>29 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day05-aifoundation.html">Day 5 — AI Foundation</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#ai-specialist-day-3-on-device-ai-상세-학습-노트">AI Specialist Day 3 - On-device AI 상세 학습 노트</a></li><li class="toc-item toc-l2"><a href="#0-전체-핵심-요약">0. 전체 핵심 요약</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#이-강의의-큰-흐름">이 강의의 큰 흐름</a></li></ol></li><li class="toc-item toc-l2"><a href="#1-on-device-ai란">1. On-device AI란?</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-2">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-2">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#key-terminology">Key terminology</a></li><li class="toc-item toc-l3"><a href="#simple-example">Simple example</a></li><li class="toc-item toc-l3"><a href="#analogy">Analogy</a></li><li class="toc-item toc-l3"><a href="#practical-ai-system-implications">Practical AI system implications</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-tv-relevance">Voice Interaction / Voice Assistant / TV relevance</a></li><li class="toc-item toc-l3"><a href="#risks-and-common-misunderstandings">Risks and common misunderstandings</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#2-on-device-ai의-실제-사례">2. On-device AI의 실제 사례</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-3">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-3">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#사례별-해석">사례별 해석</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#2-1-on-device-video-generation-sora-like-snapgen-v">2.1 On-device video generation: Sora-like / SnapGen-V</a></li><li class="toc-item toc-l4"><a href="#2-2-robot-vacuum-cleaner">2.2 Robot vacuum cleaner</a></li><li class="toc-item toc-l4"><a href="#2-3-galaxy-phone-실시간-번역">2.3 Galaxy phone 실시간 번역</a></li><li class="toc-item toc-l4"><a href="#2-4-grammarly-keyboard-personalization">2.4 Grammarly keyboard personalization</a></li><li class="toc-item toc-l4"><a href="#2-5-apple-face-id">2.5 Apple Face ID</a></li><li class="toc-item toc-l4"><a href="#2-6-apple-personal-voice">2.6 Apple Personal Voice</a></li></ol></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-2">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#3-on-device-ai가-어려운-이유">3. On-device AI가 어려운 이유</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-4">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-4">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#key-constraints">Key constraints</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#3-1-limited-energy">3.1 Limited energy</a></li><li class="toc-item toc-l4"><a href="#3-2-low-computing-capability">3.2 Low computing capability</a></li><li class="toc-item toc-l4"><a href="#3-3-small-memory">3.3 Small memory</a></li><li class="toc-item toc-l4"><a href="#3-4-real-time-constraint">3.4 Real-time constraint</a></li><li class="toc-item toc-l4"><a href="#3-5-limited-data">3.5 Limited data</a></li><li class="toc-item toc-l4"><a href="#3-6-programmability-implementation">3.6 Programmability / implementation</a></li></ol></li><li class="toc-item toc-l3"><a href="#prototype-vs-product">Prototype vs product</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-relevance">Voice Interaction / Voice Assistant relevance</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-3">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-ai-model-최적화-전체-지도">4. AI model 최적화 전체 지도</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-5">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-5">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#optimization-techniques-map">Optimization techniques map</a></li><li class="toc-item toc-l3"><a href="#practical-sequence">Practical sequence</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-4">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-quantization-양자화">5. Quantization = 양자화</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-6">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-6">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#why-low-precision-works">Why low precision works</a></li><li class="toc-item toc-l3"><a href="#number-format-basics">Number format basics</a></li><li class="toc-item toc-l3"><a href="#dynamic-range-vs-precision">Dynamic range vs precision</a></li><li class="toc-item toc-l3"><a href="#floating-point-vs-fixed-point">Floating-point vs fixed-point</a></li><li class="toc-item toc-l3"><a href="#quantization-mapping">Quantization mapping</a></li><li class="toc-item toc-l3"><a href="#what-to-quantize">What to quantize?</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#weight-quantization">Weight quantization</a></li><li class="toc-item toc-l4"><a href="#activation-quantization">Activation quantization</a></li></ol></li><li class="toc-item toc-l3"><a href="#symmetric-vs-asymmetric-quantization">Symmetric vs asymmetric quantization</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#symmetric-quantization">Symmetric Quantization</a></li><li class="toc-item toc-l4"><a href="#asymmetric-quantization">Asymmetric Quantization</a></li></ol></li><li class="toc-item toc-l3"><a href="#dynamic-vs-static-quantization">Dynamic vs static quantization</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#dynamic-quantization">Dynamic Quantization</a></li><li class="toc-item toc-l4"><a href="#static-quantization">Static Quantization</a></li></ol></li><li class="toc-item toc-l3"><a href="#ptq-post-training-quantization">PTQ = Post-Training Quantization</a></li><li class="toc-item toc-l3"><a href="#qat-quantization-aware-training">QAT = Quantization-Aware Training</a></li><li class="toc-item toc-l3"><a href="#awq-activation-aware-quantization">AWQ = Activation-Aware Quantization</a></li><li class="toc-item toc-l3"><a href="#1-bit-1-58-bit-quantization">1-bit / 1.58-bit quantization</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-relevance-2">Voice Interaction / Voice Assistant relevance</a></li><li class="toc-item toc-l3"><a href="#common-failure-modes">Common failure modes</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-5">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-pruning-가지치기">6. Pruning = 가지치기</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-7">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-7">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#sparsity">Sparsity</a></li><li class="toc-item toc-l3"><a href="#iterative-pruning-process">Iterative pruning process</a></li><li class="toc-item toc-l3"><a href="#importance-metric">Importance metric</a></li><li class="toc-item toc-l3"><a href="#structured-pruning">Structured pruning</a></li><li class="toc-item toc-l3"><a href="#unstructured-pruning">Unstructured pruning</a></li><li class="toc-item toc-l3"><a href="#magnitude-based-pruning">Magnitude-based pruning</a></li><li class="toc-item toc-l3"><a href="#lottery-ticket-hypothesis">Lottery Ticket Hypothesis</a></li><li class="toc-item toc-l3"><a href="#sheared-llama-nvidia-sparse-acceleration">Sheared LLaMA / NVIDIA sparse acceleration</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-relevance-3">Voice Interaction / Voice Assistant relevance</a></li><li class="toc-item toc-l3"><a href="#common-failure-modes-2">Common failure modes</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-6">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#7-knowledge-distillation-지식-증류">7. Knowledge Distillation = 지식 증류</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-8">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-8">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#teacher-network-vs-student-network">Teacher Network vs Student Network</a></li><li class="toc-item toc-l3"><a href="#hard-label-vs-soft-label">Hard label vs soft label</a></li><li class="toc-item toc-l3"><a href="#temperature-scaling">Temperature scaling</a></li><li class="toc-item toc-l3"><a href="#distillation-loss-and-student-loss">Distillation loss and student loss</a></li><li class="toc-item toc-l3"><a href="#response-based-distillation">Response-based distillation</a></li><li class="toc-item toc-l3"><a href="#feature-based-distillation">Feature-based distillation</a></li><li class="toc-item toc-l3"><a href="#relation-based-distillation">Relation-based distillation</a></li><li class="toc-item toc-l3"><a href="#distilbert-example">DistilBERT example</a></li><li class="toc-item toc-l3"><a href="#pruning-distillation-combination">Pruning + Distillation combination</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-relevance-4">Voice Interaction / Voice Assistant relevance</a></li><li class="toc-item toc-l3"><a href="#common-failure-modes-3">Common failure modes</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-7">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#8-tensor-decomposition-matrix-factorization-lora">8. Tensor Decomposition, Matrix Factorization, LoRA</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-9">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-9">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#tensor-basics">Tensor basics</a></li><li class="toc-item toc-l3"><a href="#matrix-factorization">Matrix factorization</a></li><li class="toc-item toc-l3"><a href="#cp-decomposition">CP Decomposition</a></li><li class="toc-item toc-l3"><a href="#tucker-decomposition">Tucker Decomposition</a></li><li class="toc-item toc-l3"><a href="#lora-low-rank-adaptation">LoRA = Low-Rank Adaptation</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-relevance-5">Voice Interaction / Voice Assistant relevance</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-8">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#9-on-device-ai-trade-offs">9. On-device AI trade-offs</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-10">One-line summary</a></li><li class="toc-item toc-l3"><a href="#latency">Latency</a></li><li class="toc-item toc-l3"><a href="#computation">Computation</a></li><li class="toc-item toc-l3"><a href="#performance-accuracy">Performance / Accuracy</a></li><li class="toc-item toc-l3"><a href="#강의의-중요한-질문">강의의 중요한 질문</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-9">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#10-beyond-on-device-inference-on-device-training">10. Beyond On-device Inference: On-device Training</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-11">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-10">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#왜-training이-더-어려운가">왜 training이 더 어려운가?</a></li><li class="toc-item toc-l3"><a href="#on-device-training-techniques">On-device training techniques</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-relevance-6">Voice Interaction / Voice Assistant relevance</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-10">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#11-beyond-transformer-대체-아키텍처">11. Beyond Transformer: 대체 아키텍처</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#one-line-summary-12">One-line summary</a></li><li class="toc-item toc-l3"><a href="#beginner-friendly-explanation-11">Beginner-friendly explanation</a></li><li class="toc-item toc-l3"><a href="#key-terminology-2">Key terminology</a></li><li class="toc-item toc-l3"><a href="#practical-interpretation">Practical interpretation</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-relevance-7">Voice Interaction / Voice Assistant relevance</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-11">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#12-voice-assistant-실무-관점의-on-device-ai-의사결정-프레임">12. Voice Assistant 실무 관점의 On-device AI 의사결정 프레임</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#12-1-on-device-후보-판단-기준">12.1 On-device 후보 판단 기준</a></li><li class="toc-item toc-l3"><a href="#12-2-cloud-후보-판단-기준">12.2 Cloud 후보 판단 기준</a></li><li class="toc-item toc-l3"><a href="#12-3-hybrid-architecture-예시">12.3 Hybrid architecture 예시</a></li><li class="toc-item toc-l3"><a href="#12-4-release-checklist">12.4 Release checklist</a></li><li class="toc-item toc-l3"><a href="#12-5-운영-모니터링-지표">12.5 운영 모니터링 지표</a></li></ol></li><li class="toc-item toc-l2"><a href="#13-주요-용어-정리">13. 주요 용어 정리</a></li><li class="toc-item toc-l2"><a href="#14-강의-내용에서-특히-시험-토론용으로-잡아야-할-질문">14. 강의 내용에서 특히 시험/토론용으로 잡아야 할 질문</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#질문-1">질문 1</a></li><li class="toc-item toc-l3"><a href="#질문-2">질문 2</a></li><li class="toc-item toc-l3"><a href="#질문-3">질문 3</a></li><li class="toc-item toc-l3"><a href="#질문-4">질문 4</a></li><li class="toc-item toc-l3"><a href="#질문-5">질문 5</a></li><li class="toc-item toc-l3"><a href="#질문-6">질문 6</a></li></ol></li><li class="toc-item toc-l2"><a href="#15-deep-dive-links">15. Deep-dive links</a></li><li class="toc-item toc-l2"><a href="#16-오늘-강의에서-가져가야-할-최종-메시지">16. 오늘 강의에서 가져가야 할 최종 메시지</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h2 id="ai-specialist-day-3-on-device-ai-상세-학습-노트">AI Specialist Day 3 - On-device AI 상세 학습 노트</h2>
+<p>Source: <code>3일차 강의 - On-device AI.pdf</code> Lecture topic: On-device AI / Embedded AI / 모델 경량화 / On-device inference &amp; training</p>
+<hr>
+<h2 id="0-전체-핵심-요약">0. 전체 핵심 요약</h2>
+<h3 id="one-line-summary">One-line summary</h3>
+<p>On-device AI는 AI inference 또는 training을 cloud server가 아니라 스마트폰, TV, 가전, IoT, 자동차, 로봇 같은 실제 device 안에서 수행하려는 기술이며, 핵심은 <strong>privacy, latency, connectivity, cost</strong>를 얻는 대신 <strong>compute, memory, battery, thermal, accuracy</strong> 제약과 싸우는 것이다.</p>
+<h3 id="beginner-friendly-explanation">Beginner-friendly explanation</h3>
+<p>기존 AI 서비스는 사용자의 입력을 서버로 보내고, 서버의 GPU에서 모델을 실행한 뒤 결과를 다시 device로 내려보내는 방식이 많다. On-device AI는 이 중 일부 또는 전체를 device 안에서 직접 처리한다. 예를 들어 사용자가 TV에 “자막 켜줘”라고 말했을 때, wake word detection, 일부 ASR = Automatic Speech Recognition, command intent classification, personalization 같은 기능이 TV 또는 phone 안에서 바로 실행될 수 있다.</p>
+<h3 id="이-강의의-큰-흐름">이 강의의 큰 흐름</h3>
+<ol><li>왜 On-device AI가 필요한가?</li><li>왜 구현이 어려운가?</li><li>모델을 작고 빠르게 만들기 위한 핵심 기술은 무엇인가?</li><li>Quantization, Pruning, Knowledge Distillation이 어떻게 동작하는가?</li><li>On-device inference를 넘어 On-device training까지 가려면 무엇이 필요한가?</li><li>Voice Interaction 제품에서 어떤 의사결정 기준으로 봐야 하는가?</li></ol>
+<p>$1Voice Assistant 실무 관점 Voice Assistant에서 On-device AI는 “모든 것을 device에서 하자”가 아니다. 현실적인 목표는 다음이다.</p>
+<ul><li><strong>항상 빠르게 반응해야 하는 부분</strong>은 on-device 후보: wake word, barge-in, simple command, device control intent, privacy-sensitive personalization.</li><li><strong>큰 지식과 reasoning이 필요한 부분</strong>은 cloud 후보: open-domain QA, complex dialogue, LLM = Large Language Model 기반 planning, long-context personalization.</li><li>좋은 구조는 대개 <strong>hybrid architecture</strong>다. On-device는 빠른 1차 판단과 privacy-sensitive 처리를 맡고, cloud는 무거운 reasoning과 large model inference를 맡는다.</li></ul>
+<hr>
+<h2 id="1-on-device-ai란">1. On-device AI란?</h2>
+<h3 id="one-line-summary-2">One-line summary</h3>
+<p>On-device AI는 AI model을 server가 아니라 embedded/mobile/IoT device에서 직접 실행하는 방식이다.</p>
+<h3 id="beginner-friendly-explanation-2">Beginner-friendly explanation</h3>
+<p>AI를 “뇌”라고 비유하면, cloud AI는 거대한 중앙 두뇌에 질문을 보내는 방식이고, On-device AI는 기기마다 작은 두뇌를 심어두는 방식이다. 작은 두뇌는 서버급으로 똑똑하지 않을 수 있지만, 네트워크 없이도 빠르게 반응하고, 민감한 데이터를 밖으로 내보내지 않을 수 있다.</p>
+<p>강의에서는 smartphone, autonomous vehicle, smartwatch, home appliance, IoT device 같은 embedded/mobile system이 이미 모든 곳에 존재하고, 기존 desktop/laptop보다 훨씬 많은 데이터를 생산한다는 점에서 출발한다. 즉, AI가 실제 세상에 널리 퍼지려면 data가 발생하는 device 가까이에서 AI가 동작해야 한다.</p>
+<h3 id="key-terminology">Key terminology</h3>
+<ul><li><strong>Embedded System</strong>: 특정 목적을 위해 제품 안에 내장된 computing system. TV, 냉장고, 로봇청소기, 자동차 ECU, IoT 센서 등이 포함된다.</li><li><strong>IoT = Internet of Things</strong>: 사물들이 네트워크에 연결되어 데이터를 주고받는 구조.</li><li><strong>AIoT = Artificial Intelligence of Things</strong>: IoT device에 AI 기능을 결합한 개념.</li><li><strong>Inference</strong>: 학습이 끝난 모델을 사용해 입력에 대한 결과를 예측하는 과정.</li><li><strong>Training</strong>: 데이터를 사용해 모델 parameter를 학습하는 과정.</li><li><strong>Embedded AI / On-device AI</strong>: embedded system에서 AI inference 또는 training을 수행하는 것.</li></ul>
+<h3 id="simple-example">Simple example</h3>
+<p>사용자가 TV 앞에서 “볼륨 5로 낮춰줘”라고 말한다.</p>
+<p>가능한 on-device 처리:</p>
+<ul><li>Wake word detection</li><li>일부 ASR 또는 streaming ASR 전처리</li><li>Intent classification: <code>SetVolume</code></li><li>Slot filling: <code>volume=5</code></li><li>현재 TV 상태 확인</li><li>즉시 device control 실행</li><li>짧은 TTS = Text-to-Speech 응답 생성</li></ul>
+<p>Cloud가 필요한 경우:</p>
+<ul><li>“요즘 사람들이 많이 보는 드라마 추천해줘”처럼 external knowledge, recommendation, personalization, LLM reasoning이 필요한 경우.</li></ul>
+<h3 id="analogy">Analogy</h3>
+<p>Cloud AI는 큰 병원에 가서 정밀검사를 받는 것과 비슷하다. On-device AI는 집에 있는 체온계, 혈압계, 응급 키트와 비슷하다. 모든 것을 해결하지는 못하지만, 즉시 판단해야 하는 문제에는 훨씬 유리하다.</p>
+<h3 id="practical-ai-system-implications">Practical AI system implications</h3>
+<p>On-device AI를 적용하면 다음 장점이 생긴다.</p>
+<ul><li><strong>Privacy protection</strong>: 음성, 얼굴, 키보드 입력 같은 민감 데이터가 device 밖으로 나가지 않을 수 있다.</li><li><strong>Low latency</strong>: network round-trip이 줄어 즉각 반응 가능하다.</li><li><strong>Low power / low cost</strong>: cloud inference 비용과 network 사용량을 줄일 수 있다. 단, device battery와 thermal cost는 별도 고려해야 한다.</li><li><strong>Adaptability</strong>: device local context에 맞춰 동작을 조정할 수 있다.</li><li><strong>Personalization</strong>: 사용자의 말투, 단어, 환경, 선호를 device 내부에서 학습할 수 있다.</li></ul>
+<h3 id="voice-interaction-voice-assistant-tv-relevance">Voice Interaction / Voice Assistant / TV relevance</h3>
+<p>Voice Assistant-like voice system에서 On-device AI는 특히 다음 영역과 연결된다.</p>
+<ul><li><strong>Wake word</strong>: “Hi Voice Assistant” 같은 호출어는 cloud round-trip 없이 항상 standby 상태에서 동작해야 한다.</li><li><strong>Command recognition</strong>: TV setting, app launch, volume/channel control 같은 deterministic command는 on-device화 가치가 높다.</li><li><strong>Privacy-sensitive voice features</strong>: speaker recognition, personal voice profile, household-specific command patterns.</li><li><strong>Offline mode</strong>: network 장애나 cloud degradation 상황에서도 최소한의 command는 동작해야 한다.</li><li><strong>Latency-sensitive UX</strong>: 사용자는 음성 assistant가 1초만 늦어도 “멍청하다”고 느낀다. 실제 model accuracy보다 체감 latency가 제품 품질을 좌우할 수 있다.</li></ul>
+<h3 id="risks-and-common-misunderstandings">Risks and common misunderstandings</h3>
+<ul><li>“On-device면 무조건 좋다”는 틀렸다. Device SKU, memory, NPU support, thermal budget, battery, model update 정책이 맞아야 한다.</li><li>“서버 비용이 줄어든다”도 절반만 맞다. Cloud cost는 줄 수 있지만, device 개발/검증/OTA/rollback 비용이 증가한다.</li><li>“개인정보가 안전하다”도 자동 보장되지 않는다. Local logs, crash dumps, model inversion, local storage encryption, permission design까지 봐야 한다.</li></ul>
+<h3 id="voice-assistant-실무-관점">Voice Assistant 실무 관점</h3>
+<ul><li>이 기능은 latency 때문에 on-device가 필요한가, privacy 때문에 필요한가, cost 때문에 필요한가?</li><li>모든 TV SKU에서 돌아가는가, flagship phone에서만 돌아가는가?</li><li>NPU/GPU/CPU fallback path가 있는가?</li><li>On-device 실패 시 cloud fallback이 있는가?</li><li>Model update와 rollback을 software update와 어떻게 묶을 것인가?</li></ul>
+<hr>
+<h2 id="2-on-device-ai의-실제-사례">2. On-device AI의 실제 사례</h2>
+<h3 id="one-line-summary-3">One-line summary</h3>
+<p>On-device AI는 단순한 keyword spotting을 넘어 video generation, robot perception, translation, keyboard personalization, face authentication, personal voice TTS까지 확장되고 있다.</p>
+<h3 id="beginner-friendly-explanation-3">Beginner-friendly explanation</h3>
+<p>강의에서는 On-device AI가 “작은 모델 하나를 device에 넣는 수준”을 넘어, 복잡한 multimodal task와 personalization까지 확대되는 흐름을 보여준다.</p>
+<h3 id="사례별-해석">사례별 해석</h3>
+<h4 id="2-1-on-device-video-generation-sora-like-snapgen-v">2.1 On-device video generation: Sora-like / SnapGen-V</h4>
+<p>강의는 Sora 같은 text-to-video generation이 diffusion process와 거대한 DiT = Diffusion Transformer 모델 때문에 막대한 compute/memory를 요구한다고 설명한다. 그래서 data center에서는 가능하지만 smartphone에서는 어렵다. 이를 극복하기 위해 step 수를 줄이고, 모델 구조와 runtime을 최적화하여 mobile device에서 짧은 video를 생성하려는 연구 사례를 제시한다.</p>
+<p>실무적으로 중요한 메시지는 “생성형 AI도 언젠가는 일부 on-device화될 수 있다”가 아니라, <strong>model architecture, iteration count, memory access pattern, hardware acceleration이 맞지 않으면 on-device는 불가능하다</strong>는 점이다.</p>
+<h4 id="2-2-robot-vacuum-cleaner">2.2 Robot vacuum cleaner</h4>
+<p>로봇청소기는 camera, infrared sensor, 3D point cloud 등을 사용해 집안 물체와 depth를 인식한다. 여기서 On-device AI가 중요한 이유는 robot이 움직이는 중에 실시간 판단을 해야 하기 때문이다. 서버로 영상을 보냈다가 응답을 기다리면 장애물 회피나 물체 집기 같은 동작이 늦어진다.</p>
+<p>Voice interaction 관점으로 보면 TV와도 유사하다. TV도 사용자의 음성, 화면 context, 리모컨 입력, app state를 종합해 판단해야 한다. 즉, multimodal context fusion은 점점 device 가까이로 내려올 가능성이 크다.</p>
+<h4 id="2-3-galaxy-phone-실시간-번역">2.3 Galaxy phone 실시간 번역</h4>
+<p>실시간 통역/번역은 latency와 privacy가 모두 중요하다. 전화 통화나 대면 대화의 음성이 cloud로 전송되는 것에 사용자가 민감할 수 있고, network 품질에 따라 UX가 흔들릴 수 있다.</p>
+<p>Voice Assistant에 주는 시사점:</p>
+<ul><li>ASR + Translation + TTS pipeline 일부가 on-device화될 수 있다.</li><li>그러나 language pair, acoustic condition, domain vocabulary에 따라 cloud model이 여전히 필요할 수 있다.</li><li>Hybrid routing 기준이 중요하다.</li></ul>
+<h4 id="2-4-grammarly-keyboard-personalization">2.4 Grammarly keyboard personalization</h4>
+<p>사용자의 typing sequence를 device 안에서 학습하여 자동 교정과 단어 예측을 개인화한다. 중요한 포인트는 사용자의 chat data가 device 밖으로 나가지 않는다는 점이다. 강의에서는 n-gram language model, regex filter, time weighting, Knowledge Distillation, 8-bit quantization 등이 언급된다.</p>
+<p>Voice Assistant에서 비슷한 예:</p>
+<ul><li>사용자가 자주 부르는 app 이름, 가족 이름, device nickname을 on-device에서 학습.</li><li>“넷플 틀어줘”, “우리집 조명 꺼줘” 같은 개인화 표현을 device 안에서 보정.</li><li>사용 빈도가 낮은 alias는 점진적으로 잊는 forgetting policy 필요.</li></ul>
+<h4 id="2-5-apple-face-id">2.5 Apple Face ID</h4>
+<p>Face ID는 3D facial biometric authentication을 device 안에서 처리하고, Secure Enclave와 Neural Engine을 활용해 얼굴 데이터를 외부로 내보내지 않는 구조로 설명된다.</p>
+<p>Voice 관점의 대응 사례:</p>
+<ul><li>Speaker verification 또는 voice profile은 cloud 전송 없이 local secure storage에서 처리하는 것이 이상적이다.</li><li>단, TV는 shared device라서 phone보다 user identity ownership이 어렵다. 가족 구성원, guest, child profile 등 정책 설계가 필요하다.</li></ul>
+<h4 id="2-6-apple-personal-voice">2.6 Apple Personal Voice</h4>
+<p>사용자의 음성 녹음 데이터를 사용해 개인화 TTS voice를 device에서 학습하고 합성하는 사례다. Privacy가 특히 중요하다. Voice cloning은 악용 가능성이 있으므로 on-device 처리와 권한 관리, abuse prevention이 모두 필요하다.</p>
+<h3 id="voice-assistant-실무-관점-2">Voice Assistant 실무 관점</h3>
+<ul><li>사례를 볼 때 “멋진 AI 기능”보다 먼저 봐야 할 것은 deployment 조건이다.</li><li>어떤 sensor input이 필요한가?</li><li>어떤 hardware accelerator가 필요한가?</li><li>latency target은 얼마인가?</li><li>실패하면 UX가 깨지는가, safety 문제가 생기는가?</li><li>개인정보가 device 밖으로 나가도 되는가?</li></ul>
+<hr>
+<h2 id="3-on-device-ai가-어려운-이유">3. On-device AI가 어려운 이유</h2>
+<h3 id="one-line-summary-4">One-line summary</h3>
+<p>On-device AI는 model accuracy 문제가 아니라 system engineering 문제다. 제한된 energy, compute, memory, real-time constraint, data, programmability가 동시에 걸린다.</p>
+<h3 id="beginner-friendly-explanation-4">Beginner-friendly explanation</h3>
+<p>서버에서는 큰 GPU를 붙이고 memory를 늘리는 방식으로 문제를 풀 수 있다. 하지만 device에서는 그게 어렵다. TV나 phone 안에는 이미 OS, app, media pipeline, UI, network stack이 돌아가고 있다. AI model은 그 남는 자원 안에서 돌아야 한다.</p>
+<h3 id="key-constraints">Key constraints</h3>
+<h4 id="3-1-limited-energy">3.1 Limited energy</h4>
+<p>Battery device에서는 inference 한 번마다 전력을 쓴다. TV처럼 전원 연결 device라도 thermal과 hardware lifetime, fanless design 제약이 있다.</p>
+<h4 id="3-2-low-computing-capability">3.2 Low computing capability</h4>
+<p>서버 GPU와 phone/TV NPU는 성능도 다르고 지원 operation도 다르다. 모델이 특정 operator를 사용하면 NPU에서 못 돌고 CPU fallback이 발생할 수 있다. 이 경우 latency가 폭증한다.</p>
+<h4 id="3-3-small-memory">3.3 Small memory</h4>
+<p>Model weight, activation, intermediate buffer, tokenizer, vocabulary, runtime memory가 모두 필요하다. LLM 계열은 model weight뿐 아니라 KV cache도 memory를 크게 먹는다.</p>
+<h4 id="3-4-real-time-constraint">3.4 Real-time constraint</h4>
+<p>Voice interaction은 실시간성이 핵심이다. 사용자는 말이 끝난 뒤 즉시 반응을 기대한다. Latency가 누적되는 pipeline에서는 각 component별 budget 관리가 필요하다.</p>
+<p>예:</p>
+<ul><li>Wake word: 항상 켜져 있어야 하므로 ultra-low power 필요.</li><li>ASR streaming: partial result latency 중요.</li><li>NLU = Natural Language Understanding: command는 수백 ms 안에 처리되어야 함.</li><li>DM = Dialogue Manager: multi-turn state handling.</li><li>TTS: 응답 시작 latency가 길면 UX가 나빠짐.</li></ul>
+<h4 id="3-5-limited-data">3.5 Limited data</h4>
+<p>On-device personalization은 local data가 적고 noisy하다. 특정 사용자에게는 잘 맞지만 global quality를 보장하기 어렵다.</p>
+<h4 id="3-6-programmability-implementation">3.6 Programmability / implementation</h4>
+<p>AI prototype은 Jupyter/Python에서 쉽게 된다. 하지만 제품은 AI framework, OS, driver, hardware accelerator, memory allocator, build system, update system, crash recovery까지 엮인다.</p>
+<h3 id="prototype-vs-product">Prototype vs product</h3>
+<p>강의에서 중요한 메시지는 “Python AI model은 productized AI application system이 아니다”라는 것이다. 연구실 notebook에서 95% accuracy가 나왔다고 제품 품질이 확보된 것이 아니다.</p>
+<p>제품화에는 다음이 추가된다.</p>
+<ul><li>Runtime compatibility</li><li>Model serialization format</li><li>Quantized model 검증</li><li>Operator support matrix</li><li>Memory profiling</li><li>Latency profiling</li><li>Thermal profiling</li><li>OTA update</li><li>A/B Testing</li><li>Canary Release</li><li>Rollback</li><li>Monitoring</li><li>Logging and privacy policy</li></ul>
+<h3 id="voice-interaction-voice-assistant-relevance">Voice Interaction / Voice Assistant relevance</h3>
+<p>Voice Assistant-like system은 여러 model과 software module이 chain으로 연결된다. 하나의 model만 빨라도 전체 UX가 빠른 것은 아니다.</p>
+<p>예: <code>Mic input → VAD = Voice Activity Detection → Wake word → ASR → NLU → Dialogue Manager → Skill/API → NLG = Natural Language Generation → TTS</code></p>
+<p>On-device화할 수 있는 후보는 많지만, 각 component별 병목과 실패 mode가 다르다. Voice Assistant 실무 관점에서는 모델 단위가 아니라 <strong>end-to-end latency and quality budget</strong>으로 봐야 한다.</p>
+<h3 id="voice-assistant-실무-관점-3">Voice Assistant 실무 관점</h3>
+<ul><li>데모가 아니라 양산 제품에서 돌아가는가?</li><li>Target SKU별 CPU/GPU/NPU/RAM 차이를 반영했는가?</li><li>모델이 사용하는 operator가 hardware delegate에서 지원되는가?</li><li>CPU fallback 발생 시 latency가 얼마인가?</li><li>Background 상태, thermal throttling, low battery mode에서 품질이 유지되는가?</li></ul>
+<hr>
+<h2 id="4-ai-model-최적화-전체-지도">4. AI model 최적화 전체 지도</h2>
+<h3 id="one-line-summary-5">One-line summary</h3>
+<p>On-device AI를 위해서는 모델을 “작게, 빠르게, 덜 전력 쓰게” 만들어야 하며, 대표 기술은 Quantization, Pruning, Knowledge Distillation, NAS, Transfer Learning, Tensor Decomposition, LoRA 등이다.</p>
+<h3 id="beginner-friendly-explanation-5">Beginner-friendly explanation</h3>
+<p>큰 여행 가방을 기내 반입하려면 세 가지 방법이 있다.</p>
+<ol><li>안 쓰는 물건을 버린다 → <strong>Pruning</strong></li><li>큰 물건을 압축팩에 넣는다 → <strong>Quantization / Compression</strong></li><li>큰 가방의 핵심 물건만 작은 가방에 다시 꾸린다 → <strong>Knowledge Distillation</strong></li></ol>
+<p>모델 경량화도 비슷하다. 다만 너무 줄이면 필요한 물건까지 버려서 accuracy가 떨어진다.</p>
+<h3 id="optimization-techniques-map">Optimization techniques map</h3>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>핵심 아이디어</th><th>주 효과</th><th>주요 리스크</th></tr></thead><tbody><tr><td>Quantization</td><td>FP32/FP16 값을 INT8/INT4 등 낮은 precision으로 표현</td><td>model size, memory bandwidth, speed, energy 개선</td><td>accuracy drop, calibration 실패, hardware 지원 차이</td></tr><tr><td>Pruning</td><td>중요하지 않은 weight/channel/layer 제거</td><td>parameter, computation, memory 감소</td><td>실제 speedup 안 날 수 있음, fine-tuning 필요</td></tr><tr><td>Knowledge Distillation</td><td>큰 Teacher model의 지식을 작은 Student model로 전달</td><td>작은 모델의 accuracy 회복</td><td>teacher bias 전이, distillation data 품질 의존</td></tr><tr><td>NAS = Neural Architecture Search</td><td>task/hardware에 맞는 architecture 자동 탐색</td><td>최적 architecture 발견 가능</td><td>search cost, 재현성, 운영 복잡도</td></tr><tr><td>Tensor Decomposition</td><td>큰 tensor/matrix를 작은 factor들의 곱/합으로 근사</td><td>parameter와 computation 감소</td><td>rank 선택 어려움, 모델 구조 변경 필요</td></tr><tr><td>LoRA = Low-Rank Adaptation</td><td>base weight는 고정하고 작은 low-rank adapter만 학습</td><td>efficient fine-tuning, personalization</td><td>inference merge/runtime 설계 필요</td></tr></tbody></table></div>
+<h3 id="practical-sequence">Practical sequence</h3>
+<p>현실적인 적용 순서는 보통 다음과 같다.</p>
+<ol><li>요구사항 확정: latency, memory, accuracy, power, privacy.</li><li>Baseline model 측정: target device에서 end-to-end profiling.</li><li>쉬운 PTQ = Post-Training Quantization 적용.</li><li>Accuracy가 부족하면 QAT = Quantization-Aware Training 검토.</li><li>모델 구조가 너무 크면 pruning 또는 smaller architecture 검토.</li><li>Accuracy 회복이 필요하면 Knowledge Distillation 적용.</li><li>SKU별 fallback 및 rollout strategy 설계.</li></ol>
+<h3 id="voice-assistant-실무-관점-4">Voice Assistant 실무 관점</h3>
+<ul><li>“정확도 몇 %?”만 보지 말고 “어느 device에서 P50/P95 latency가 얼마?”를 봐야 한다.</li><li>Optimization 후에도 model behavior regression test가 필요하다.</li><li>Quantized model과 original model의 output diff를 task별로 비교해야 한다.</li><li>사용자가 체감하는 UX metric과 ML metric을 연결해야 한다.</li></ul>
+<hr>
+<h2 id="5-quantization-양자화">5. Quantization = 양자화</h2>
+<h3 id="one-line-summary-6">One-line summary</h3>
+<p>Quantization은 모델의 weight 또는 activation을 FP32/FP16 같은 high precision 값에서 INT8/INT4 같은 low precision 값으로 바꿔 memory와 연산 비용을 줄이는 기술이다.</p>
+<h3 id="beginner-friendly-explanation-6">Beginner-friendly explanation</h3>
+<p>온도계를 예로 들면, 실제 온도는 23.472918도일 수 있다. 하지만 일상에서는 23.5도 또는 23도만 알아도 충분하다. Quantization은 모델 안의 수많은 숫자를 이렇게 “조금 덜 정확하지만 훨씬 작고 빠른 표현”으로 바꾸는 것이다.</p>
+<h3 id="why-low-precision-works">Why low precision works</h3>
+<p>DNN = Deep Neural Network는 학습이 끝나면 작은 noise나 rounding error에 어느 정도 robust하다. 모든 weight가 32-bit precision을 꼭 필요로 하지는 않는다. 특히 weight와 activation 값이 좁은 범위에 몰려 있으면, 그 범위에 bit를 집중해서 표현해도 출력이 크게 흔들리지 않을 수 있다.</p>
+<h3 id="number-format-basics">Number format basics</h3>
+<ul><li><strong>FP32 = 32-bit floating point</strong>: 일반적인 딥러닝 학습/추론 기본 표현. 넓은 dynamic range와 precision 제공.</li><li><strong>FP16/BF16</strong>: half precision 계열. memory와 bandwidth 절감.</li><li><strong>INT8</strong>: 8-bit integer. FP32 대비 weight storage가 대략 1/4.</li><li><strong>INT4 / 4-bit</strong>: 더 공격적인 압축. LLM weight-only quantization에서 많이 사용.</li><li><strong>Binary / 1-bit / ternary {-1, 0, 1}</strong>: 극단적 quantization. hardware와 training 방식이 중요.</li></ul>
+<h3 id="dynamic-range-vs-precision">Dynamic range vs precision</h3>
+<ul><li><strong>Dynamic range</strong>: 표현 가능한 값의 전체 범위.</li><li><strong>Precision</strong>: 인접한 표현 값 사이의 간격.</li></ul>
+<p>Bit 수가 줄면 표현 가능한 값의 개수가 줄어든다. 따라서 range를 넓게 잡으면 precision이 떨어지고, precision을 높이려면 range를 좁게 잡아야 한다.</p>
+<h3 id="floating-point-vs-fixed-point">Floating-point vs fixed-point</h3>
+<ul><li><strong>Floating-point</strong>는 sign, exponent, mantissa로 값을 표현한다. 넓은 범위에 강하다.</li><li><strong>Fixed-point</strong>는 scaling factor를 고정하고 integer로 값을 표현한다. hardware에서 빠르고 단순하다.</li></ul>
+<p>On-device에서는 fixed-point/int 연산이 유리한 경우가 많다. 특히 microcontroller처럼 floating-point 연산 지원이 약하거나 없는 device에서는 integer 연산이 결정적이다.</p>
+<h3 id="quantization-mapping">Quantization mapping</h3>
+<p>일반적인 quantization은 real value <code>x</code>를 quantized value <code>x_q</code>로 바꾸고, 필요 시 다시 de-quantization한다.</p>
+<pre><code class="language-text">Quantization:     x_q = round(x / scale + zero_point)
+De-quantization:  x   ≈ scale * (x_q - zero_point)</code></pre>
+<p>여기서 <code>round</code> 때문에 quantization error가 발생한다. 핵심은 이 error가 task output에 큰 영향을 주지 않도록 scale과 zero point를 잘 잡는 것이다.</p>
+<h3 id="what-to-quantize">What to quantize?</h3>
+<h4 id="weight-quantization">Weight quantization</h4>
+<p>모델 parameter 자체를 quantize한다. Model size와 memory bandwidth 절감에 직접적이다.</p>
+<h4 id="activation-quantization">Activation quantization</h4>
+<p>Layer를 통과하면서 생성되는 intermediate activation을 quantize한다. Runtime memory와 연산 속도에 영향이 크지만, activation distribution은 input에 따라 달라지므로 더 조심해야 한다.</p>
+<h3 id="symmetric-vs-asymmetric-quantization">Symmetric vs asymmetric quantization</h3>
+<h4 id="symmetric-quantization">Symmetric Quantization</h4>
+<p>0을 중심으로 양쪽 범위를 대칭적으로 잡는다. 예를 들어 INT8에서 <code>[-127, 127]</code>에 매핑한다. 계산이 단순하고 hardware-friendly하다.</p>
+<h4 id="asymmetric-quantization">Asymmetric Quantization</h4>
+<p>실제 data의 min/max를 quantized range의 min/max에 맞춘다. 0 중심이 아닐 수 있고 zero point가 필요하다. Activation처럼 분포가 한쪽으로 치우친 경우 유리할 수 있다.</p>
+<h3 id="dynamic-vs-static-quantization">Dynamic vs static quantization</h3>
+<h4 id="dynamic-quantization">Dynamic Quantization</h4>
+<p>Inference 중 activation을 보고 scale/zero point를 계산한다. 준비가 쉽지만 runtime overhead가 있다.</p>
+<h4 id="static-quantization">Static Quantization</h4>
+<p>Calibration data를 사용해 미리 scale/zero point를 정한다. Runtime은 빠르지만 calibration data가 실제 traffic 분포를 잘 대표해야 한다.</p>
+<h3 id="ptq-post-training-quantization">PTQ = Post-Training Quantization</h3>
+<p>학습이 끝난 full precision model에 나중에 quantization을 적용하는 방식이다.</p>
+<p>장점:</p>
+<ul><li>빠르게 적용 가능.</li><li>별도 재학습이 거의 필요 없다.</li><li>제품화 일정이 급할 때 유리하다.</li></ul>
+<p>한계:</p>
+<ul><li>Accuracy drop이 클 수 있다.</li><li>Transformer, CNN 등 복잡한 모델에서 calibration 품질에 민감하다.</li><li>의료, 자율주행, safety-critical task에는 위험할 수 있다.</li></ul>
+<h3 id="qat-quantization-aware-training">QAT = Quantization-Aware Training</h3>
+<p>학습 중 quantization effect를 simulate하여, quantization 이후에도 잘 동작하도록 모델을 학습한다.</p>
+<p>장점:</p>
+<ul><li>Low-bit quantization에서 accuracy 유지에 유리하다.</li><li>PTQ보다 성능 손실이 작을 수 있다.</li></ul>
+<p>단점:</p>
+<ul><li>추가 training cost가 필요하다.</li><li>Training pipeline이 복잡해진다.</li><li>모든 모델 구조에 쉽게 적용되지 않는다.</li></ul>
+<h3 id="awq-activation-aware-quantization">AWQ = Activation-Aware Quantization</h3>
+<p>AWQ는 activation 통계를 보고 중요한 weight, 즉 salient weight의 quantization error를 줄이는 방식이다. 강의에서는 4-bit weight-only quantization과 per-channel scaling을 통해 mixed precision 없이 hardware-friendly한 구현을 노린다고 설명한다.</p>
+<p>핵심 해석:</p>
+<ul><li>모든 weight가 똑같이 중요한 것은 아니다.</li><li>중요한 weight만 FP16으로 남기면 mixed precision 때문에 hardware 효율이 나빠질 수 있다.</li><li>AWQ는 중요한 weight도 quantized format 안에서 최대한 보존하려고 한다.</li></ul>
+<h3 id="1-bit-1-58-bit-quantization">1-bit / 1.58-bit quantization</h3>
+<p>BitNet 계열은 LLM의 Fully Connected Layer에서 극단적으로 낮은 bit를 사용해 연산량을 줄이려는 접근이다. 1.58-bit는 weight를 <code>{-1, 0, 1}</code> 같은 ternary 값으로 표현하는 흐름과 연결된다. 이론적으로 matrix multiplication을 add/sub 중심으로 바꿀 수 있어 energy cost를 크게 줄일 수 있다.</p>
+<p>주의점:</p>
+<ul><li>일반적인 기존 모델을 단순히 1-bit로 바꾸면 품질이 크게 깨질 수 있다.</li><li>이런 방식은 architecture, training method, hardware support가 함께 가야 한다.</li><li>제품 적용은 “논문 성능”보다 runtime/compiler/hardware ecosystem 준비가 관건이다.</li></ul>
+<h3 id="voice-interaction-voice-assistant-relevance-2">Voice Interaction / Voice Assistant relevance</h3>
+<p>Quantization은 voice pipeline의 거의 모든 model에 적용 가능하다.</p>
+<ul><li>Wake word model: INT8/INT4 가능성 높음. Always-on power 절감이 중요.</li><li>ASR acoustic model: latency와 memory 절감 효과 큼. 단, noisy 환경 accuracy regression 주의.</li><li>NLU intent classifier: 비교적 quantization-friendly할 수 있음.</li><li>On-device LLM/SLM: weight-only quantization, KV cache quantization 등 검토 필요.</li><li>TTS model: quantization 후 음질 degradation, prosody 깨짐, speaker similarity 저하 체크 필요.</li></ul>
+<h3 id="common-failure-modes">Common failure modes</h3>
+<ul><li>Calibration data가 실제 user utterance와 다름.</li><li>특정 accent, noise, far-field speech에서만 regression 발생.</li><li>Average accuracy는 유지되지만 tail case가 무너짐.</li><li>NPU delegate 미지원 operator 때문에 CPU fallback 발생.</li><li>Quantized TTS에서 음질이 미묘하게 나빠져 user trust 하락.</li></ul>
+<h3 id="voice-assistant-실무-관점-5">Voice Assistant 실무 관점</h3>
+<ul><li>Quantization 전후 task metric뿐 아니라 user-visible metric을 비교했는가?</li><li>INT8로 줄인 모델이 실제 target NPU에서 빨라졌는가, 아니면 CPU fallback 때문에 느려졌는가?</li><li>Calibration set에 far-field TV 음성, noisy living room, children voice, non-native accent가 들어갔는가?</li><li>P95/P99 latency와 memory peak를 봤는가?</li><li>Regression 발생 시 original model로 rollback 가능한가?</li></ul>
+<hr>
+<h2 id="6-pruning-가지치기">6. Pruning = 가지치기</h2>
+<h3 id="one-line-summary-7">One-line summary</h3>
+<p>Pruning은 모델에서 중요하지 않은 weight, channel, filter, layer 등을 제거하여 size와 computation을 줄이는 기술이다.</p>
+<h3 id="beginner-friendly-explanation-7">Beginner-friendly explanation</h3>
+<p>나무에서 불필요한 가지를 잘라내면 나무 모양이 정리된다. 모델도 마찬가지로 output에 거의 영향을 주지 않는 연결이나 구조를 제거하면 더 작고 빠른 모델을 만들 수 있다.</p>
+<h3 id="sparsity">Sparsity</h3>
+<p><strong>Sparsity</strong>는 weight 중 얼마나 많은 값이 0인지 나타내는 척도다. 많은 weight가 0이면 sparse model이라고 부른다. Dense matrix는 대부분 값이 채워진 행렬이고, sparse matrix는 많은 값이 0인 행렬이다.</p>
+<h3 id="iterative-pruning-process">Iterative pruning process</h3>
+<p>일반적인 pruning 절차는 다음이다.</p>
+<ol><li>Model training</li><li>중요도가 낮은 connection/weight/channel 제거</li><li>Fine-tuning 또는 retraining으로 성능 회복</li><li>목표 pruning rate에 도달할 때까지 반복</li></ol>
+<h3 id="importance-metric">Importance metric</h3>
+<p>무엇을 제거할지 판단하는 기준이 필요하다.</p>
+<ul><li>Weight magnitude: 절댓값이 작은 weight 제거.</li><li>Activation statistics: 실제 activation 기여도가 낮은 요소 제거.</li><li>Saliency: output loss에 미치는 영향이 작은 요소 제거.</li><li>Gradient-based metric: parameter 변화가 loss에 미치는 영향 기반 판단.</li></ul>
+<h3 id="structured-pruning">Structured pruning</h3>
+<p>Filter, channel, layer, attention head 같은 구조 단위를 통째로 제거한다.</p>
+<p>장점:</p>
+<ul><li>실제 hardware speedup이 나기 쉽다.</li><li>연산 graph가 단순해진다.</li><li>GPU/NPU에서 최적화하기 쉽다.</li></ul>
+<p>단점:</p>
+<ul><li>큰 단위로 자르므로 accuracy 손실이 클 수 있다.</li><li>섬세한 조정이 어렵다.</li><li>Fine-tuning이 거의 필요하다.</li></ul>
+<p>Voice example:</p>
+<ul><li>ASR model의 일부 channel을 제거.</li><li>Transformer 기반 NLU/SLM에서 attention head 또는 layer 수를 줄임.</li><li>TTS vocoder의 channel을 줄임.</li></ul>
+<h3 id="unstructured-pruning">Unstructured pruning</h3>
+<p>개별 weight 단위로 제거한다.</p>
+<p>장점:</p>
+<ul><li>높은 pruning rate 달성 가능.</li><li>세밀하게 조정 가능.</li><li>다양한 model에 적용 가능.</li></ul>
+<p>단점:</p>
+<ul><li>실제 speedup이 안 날 수 있다. 0으로 만든 weight가 많아도 dense matrix 연산을 그대로 수행하면 계산량은 줄지 않는다.</li><li>Sparse tensor 지원 hardware/compiler가 필요하다.</li><li>Memory access pattern이 불규칙해질 수 있다.</li></ul>
+<h3 id="magnitude-based-pruning">Magnitude-based pruning</h3>
+<p>가장 단순한 방식이다. Weight 절댓값이 작은 것을 중요하지 않다고 보고 제거한다. 예를 들어 하위 70% magnitude weight를 제거하거나, magnitude가 0.1보다 작은 weight를 제거한다.</p>
+<p>주의점:</p>
+<ul><li>작은 weight가 항상 덜 중요한 것은 아니다.</li><li>Layer별 scale 차이를 고려하지 않으면 특정 layer가 과도하게 잘릴 수 있다.</li></ul>
+<h3 id="lottery-ticket-hypothesis">Lottery Ticket Hypothesis</h3>
+<p>강의는 Lottery Ticket Hypothesis를 pruning의 이론적 기반으로 소개한다. 큰 dense network 안에는 원래 network와 비슷한 성능을 낼 수 있는 작은 subnetwork, 즉 winning ticket이 존재할 수 있다는 가설이다.</p>
+<p>실무 해석:</p>
+<ul><li>큰 모델은 어느 정도 redundancy를 가진다.</li><li>하지만 아무렇게나 자르면 안 된다.</li><li>어떤 subnetwork가 좋은지 찾는 과정과 retraining이 중요하다.</li></ul>
+<h3 id="sheared-llama-nvidia-sparse-acceleration">Sheared LLaMA / NVIDIA sparse acceleration</h3>
+<p>강의는 LLaMA 계열에 structured pruning을 적용해 작은 LLM을 만드는 사례, 그리고 NVIDIA의 structured sparsity처럼 sparse matrix를 hardware에서 활용하기 위한 방법을 소개한다.</p>
+<p>핵심 메시지:</p>
+<ul><li>Pruning은 algorithm만으로 끝나지 않는다.</li><li>Sparse pattern을 hardware가 잘 처리할 수 있어야 실제 inference speedup이 난다.</li><li>제품에서는 “parameter가 줄었다”보다 “target device에서 latency와 memory가 줄었다”가 중요하다.</li></ul>
+<h3 id="voice-interaction-voice-assistant-relevance-3">Voice Interaction / Voice Assistant relevance</h3>
+<p>Pruning은 다음 경우 유용하다.</p>
+<ul><li>TV low-end SKU에서도 같은 기능을 제공해야 할 때.</li><li>Wake word model power를 줄여야 할 때.</li><li>ASR/NLU model의 memory footprint를 줄여야 할 때.</li><li>On-device SLM을 특정 command domain에 맞게 줄이고 싶을 때.</li></ul>
+<h3 id="common-failure-modes-2">Common failure modes</h3>
+<ul><li>Parameter 수는 줄었는데 latency가 줄지 않음.</li><li>Sparse operation이 CPU에서 느리게 실행됨.</li><li>특정 class/intent만 accuracy가 크게 하락.</li><li>Fine-tuning data가 부족해 성능 회복 실패.</li><li>Model export/runtime에서 sparse structure가 깨짐.</li></ul>
+<h3 id="voice-assistant-실무-관점-6">Voice Assistant 실무 관점</h3>
+<ul><li>Structured pruning인지 unstructured pruning인지 명확한가?</li><li>Target hardware가 sparse acceleration을 지원하는가?</li><li>Pruning 후 실제 P95 latency가 줄었는가?</li><li>제거된 channel/head/layer가 특정 language/accent/domain에 영향을 주지 않는가?</li><li>Pruning 후 distillation으로 성능 회복 계획이 있는가?</li></ul>
+<hr>
+<h2 id="7-knowledge-distillation-지식-증류">7. Knowledge Distillation = 지식 증류</h2>
+<h3 id="one-line-summary-8">One-line summary</h3>
+<p>Knowledge Distillation은 큰 Teacher model의 판단 방식을 작은 Student model이 배우도록 하여, 작은 모델에서도 높은 성능을 유지하게 하는 기술이다.</p>
+<h3 id="beginner-friendly-explanation-8">Beginner-friendly explanation</h3>
+<p>시험을 잘 보는 선생님이 단순히 정답만 알려주는 것이 아니라, “왜 이 답이 맞고 다른 답은 왜 덜 맞는지”까지 알려주면 학생이 더 잘 배운다. Knowledge Distillation은 큰 모델의 이런 판단 뉘앙스를 작은 모델에 전달하는 방식이다.</p>
+<h3 id="teacher-network-vs-student-network">Teacher Network vs Student Network</h3>
+<ul><li><strong>Teacher Network</strong>: 크고 성능이 좋은 model. 느리고 memory를 많이 쓴다.</li><li><strong>Student Network</strong>: 작고 빠른 model. On-device deployment에 적합하지만 성능이 낮을 수 있다.</li></ul>
+<p>Distillation의 목표는 Student가 Teacher의 output behavior를 학습해, 작은 모델이지만 Teacher에 가까운 성능을 내게 하는 것이다.</p>
+<h3 id="hard-label-vs-soft-label">Hard label vs soft label</h3>
+<p>일반 classification에서는 정답 label이 <code>dog</code>처럼 하나로 주어진다. 이것이 hard label이다.</p>
+<p>Teacher model은 각 class에 대한 확률 분포를 낸다.</p>
+<p>예:</p>
+<ul><li>dog: 0.80</li><li>cat: 0.15</li><li>cow: 0.03</li><li>car: 0.02</li></ul>
+<p>여기서 중요한 정보는 “정답은 dog”뿐만 아니라, “dog는 car보다 cat과 더 비슷하다”는 관계다. 이 soft label이 Teacher의 지식이다.</p>
+<h3 id="temperature-scaling">Temperature scaling</h3>
+<p>Softmax output은 값이 너무 뾰족해질 수 있다. Temperature <code>T</code>를 사용하면 확률 분포를 부드럽게 만들어 Student가 더 많은 관계 정보를 배울 수 있다.</p>
+<pre><code class="language-text">softmax:              q_i = exp(z_i) / sum_j exp(z_j)
+softmax with temp T:  q_i = exp(z_i / T) / sum_j exp(z_j / T)</code></pre>
+<p>T가 커지면 분포가 더 부드러워진다. 단, 너무 크면 구분력이 약해질 수 있다.</p>
+<h3 id="distillation-loss-and-student-loss">Distillation loss and student loss</h3>
+<p>Student는 보통 두 가지를 동시에 배운다.</p>
+<ol><li><strong>Distillation loss</strong>: Teacher의 soft target과 Student output의 차이를 줄인다.</li><li><strong>Student/classification loss</strong>: Ground truth label과 Student prediction의 차이를 줄인다.</li></ol>
+<p>즉, 정답도 배우고, Teacher의 판단 방식도 배운다.</p>
+<h3 id="response-based-distillation">Response-based distillation</h3>
+<p>Teacher의 최종 output, 즉 soft target을 사용한다.</p>
+<p>장점:</p>
+<ul><li>구현이 단순하다.</li><li>모델 구조가 달라도 적용하기 쉽다.</li></ul>
+<p>단점:</p>
+<ul><li>중간 feature나 reasoning structure는 활용하지 못한다.</li></ul>
+<h3 id="feature-based-distillation">Feature-based distillation</h3>
+<p>Teacher의 intermediate layer feature를 Student가 따라가게 한다.</p>
+<p>장점:</p>
+<ul><li>중간 표현을 학습하므로 더 풍부한 정보 전달 가능.</li><li>Vision model, speech model에서 유용할 수 있다.</li></ul>
+<p>단점:</p>
+<ul><li>Teacher와 Student 구조가 다르면 feature matching이 어렵다.</li><li>추가 memory와 computation이 필요하다.</li></ul>
+<h3 id="relation-based-distillation">Relation-based distillation</h3>
+<p>샘플들 사이의 관계, 예를 들어 similarity structure를 Student가 배우게 한다.</p>
+<p>장점:</p>
+<ul><li>데이터 간 관계를 배워 일반화에 도움.</li></ul>
+<p>단점:</p>
+<ul><li>계산 복잡도가 높다.</li><li>모든 task에 적합하지 않다.</li></ul>
+<h3 id="distilbert-example">DistilBERT example</h3>
+<p>DistilBERT는 BERT를 distillation하여 더 작고 빠르게 만든 대표 사례다. 강의에서는 기존 BERT에 비해 40% 가볍고 60% 빠르며 97% 성능을 유지했다는 흐름을 소개한다.</p>
+<p>핵심 메시지:</p>
+<ul><li>대형 language model의 지식을 작은 model로 옮길 수 있다.</li><li>단순히 layer 수를 줄이는 것보다 Teacher output과 hidden representation을 함께 활용하면 성능 유지가 좋다.</li></ul>
+<h3 id="pruning-distillation-combination">Pruning + Distillation combination</h3>
+<p>강의 후반의 NVIDIA 예시는 pruning과 distillation이 잘 결합될 수 있음을 보여준다. 큰 모델을 pruning해서 작은 모델을 만들고, distillation으로 잃어버린 능력을 일부 회복한다.</p>
+<p>실무적으로 매우 중요하다.</p>
+<ul><li>Pruning은 구조를 줄인다.</li><li>Quantization은 숫자 표현을 줄인다.</li><li>Distillation은 줄이면서 잃은 성능을 회복한다.</li></ul>
+<p>이 세 가지는 경쟁 관계가 아니라 조합해서 쓰는 경우가 많다.</p>
+<h3 id="voice-interaction-voice-assistant-relevance-4">Voice Interaction / Voice Assistant relevance</h3>
+<p>Knowledge Distillation은 voice product에서 특히 유용하다.</p>
+<ul><li>Cloud ASR model → On-device ASR student.</li><li>Large NLU/LLM teacher → Small command classifier/student.</li><li>Multilingual teacher → 특정 locale optimized student.</li><li>Cloud TTS teacher → On-device lightweight TTS.</li><li>Large multimodal model → device-local intent/context classifier.</li></ul>
+<h3 id="common-failure-modes-3">Common failure modes</h3>
+<ul><li>Teacher가 틀린 bias를 Student가 그대로 배운다.</li><li>Distillation data가 실제 user distribution과 다르다.</li><li>Rare intent, minority accent, low-resource language에서 성능이 떨어진다.</li><li>Student capacity가 너무 작아 Teacher knowledge를 담지 못한다.</li><li>Soft label만 보고 hard requirement를 놓친다. 예: safety-critical command는 확률이 아니라 deterministic guardrail 필요.</li></ul>
+<h3 id="voice-assistant-실무-관점-7">Voice Assistant 실무 관점</h3>
+<ul><li>Teacher model의 품질이 충분히 검증되었는가?</li><li>Distillation data가 실제 TV/Voice Assistant traffic을 대표하는가?</li><li>Student가 작아진 만큼 latency/memory 이득이 실제로 있는가?</li><li>Rare command와 high-risk command regression test가 있는가?</li><li>Distillation 후에도 rule-based safety layer가 유지되는가?</li></ul>
+<hr>
+<h2 id="8-tensor-decomposition-matrix-factorization-lora">8. Tensor Decomposition, Matrix Factorization, LoRA</h2>
+<h3 id="one-line-summary-9">One-line summary</h3>
+<p>Tensor Decomposition과 LoRA는 큰 weight matrix/tensor를 low-rank 구조로 분해해 parameter 수와 학습 비용을 줄이는 방법이다.</p>
+<h3 id="beginner-friendly-explanation-9">Beginner-friendly explanation</h3>
+<p>큰 사진을 원본 그대로 저장하면 용량이 크다. 하지만 사진의 핵심 패턴을 몇 개의 기본 모양 조합으로 근사하면 훨씬 적은 정보로 비슷한 결과를 만들 수 있다. Tensor Decomposition도 큰 tensor를 여러 작은 factor로 근사한다.</p>
+<h3 id="tensor-basics">Tensor basics</h3>
+<ul><li><strong>Scalar</strong>: 0차원 값. 예: <code>1</code></li><li><strong>Vector</strong>: 1차원 배열. 예: <code>[1, 2, 3]</code></li><li><strong>Matrix</strong>: 2차원 배열.</li><li><strong>Tensor</strong>: 3차원 이상을 포함하는 다차원 배열.</li></ul>
+<p>DNN weight는 matrix 또는 tensor 형태로 표현된다. 특히 convolution filter, attention projection, embedding matrix 등이 크다.</p>
+<h3 id="matrix-factorization">Matrix factorization</h3>
+<p>큰 <code>M x N</code> matrix를 더 작은 vector/matrix들의 곱으로 근사한다. Rank를 낮게 잡으면 parameter와 computation이 줄어든다. 단, rank가 너무 낮으면 원래 matrix의 정보를 충분히 표현하지 못한다.</p>
+<h3 id="cp-decomposition">CP Decomposition</h3>
+<p>Tensor를 여러 rank-1 tensor의 합으로 분해한다. 단순하지만 factor 간 상관관계를 충분히 표현하지 못할 수 있다.</p>
+<h3 id="tucker-decomposition">Tucker Decomposition</h3>
+<p>Core tensor와 factor matrix로 tensor를 분해한다. Factor 간 상관관계를 core tensor가 어느 정도 표현할 수 있다. CP보다 유연하지만 구조가 더 복잡하다.</p>
+<h3 id="lora-low-rank-adaptation">LoRA = Low-Rank Adaptation</h3>
+<p>LoRA는 pre-trained model의 큰 weight <code>W</code>는 고정하고, 작은 low-rank matrix <code>A</code>, <code>B</code>만 학습해 원하는 task나 style에 맞게 model behavior를 바꾸는 PEFT = Parameter-Efficient Fine-Tuning 방법이다.</p>
+<p>핵심:</p>
+<ul><li>Base model 전체를 fine-tuning하지 않는다.</li><li>작은 adapter만 학습한다.</li><li>Storage와 training cost가 줄어든다.</li><li>여러 adapter를 task별로 바꿔 끼울 수 있다.</li></ul>
+<h3 id="voice-interaction-voice-assistant-relevance-5">Voice Interaction / Voice Assistant relevance</h3>
+<p>LoRA/PEFT는 다음에 유용할 수 있다.</p>
+<ul><li>Locale-specific NLU adaptation.</li><li>TV domain command adaptation.</li><li>특정 partner app vocabulary adaptation.</li><li>개인화된 speech/language preference adapter.</li><li>On-device SLM의 domain customization.</li></ul>
+<p>단, on-device deployment에서는 adapter 관리가 운영 이슈가 된다.</p>
+<ul><li>Adapter merge 여부.</li><li>Adapter별 memory overhead.</li><li>사용자별 adapter 저장 위치.</li><li>개인정보 포함 여부.</li><li>Rollback과 compatibility.</li></ul>
+<h3 id="voice-assistant-실무-관점-8">Voice Assistant 실무 관점</h3>
+<ul><li>Adapter를 runtime에 동적으로 로드할 것인가, base model에 merge할 것인가?</li><li>Adapter가 많아지면 memory가 어떻게 증가하는가?</li><li>Locale/app/user별 adapter 품질을 어떻게 평가할 것인가?</li><li>OTA update 시 base model과 adapter version compatibility는 어떻게 보장할 것인가?</li></ul>
+<hr>
+<h2 id="9-on-device-ai-trade-offs">9. On-device AI trade-offs</h2>
+<h3 id="one-line-summary-10">One-line summary</h3>
+<p>On-device AI 최적화의 본질은 latency, computation, memory, power, accuracy, privacy 사이의 trade-off를 제품 요구사항에 맞게 선택하는 것이다.</p>
+<h3 id="latency">Latency</h3>
+<p>Latency는 입력을 받은 뒤 결과가 나오기까지 걸리는 시간이다.</p>
+<p>Voice product에서는 평균 latency보다 P95/P99 latency가 중요하다. 사용자는 대부분 빠르다가 가끔 5초 늦는 assistant를 신뢰하지 않는다.</p>
+<p>Trade-off:</p>
+<ul><li>모델을 작게 만들면 latency가 줄 수 있다.</li><li>하지만 너무 단순화하면 accuracy가 떨어질 수 있다.</li><li>Accuracy가 떨어지면 재시도/clarification이 늘어 end-to-end latency는 오히려 증가할 수 있다.</li></ul>
+<h3 id="computation">Computation</h3>
+<p>Computation은 모델 실행에 필요한 연산량이다.</p>
+<p>Trade-off:</p>
+<ul><li>연산량을 줄이면 실시간 처리와 battery/thermal에 유리하다.</li><li>하지만 feature extraction이나 model capacity를 과도하게 줄이면 정보가 손실된다.</li></ul>
+<h3 id="performance-accuracy">Performance / Accuracy</h3>
+<p>Accuracy는 모델이 task를 얼마나 잘 수행하는지다. 하지만 제품에서는 단순 accuracy 하나로 충분하지 않다.</p>
+<p>Voice에서는 다음을 함께 봐야 한다.</p>
+<ul><li>ASR WER = Word Error Rate</li><li>Intent accuracy</li><li>Slot F1 score</li><li>Task success rate</li><li>False accept rate / false reject rate</li><li>Latency percentile</li><li>User correction rate</li><li>Silent failure rate</li></ul>
+<h3 id="강의의-중요한-질문">강의의 중요한 질문</h3>
+<p>“최적점은 어디인가? 현명한 거래는 어떻게 할 수 있는가?”</p>
+<p>이 질문이 핵심이다. 예를 들어 98% 정확도의 모델을 3배 빠르게 만들면서 95% 정확도로 낮출 수 있다면 받아들일 것인가? 답은 service context에 따라 다르다.</p>
+<ul><li>Wake word false accept가 증가한다면 3배 빠른 것은 의미가 없다.</li><li>단순 TV setting command에서 1~2% accuracy 손실이 있더라도 latency가 크게 줄면 가치가 있을 수 있다.</li><li>결제/보안/개인정보 관련 command는 accuracy보다 safety와 confirmation이 중요하다.</li></ul>
+<h3 id="voice-assistant-실무-관점-9">Voice Assistant 실무 관점</h3>
+<ul><li>어떤 metric을 희생하고 어떤 metric을 얻는 trade-off인가?</li><li>이 trade-off가 user-visible UX에서 이득인가?</li><li>정확도 하락이 전체 평균인지, 특정 language/accent/user group에 집중되는지 확인했는가?</li><li>Latency-sensitive service에서 시간을 지불하는 경량화는 피해야 한다.</li><li>On-device와 cloud fallback의 routing rule이 명확한가?</li></ul>
+<hr>
+<h2 id="10-beyond-on-device-inference-on-device-training">10. Beyond On-device Inference: On-device Training</h2>
+<h3 id="one-line-summary-11">One-line summary</h3>
+<p>대부분의 On-device AI는 inference 중심이지만, personalization과 privacy를 위해 일부 training도 device에서 수행하려는 연구와 제품화 흐름이 있다.</p>
+<h3 id="beginner-friendly-explanation-10">Beginner-friendly explanation</h3>
+<p>Inference는 이미 배운 모델이 문제를 푸는 것이다. Training은 모델이 새로 배우는 것이다. 사람으로 비유하면 inference는 시험을 푸는 것이고, training은 공부하는 것이다. 공부는 시간이 오래 걸리고 책상도 필요하고 에너지도 많이 든다. 모델도 마찬가지다.</p>
+<h3 id="왜-training이-더-어려운가">왜 training이 더 어려운가?</h3>
+<p>Training은 forward pass뿐 아니라 backpropagation이 필요하다. 중간 activation을 저장해야 하고, gradient와 optimizer state도 필요하다. 그래서 memory footprint가 inference보다 훨씬 크다.</p>
+<p>강의에서는 training과 inference의 차이를 다음처럼 설명한다.</p>
+<ul><li>Training: forward pass + backward pass + weight parameters + activation 저장.</li><li>Inference: forward pass + weight parameters 중심. Activation은 필요한 연산 후 삭제 가능.</li></ul>
+<h3 id="on-device-training-techniques">On-device training techniques</h3>
+<ul><li><strong>Partial training</strong>: 전체 model이 아니라 일부 parameter만 update.</li><li><strong>Quantized training</strong>: training 자체도 low precision으로 수행.</li><li><strong>Recomputation</strong>: activation을 모두 저장하지 않고 필요할 때 다시 계산해 memory 절약.</li><li><strong>Sparse training</strong>: 일부 connection/parameter만 학습.</li><li><strong>Operation reordering</strong>: compile time에서 memory peak가 낮아지도록 operation 순서를 조정.</li></ul>
+<h3 id="voice-interaction-voice-assistant-relevance-6">Voice Interaction / Voice Assistant relevance</h3>
+<p>On-device training은 다음 기능에 의미가 있다.</p>
+<ul><li>사용자별 발음 adaptation.</li><li>자주 쓰는 command phrase 학습.</li><li>사용자별 contact/app/device nickname 학습.</li><li>Personal TTS voice adaptation.</li><li>Household-specific profile learning.</li></ul>
+<p>하지만 위험도 크다.</p>
+<ul><li>Local data가 biased하면 모델이 이상하게 개인화될 수 있다.</li><li>잘못 학습된 personalization을 되돌릴 reset/forget 기능이 필요하다.</li><li>개인정보와 보안 정책이 매우 중요하다.</li><li>Shared TV에서는 “누구의 데이터로 학습하는가?”가 어려운 문제다.</li></ul>
+<h3 id="voice-assistant-실무-관점-10">Voice Assistant 실무 관점</h3>
+<ul><li>On-device training이 꼭 필요한가, 아니면 local cache/rule/personal dictionary로 충분한가?</li><li>학습 데이터 opt-in/opt-out 정책은 있는가?</li><li>사용자가 학습된 정보를 삭제할 수 있는가?</li><li>잘못 개인화되었을 때 reset과 rollback이 가능한가?</li><li>Shared device에서 사용자 구분과 권한 처리가 가능한가?</li></ul>
+<hr>
+<h2 id="11-beyond-transformer-대체-아키텍처">11. Beyond Transformer: 대체 아키텍처</h2>
+<h3 id="one-line-summary-12">One-line summary</h3>
+<p>Transformer는 강력하지만 GPU, memory, data, time을 많이 요구하므로, On-device를 위해 SLM과 Mamba 같은 대체 architecture 연구가 중요해지고 있다.</p>
+<h3 id="beginner-friendly-explanation-11">Beginner-friendly explanation</h3>
+<p>Transformer는 현재 LLM 성공의 핵심 architecture지만, 모든 device에 넣기에는 무겁다. 그래서 더 작고 빠른 language model, 또는 attention 구조를 대체하는 architecture가 연구되고 있다.</p>
+<h3 id="key-terminology-2">Key terminology</h3>
+<ul><li><strong>LLM = Large Language Model</strong>: 대규모 parameter와 data로 학습된 language model.</li><li><strong>SLM = Small Language Model</strong>: 상대적으로 작은 language model. On-device나 domain-specific deployment 후보.</li><li><strong>Transformer</strong>: self-attention 기반 neural network architecture.</li><li><strong>Mamba</strong>: State Space Model 계열 architecture로, 긴 sequence 처리 효율성을 개선하려는 대체 흐름 중 하나.</li></ul>
+<h3 id="practical-interpretation">Practical interpretation</h3>
+<p>대체 architecture가 연구되고 있지만, 시장과 ecosystem은 여전히 Transformer 중심이다. 따라서 제품에서는 다음 균형이 필요하다.</p>
+<ul><li>단기: Transformer 기반 SLM을 quantization/pruning/distillation하여 deploy.</li><li>중기: NPU/compiler/runtime가 지원하는 efficient architecture 검토.</li><li>장기: device-first architecture와 hardware co-design 가능성 탐색.</li></ul>
+<h3 id="voice-interaction-voice-assistant-relevance-7">Voice Interaction / Voice Assistant relevance</h3>
+<p>Voice Assistant는 full open-domain LLM만 필요한 것이 아니다. 많은 요청은 short command, domain intent, state tracking, policy decision이다. 따라서 SLM 또는 task-specific model이 여전히 중요하다.</p>
+<p>예:</p>
+<ul><li>“HDMI1로 바꿔”는 giant LLM이 필요 없다.</li><li>“어제 보던 드라마 이어서 틀어줘”는 context lookup과 domain policy가 중요하다.</li><li>“이 장면에 나오는 배우 누구야?”는 multimodal + cloud knowledge가 필요할 수 있다.</li></ul>
+<h3 id="voice-assistant-실무-관점-11">Voice Assistant 실무 관점</h3>
+<ul><li>LLM을 넣기 전에 task가 정말 generative reasoning을 요구하는지 확인해야 한다.</li><li>Command domain은 smaller deterministic model + rule/policy가 더 안정적일 수 있다.</li><li>SLM 도입 시 hallucination control과 fallback policy가 필요하다.</li></ul>
+<hr>
+<h2 id="12-voice-assistant-실무-관점의-on-device-ai-의사결정-프레임">12. Voice Assistant 실무 관점의 On-device AI 의사결정 프레임</h2>
+<h3 id="12-1-on-device-후보-판단-기준">12.1 On-device 후보 판단 기준</h3>
+<p>다음 중 2개 이상 해당하면 on-device 후보로 볼 수 있다.</p>
+<ul><li>Latency가 제품 품질을 좌우한다.</li><li>Offline 또는 poor connectivity에서도 동작해야 한다.</li><li>개인정보/민감 정보가 입력에 포함된다.</li><li>Cloud inference cost가 크다.</li><li>동일한 request가 반복적으로 많다.</li><li>Device local context가 중요하다.</li><li>실패 시 cloud fallback이 가능하다.</li></ul>
+<h3 id="12-2-cloud-후보-판단-기준">12.2 Cloud 후보 판단 기준</h3>
+<p>다음에 해당하면 cloud가 현실적일 수 있다.</p>
+<ul><li>큰 world knowledge가 필요하다.</li><li>Long context reasoning이 필요하다.</li><li>Model size가 device memory를 초과한다.</li><li>최신 정보 update가 중요하다.</li><li>Multi-agent/tool calling이 필요하다.</li><li>Device SKU fragmentation이 심하다.</li></ul>
+<h3 id="12-3-hybrid-architecture-예시">12.3 Hybrid architecture 예시</h3>
+<pre><code class="language-text">User speech
+  → On-device VAD / Wake word
+  → On-device quick command classifier
+      ├─ confident local command → execute locally
+      ├─ uncertain / complex query → cloud ASR/NLU/LLM
+      └─ privacy-sensitive mode → local-only or ask user consent
+  → Response generation
+  → On-device or cloud TTS</code></pre>
+<h3 id="12-4-release-checklist">12.4 Release checklist</h3>
+<ul><li>Target SKU별 latency/memory/power 측정.</li><li>Quantized/pruned/distilled model의 regression suite.</li><li>Locale/accent/noise별 quality validation.</li><li>Thermal throttling 상태 검증.</li><li>NPU delegate 지원 여부 확인.</li><li>CPU fallback latency 측정.</li><li>Model versioning, tokenizer/config compatibility 확인.</li><li>OTA update rollback 경로 확인.</li><li>Local log privacy review.</li><li>Cloud fallback routing and failure policy.</li><li>Canary release와 staged rollout 계획.</li></ul>
+<h3 id="12-5-운영-모니터링-지표">12.5 운영 모니터링 지표</h3>
+<p>On-device는 cloud처럼 모든 raw data를 수집하기 어렵다. 따라서 privacy-preserving telemetry가 중요하다.</p>
+<ul><li>Model version별 success/failure count.</li><li>Intent confidence distribution.</li><li>Fallback rate to cloud.</li><li>User correction/retry rate.</li><li>P50/P95/P99 latency.</li><li>Memory OOM/crash rate.</li><li>Thermal/battery impact.</li><li>Locale/SKU별 regression indicator.</li><li>Opt-in 기반 anonymized quality sample.</li></ul>
+<hr>
+<h2 id="13-주요-용어-정리">13. 주요 용어 정리</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Full name</th><th>설명</th></tr></thead><tbody><tr><td>AI</td><td>Artificial Intelligence</td><td>사람이 하던 지능적 판단/생성/인식을 기계가 수행하도록 하는 기술</td></tr><tr><td>DNN</td><td>Deep Neural Network</td><td>여러 layer로 구성된 deep learning model</td></tr><tr><td>CNN</td><td>Convolutional Neural Network</td><td>이미지/음성 feature 추출에 많이 쓰이는 convolution 기반 network</td></tr><tr><td>LLM</td><td>Large Language Model</td><td>대규모 language model</td></tr><tr><td>SLM</td><td>Small Language Model</td><td>상대적으로 작은 language model, on-device 후보</td></tr><tr><td>ASR</td><td>Automatic Speech Recognition</td><td>음성을 텍스트로 변환</td></tr><tr><td>NLU</td><td>Natural Language Understanding</td><td>문장의 intent, slot, meaning을 이해</td></tr><tr><td>NLG</td><td>Natural Language Generation</td><td>자연어 응답 생성</td></tr><tr><td>TTS</td><td>Text-to-Speech</td><td>텍스트를 음성으로 합성</td></tr><tr><td>VAD</td><td>Voice Activity Detection</td><td>음성이 있는 구간을 감지</td></tr><tr><td>NPU</td><td>Neural Processing Unit</td><td>AI 연산 가속 전용 processor</td></tr><tr><td>GPU</td><td>Graphics Processing Unit</td><td>병렬 연산에 강한 processor</td></tr><tr><td>TPU</td><td>Tensor Processing Unit</td><td>tensor 연산 가속 processor</td></tr><tr><td>Quantization</td><td>-</td><td>숫자 precision을 낮춰 모델을 작고 빠르게 만드는 방법</td></tr><tr><td>PTQ</td><td>Post-Training Quantization</td><td>학습 후 quantization 적용</td></tr><tr><td>QAT</td><td>Quantization-Aware Training</td><td>학습 중 quantization 영향을 반영</td></tr><tr><td>AWQ</td><td>Activation-Aware Quantization</td><td>activation 통계 기반 weight quantization 최적화</td></tr><tr><td>Pruning</td><td>-</td><td>불필요한 parameter/structure 제거</td></tr><tr><td>Sparsity</td><td>-</td><td>weight 중 0이 많은 정도</td></tr><tr><td>KD</td><td>Knowledge Distillation</td><td>Teacher model 지식을 Student model에 전달</td></tr><tr><td>NAS</td><td>Neural Architecture Search</td><td>최적 model architecture 자동 탐색</td></tr><tr><td>PEFT</td><td>Parameter-Efficient Fine-Tuning</td><td>적은 parameter만 학습하는 fine-tuning 방식</td></tr><tr><td>LoRA</td><td>Low-Rank Adaptation</td><td>low-rank adapter만 학습하는 PEFT 방식</td></tr><tr><td>Latency</td><td>-</td><td>입력부터 결과까지 걸리는 시간</td></tr><tr><td>Throughput</td><td>-</td><td>단위 시간당 처리량</td></tr><tr><td>Memory footprint</td><td>-</td><td>실행에 필요한 memory 사용량</td></tr><tr><td>Calibration</td><td>-</td><td>quantization scale/zero point 등을 정하기 위한 대표 data 기반 조정</td></tr><tr><td>Canary release</td><td>-</td><td>일부 사용자/SKU에 먼저 배포해 위험을 줄이는 release 방식</td></tr><tr><td>Rollback</td><td>-</td><td>문제 발생 시 이전 model/software version으로 되돌리는 절차</td></tr></tbody></table></div>
+<hr>
+<h2 id="14-강의-내용에서-특히-시험-토론용으로-잡아야-할-질문">14. 강의 내용에서 특히 시험/토론용으로 잡아야 할 질문</h2>
+<h3 id="질문-1">질문 1</h3>
+<p>왜 On-device AI가 privacy와 latency 측면에서 유리한가?</p>
+<p>핵심 답:</p>
+<ul><li>데이터가 device 밖으로 나가지 않거나 덜 나간다.</li><li>Network round-trip을 줄여 응답 지연이 줄어든다.</li><li>단, device compromise, local logging, model update 정책까지 고려해야 privacy가 완성된다.</li></ul>
+<h3 id="질문-2">질문 2</h3>
+<p>Quantization과 Pruning의 차이는 무엇인가?</p>
+<p>핵심 답:</p>
+<ul><li>Quantization은 숫자 표현 precision을 줄인다.</li><li>Pruning은 parameter나 구조 자체를 제거한다.</li><li>Quantization은 memory bandwidth와 int 연산 효율에 강하고, pruning은 구조가 hardware-friendly할 때 실제 speedup이 난다.</li></ul>
+<h3 id="질문-3">질문 3</h3>
+<p>PTQ와 QAT의 차이는 무엇인가?</p>
+<p>핵심 답:</p>
+<ul><li>PTQ는 학습 후 quantization을 적용한다. 빠르지만 accuracy 손실 가능성이 크다.</li><li>QAT는 학습 중 quantization effect를 반영한다. 비용은 크지만 low-bit에서 품질 유지가 좋다.</li></ul>
+<h3 id="질문-4">질문 4</h3>
+<p>Structured pruning과 unstructured pruning 중 제품에서 더 조심해야 할 것은?</p>
+<p>핵심 답:</p>
+<ul><li>Unstructured pruning은 parameter는 많이 줄일 수 있지만 hardware가 sparse operation을 잘 지원하지 않으면 실제 latency 개선이 제한적이다.</li><li>Structured pruning은 실제 speedup이 나기 쉽지만 accuracy 손실이 클 수 있다.</li></ul>
+<h3 id="질문-5">질문 5</h3>
+<p>Knowledge Distillation이 왜 작은 모델의 성능 회복에 도움이 되는가?</p>
+<p>핵심 답:</p>
+<ul><li>Hard label에는 정답만 있지만, soft label에는 class 간 유사도와 teacher의 판단 분포가 담긴다.</li><li>Student는 정답뿐 아니라 teacher의 판단 구조를 배운다.</li></ul>
+<h3 id="질문-6">질문 6</h3>
+<p>Voice Assistant에서 On-device와 cloud를 어떻게 나눠야 하는가?</p>
+<p>핵심 답:</p>
+<ul><li>Fast, frequent, privacy-sensitive, offline-required task는 on-device.</li><li>Knowledge-heavy, long-context, generative reasoning, latest information task는 cloud.</li><li>대부분은 hybrid routing과 fallback이 현실적이다.</li></ul>
+<hr>
+<h2 id="15-deep-dive-links">15. Deep-dive links</h2>
+<ul><li>TensorFlow Lite model optimization: <a href="https://www.tensorflow.org/lite/performance/model_optimization" target="_blank" rel="noopener noreferrer">https://www.tensorflow.org/lite/performance/model_optimization</a></li><li>TensorFlow Model Optimization Toolkit: <a href="https://www.tensorflow.org/model_optimization" target="_blank" rel="noopener noreferrer">https://www.tensorflow.org/model_optimization</a></li><li>ONNX Runtime quantization: <a href="https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html" target="_blank" rel="noopener noreferrer">https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html</a></li><li>PyTorch pruning tutorial: <a href="https://pytorch.org/tutorials/intermediate/pruning_tutorial.html" target="_blank" rel="noopener noreferrer">https://pytorch.org/tutorials/intermediate/pruning_tutorial.html</a></li><li>Distilling the Knowledge in a Neural Network: <a href="https://arxiv.org/abs/1503.02531" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/1503.02531</a></li><li>DistilBERT: <a href="https://arxiv.org/abs/1910.01108" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/1910.01108</a></li><li>AWQ: Activation-aware Weight Quantization: <a href="https://arxiv.org/abs/2306.00978" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2306.00978</a></li><li>LoRA: Low-Rank Adaptation of Large Language Models: <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2106.09685</a></li><li>The Lottery Ticket Hypothesis: <a href="https://arxiv.org/abs/1803.03635" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/1803.03635</a></li><li>BitNet / 1-bit LLM 흐름: <a href="https://arxiv.org/abs/2310.11453" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2310.11453</a></li><li>Mamba: Linear-Time Sequence Modeling with Selective State Spaces: <a href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2312.00752</a></li></ul>
+<hr>
+<h2 id="16-오늘-강의에서-가져가야-할-최종-메시지">16. 오늘 강의에서 가져가야 할 최종 메시지</h2>
+<p>On-device AI는 모델을 작게 만드는 기술 수업처럼 보이지만, 실제로는 <strong>AI system architecture와 product deployment 수업</strong>이다. Quantization, Pruning, Knowledge Distillation은 도구일 뿐이고, 제품 리더가 결정해야 할 핵심은 다음이다.</p>
+<ol><li>어떤 task를 device에 둘 것인가?</li><li>어떤 task는 cloud에 남길 것인가?</li><li>어떤 metric을 얻기 위해 어떤 metric을 희생할 것인가?</li><li>그 trade-off가 실제 user experience에 이득인가?</li><li>실패했을 때 fallback, rollback, monitoring이 가능한가?</li></ol>
+<p>Voice Assistant 실무 관점에서는 “이 모델이 정확한가?”보다 “이 모델이 실제 TV/phone/device 환경에서 빠르고 안전하게, privacy를 지키며, rollback 가능하게 운영되는가?”를 물어야 한다.</p>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day04-aifoundation-03-aifoundation-02-practice-analysis-1ey42x/index.html">Previous<br><strong>AIFoundation-02 실습 분석 — CNN, RNN, Transformer Attention, Transformer Inference</strong></a><a class="nav-link" href="../day05-aifoundation-02-ai-specialist-day3-on-device-ai-teachable-notes-1agme2/index.html">Next<br><strong>02-AI_Specialist_Day3_On_Device_AI_Teachable_Notes</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

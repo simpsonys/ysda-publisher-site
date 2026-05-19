@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7-AI-품질-기능적응성 강의 분석 - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY02-AIEngineering/07-ai_quality_functional_adaptability_analysis.md</p>
+    <h1>7-AI-품질-기능적응성 강의 분석</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:28:20 UTC</span>
+      <span>15 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day02-aiengineering.html">Day 2 — AI Engineering</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-한-줄-요약">1. 한 줄 요약</a></li><li class="toc-item toc-l2"><a href="#2-기능-적응성의-핵심-개념">2. 기능 적응성의 핵심 개념</a></li><li class="toc-item toc-l2"><a href="#3-기능-정확성-강건성-기능-적응성의-차이">3. 기능 정확성, 강건성, 기능 적응성의 차이</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#초보자용-비유">초보자용 비유</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-운영-도메인-operational-domain-의-3요소">4. 운영 도메인(Operational Domain)의 3요소</a></li><li class="toc-item toc-l2"><a href="#4-1-물리적-환경-the-stage">4.1 물리적 환경(The Stage)</a></li><li class="toc-item toc-l2"><a href="#4-2-물리적-대상-the-actor">4.2 물리적 대상(The Actor)</a></li><li class="toc-item toc-l2"><a href="#4-3-사회적-제약-the-script">4.3 사회적 제약(The Script)</a></li><li class="toc-item toc-l2"><a href="#5-적응-원인에-따른-기능-적응성-유형">5. 적응 원인에 따른 기능 적응성 유형</a></li><li class="toc-item toc-l2"><a href="#5-1-요소-확장-expansion">5.1 요소 확장(Expansion)</a></li><li class="toc-item toc-l2"><a href="#5-2-요소-변경-change-renewal">5.2 요소 변경(Change/Renewal)</a></li><li class="toc-item toc-l2"><a href="#6-적응-방식에-따른-기능-적응성-유형">6. 적응 방식에 따른 기능 적응성 유형</a></li><li class="toc-item toc-l2"><a href="#6-1-확정적-적응성-deterministic-adaptability">6.1 확정적 적응성(Deterministic Adaptability)</a></li><li class="toc-item toc-l2"><a href="#6-2-진화적-적응성-evolutionary-adaptability">6.2 진화적 적응성(Evolutionary Adaptability)</a></li><li class="toc-item toc-l2"><a href="#7-기능-적응성-평가-관점">7. 기능 적응성 평가 관점</a></li><li class="toc-item toc-l2"><a href="#8-적응-과정-평가-지표">8. 적응 과정 평가 지표</a></li><li class="toc-item toc-l2"><a href="#8-1-adaptation-need-recall">8.1 Adaptation Need Recall</a></li><li class="toc-item toc-l2"><a href="#8-2-adaptation-need-precision">8.2 Adaptation Need Precision</a></li><li class="toc-item toc-l2"><a href="#8-3-adaptation-success-rate">8.3 Adaptation Success Rate</a></li><li class="toc-item toc-l2"><a href="#8-4-adaptation-latency">8.4 Adaptation Latency</a></li><li class="toc-item toc-l2"><a href="#8-5-adaptation-resource-overhead">8.5 Adaptation Resource Overhead</a></li><li class="toc-item toc-l2"><a href="#9-적응-후-평가-지표">9. 적응 후 평가 지표</a></li><li class="toc-item toc-l2"><a href="#9-1-post-adaptation-quality-attainment">9.1 Post-adaptation Quality Attainment</a></li><li class="toc-item toc-l2"><a href="#9-2-quality-recovery-rate">9.2 Quality Recovery Rate</a></li><li class="toc-item toc-l2"><a href="#9-3-time-to-stabilization">9.3 Time to Stabilization</a></li><li class="toc-item toc-l2"><a href="#9-4-stability-index">9.4 Stability Index</a></li><li class="toc-item toc-l2"><a href="#10-qa-시나리오-구조">10. QA 시나리오 구조</a></li><li class="toc-item toc-l2"><a href="#11-voice-interaction-예시-qa-시나리오-1-거실-소음-증가에-따른-asr-적응">11. Voice Interaction 예시 QA 시나리오 1: 거실 소음 증가에 따른 ASR 적응</a></li><li class="toc-item toc-l2"><a href="#12-voice-interaction-예시-qa-시나리오-2-신규-앱-서비스-command-추가">12. Voice Interaction 예시 QA 시나리오 2: 신규 앱/서비스 command 추가</a></li><li class="toc-item toc-l2"><a href="#13-voice-interaction-예시-qa-시나리오-3-privacy-policy-변경에-따른-logging-적응">13. Voice Interaction 예시 QA 시나리오 3: Privacy policy 변경에 따른 logging 적응</a></li><li class="toc-item toc-l2"><a href="#14-voice-assistant-실무-관점에서-봐야-할-포인트">14. Voice Assistant 실무 관점에서 봐야 할 포인트</a></li><li class="toc-item toc-l2"><a href="#14-1-기능-적응성은-모델-단독-문제가-아니다">14.1 기능 적응성은 모델 단독 문제가 아니다</a></li><li class="toc-item toc-l2"><a href="#14-2-변화-감지-와-변화-대응-은-다른-기능이다">14.2 “변화 감지”와 “변화 대응”은 다른 기능이다</a></li><li class="toc-item toc-l2"><a href="#14-3-deterministic과-evolutionary를-구분해서-release-gate를-달리해야-한다">14.3 Deterministic과 Evolutionary를 구분해서 release gate를 달리해야 한다</a></li><li class="toc-item toc-l2"><a href="#14-4-기능-적응성은-latency-budget과-충돌한다">14.4 기능 적응성은 latency budget과 충돌한다</a></li><li class="toc-item toc-l2"><a href="#14-5-기능-적응성은-monitoring-없이는-운영-불가능하다">14.5 기능 적응성은 monitoring 없이는 운영 불가능하다</a></li><li class="toc-item toc-l2"><a href="#15-기능-적응성-요구사항-작성-요령">15. 기능 적응성 요구사항 작성 요령</a></li><li class="toc-item toc-l2"><a href="#16-강의자료의-자율주행-예시를-voice-interaction으로-바꿔-이해하기">16. 강의자료의 자율주행 예시를 Voice Interaction으로 바꿔 이해하기</a></li><li class="toc-item toc-l2"><a href="#17-시험-과제-답안에-쓸-수-있는-요약-문장">17. 시험/과제 답안에 쓸 수 있는 요약 문장</a></li><li class="toc-item toc-l2"><a href="#18-실무-적용-체크리스트">18. 실무 적용 체크리스트</a></li><li class="toc-item toc-l2"><a href="#19-deep-dive-링크">19. Deep Dive 링크</a></li><li class="toc-item toc-l2"><a href="#20-최종-정리">20. 최종 정리</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h1 id="7-ai-품질-기능적응성-강의-분석">7-AI-품질-기능적응성 강의 분석</h1>
+<h2 id="1-한-줄-요약">1. 한 줄 요약</h2>
+<p>기능 적응성(Functional Adaptability)은 AI 시스템이 배포 후 운영 환경이 바뀌었을 때, 그 변화를 인식하고 스스로 판단·조정하여 목표 품질을 계속 유지하는 능력이다.</p>
+<p>쉽게 말하면, <strong>처음 배운 상황에서만 잘하는 AI가 아니라, 현장 조건이 바뀌어도 망가지지 않고 자기 동작 방식을 바꾸는 AI 품질 속성</strong>이다.</p>
+<hr>
+<h2 id="2-기능-적응성의-핵심-개념">2. 기능 적응성의 핵심 개념</h2>
+<p>강의자료는 ISO/IEC 25059 관점에서 기능 적응성을 다음처럼 설명한다.</p>
+<blockquote><p>AI System이 배포된 운영 환경의 변화에 대응하여 스스로 적응하는 능력</p></blockquote>
+<p>여기서 중요한 점은 “정확하게 동작한다”와 “나쁜 조건에서도 버틴다”를 넘어서, <strong>운영 도메인 자체가 바뀌었을 때 시스템이 자기 판단·제어 로직을 바꿀 수 있느냐</strong>를 본다는 것이다.</p>
+<p>예를 들어 자율주행차가 도심 도로에서만 학습·검증되었다면, 비포장도로·고속도로·산악도로에 들어갔을 때 기존 인식/판단/제어 로직이 그대로 통하지 않을 수 있다. 기능 적응성은 이때 다음을 요구한다.</p>
+<ol><li>바뀐 환경을 감지한다.</li><li>이 변화가 적응이 필요한 변화인지 판단한다.</li><li>적절한 모드, 정책, 파라미터, 모델, fallback을 선택한다.</li><li>적응 후에도 품질·안정성을 유지한다.</li></ol>
+<hr>
+<h2 id="3-기능-정확성-강건성-기능-적응성의-차이">3. 기능 정확성, 강건성, 기능 적응성의 차이</h2>
+<p>강의자료의 핵심 비교는 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>기능 정확성</th><th>강건성</th><th>기능 적응성</th></tr></thead><tbody><tr><td>핵심 질문</td><td>정상 조건에서 맞게 동작하는가?</td><td>비정상/악조건에서도 품질을 유지하는가?</td><td>운영 도메인이 바뀌면 스스로 바뀔 수 있는가?</td></tr><tr><td>데이터 성격</td><td>In-distribution 중심</td><td>Out-of-distribution, noisy, biased, adversarial 조건</td><td>New domain, new actor, new rule</td></tr><tr><td>시스템 기대</td><td>정확한 출력</td><td>품질 저하 최소화</td><td>판단/정책/모드/모델 조정</td></tr><tr><td>예</td><td>맑은 날 도심에서 차량 분류</td><td>비·눈·야간에도 차량 분류 유지</td><td>도심 → 고속도로/비포장도로 진입 시 주행 전략 변경</td></tr></tbody></table></div>
+<h3 id="초보자용-비유">초보자용 비유</h3>
+<ul><li><strong>기능 정확성</strong>: 시험 범위 안에서 문제를 잘 푸는 학생</li><li><strong>강건성</strong>: 시험지가 조금 더럽거나 글씨가 흐려도 문제를 푸는 학생</li><li><strong>기능 적응성</strong>: 시험 과목 자체가 바뀌었을 때 공부 방법과 풀이 전략을 바꾸는 학생</li></ul>
+<p>기능 적응성은 단순히 “더 튼튼한 모델”이 아니다. <strong>시스템의 운영 규칙과 판단 방식이 바뀌는 문제</strong>다.</p>
+<hr>
+<h2 id="4-운영-도메인-operational-domain-의-3요소">4. 운영 도메인(Operational Domain)의 3요소</h2>
+<p>강의자료는 운영 도메인을 단순한 데이터 분포가 아니라 다음 3개 요소가 결합된 세계로 설명한다.</p>
+<h2 id="4-1-물리적-환경-the-stage">4.1 물리적 환경(The Stage)</h2>
+<p>시스템이 작동하는 물리적 배경이다.</p>
+<p>예:</p>
+<ul><li>지형</li><li>날씨</li><li>조명</li><li>소음</li><li>네트워크 품질</li><li>공간 구조</li></ul>
+<p>Voice Interaction 시스템에서는 다음이 해당된다.</p>
+<ul><li>거실, 주방, 차량, 회의실, 야외</li><li>TV 스피커 소음</li><li>가족 다중 발화</li><li>마이크 거리</li><li>네트워크 지연</li><li>국가/언어별 음향 환경</li></ul>
+<h2 id="4-2-물리적-대상-the-actor">4.2 물리적 대상(The Actor)</h2>
+<p>시스템이 직접 인식하거나 상호작용해야 하는 대상이다.</p>
+<p>자율주행에서는 차량, 보행자, 킥보드, 드론 등이 대상이다.</p>
+<p>Voice Interaction에서는 다음이 대상이다.</p>
+<ul><li>사용자 발화</li><li>화자 특성</li><li>억양</li><li>방언</li><li>어린이/고령자 음성</li><li>TV 화면의 UI element</li><li>IoT device</li><li>앱/콘텐츠 entity</li><li>multimodal input</li></ul>
+<h2 id="4-3-사회적-제약-the-script">4.3 사회적 제약(The Script)</h2>
+<p>시스템이 따라야 하는 규칙, 정책, 문화적 맥락, 법적 제약이다.</p>
+<p>Voice Interaction에서는 다음이 해당된다.</p>
+<ul><li>개인정보 보호 정책</li><li>국가별 privacy regulation</li><li>미성년자 보호 정책</li><li>콘텐츠 등급 제한</li><li>음성 명령 허용 범위</li><li>지역별 언어/예절/금칙어</li><li>서비스 정책 변경</li><li>제휴 앱별 command policy</li></ul>
+<p>중요한 점은 기능 적응성이 “센서 입력 변화”만 다루는 것이 아니라, <strong>사회적 규칙 변화까지 포함한다</strong>는 것이다. 예를 들어 특정 국가에서 음성 녹음 정책이 바뀌거나, TV voice assistant가 특정 앱 제어 권한을 잃으면, 시스템은 응답·라우팅·fallback 정책을 바꿔야 한다.</p>
+<hr>
+<h2 id="5-적응-원인에-따른-기능-적응성-유형">5. 적응 원인에 따른 기능 적응성 유형</h2>
+<p>강의자료는 적응 원인을 크게 두 가지로 나눈다.</p>
+<h2 id="5-1-요소-확장-expansion">5.1 요소 확장(Expansion)</h2>
+<p>기존 도메인의 틀은 유지되지만, 새로운 환경·대상·규칙이 추가되는 경우다.</p>
+<p>예:</p>
+<ul><li>도심 주행 모델이 고속도로를 추가 지원</li><li>기존 차량/보행자 외에 킥보드·드론을 새롭게 인식</li><li>기존 교통 규칙에 신규 안전 규칙 추가</li></ul>
+<p>Voice Interaction 예:</p>
+<ul><li>한국어/영어만 지원하던 Voice Assistant가 베트남어를 추가 지원</li><li>TV 음성 명령에 신규 앱 제어 command 추가</li><li>기존 성인 사용자 중심 시스템에 어린이 음성 프로파일 추가</li><li>기존 TV control intent에 SmartThings device control intent 추가</li><li>기존 NLU = Natural Language Understanding intent set에 신규 domain 추가</li></ul>
+<p>요소 확장은 “추가”의 성격이 강하다. 기존 로직을 완전히 폐기하지 않고 coverage를 넓힌다.</p>
+<h2 id="5-2-요소-변경-change-renewal">5.2 요소 변경(Change/Renewal)</h2>
+<p>운영 도메인의 핵심 구성 요소가 바뀌어 기존 판단이 더 이상 맞지 않는 경우다.</p>
+<p>예:</p>
+<ul><li>기존 도로 구조가 완전히 바뀜</li><li>차량 형태나 센서 체계가 바뀜</li><li>법규나 정책이 바뀌어 기존 행동이 오답이 됨</li></ul>
+<p>Voice Interaction 예:</p>
+<ul><li>기존 rule-based NLU에서 LLM = Large Language Model 기반 intent reasoning으로 전환</li><li>기존 cloud ASR = Automatic Speech Recognition에서 on-device ASR로 전환</li><li>특정 국가에서 음성 데이터 저장 정책이 바뀌어 logging strategy를 변경</li><li>TV UI가 대개편되어 기존 command-to-screen mapping이 깨짐</li><li>앱 제휴 정책 변경으로 기존 command가 더 이상 허용되지 않음</li></ul>
+<p>요소 변경은 “기존 지식이 틀릴 수 있음”이 핵심이다. 따라서 regression risk가 크고, 단순 데이터 추가보다 검증 부담이 높다.</p>
+<hr>
+<h2 id="6-적응-방식에-따른-기능-적응성-유형">6. 적응 방식에 따른 기능 적응성 유형</h2>
+<p>강의자료는 적응 방식을 <strong>확정적 적응성(Deterministic)</strong>과 <strong>진화적 적응성(Evolutionary)</strong>으로 구분한다.</p>
+<h2 id="6-1-확정적-적응성-deterministic-adaptability">6.1 확정적 적응성(Deterministic Adaptability)</h2>
+<p>사전에 정의된 조건과 규칙에 따라 정해진 모드나 파라미터로 전환하는 방식이다.</p>
+<p>예:</p>
+<ul><li>비가 오면 rain mode</li><li>야간이면 low-light mode</li><li>고속도로 진입 시 highway driving policy</li><li>특정 국가 code면 해당 privacy policy 적용</li></ul>
+<p>Voice Interaction 예:</p>
+<ul><li>TV 소음이 크면 ASR noise suppression profile 전환</li><li>사용 언어가 한국어면 ko-KR ASR/NLU pipeline 사용</li><li>어린이 계정이면 restricted response policy 사용</li><li>네트워크 불안정 시 on-device fallback command만 허용</li><li>wake word confidence가 낮으면 confirmation prompt 수행</li></ul>
+<p>장점:</p>
+<ul><li>예측 가능하다.</li><li>QA = Quality Assurance 시나리오 작성이 쉽다.</li><li>안전성과 compliance 확보가 쉽다.</li><li>rollback이 상대적으로 쉽다.</li></ul>
+<p>단점:</p>
+<ul><li>사전에 정의하지 않은 상황에는 약하다.</li><li>coverage가 늘수록 rule explosion이 발생한다.</li><li>복잡한 자연어/상황 변화에는 딱딱하다.</li></ul>
+<h2 id="6-2-진화적-적응성-evolutionary-adaptability">6.2 진화적 적응성(Evolutionary Adaptability)</h2>
+<p>시스템이 운영 중 수집한 데이터나 피드백을 바탕으로 인식·판단·정책을 지속적으로 개선하는 방식이다.</p>
+<p>예:</p>
+<ul><li>새로운 도로 유형에 맞춰 perception model fine-tuning</li><li>사용자 행동 데이터를 바탕으로 추천 정책 개선</li><li>domain drift를 감지하고 모델 재학습</li><li>personalization을 통해 사용자의 명령 패턴 학습</li></ul>
+<p>Voice Interaction 예:</p>
+<ul><li>특정 사용자의 발음·억양에 ASR personalization</li><li>자주 쓰는 TV command를 개인화 ranking</li><li>사용자별 shortcut phrase 학습</li><li>실패한 NLU intent를 분석해 prompt/template 개선</li><li>RAG = Retrieval-Augmented Generation knowledge base를 업데이트하여 최신 기기/앱 정보를 반영</li><li>LLM response policy를 evaluation feedback 기반으로 개선</li></ul>
+<p>장점:</p>
+<ul><li>미리 정의하지 못한 변화에 대응 가능하다.</li><li>장기적으로 사용자 경험을 개선할 수 있다.</li><li>데이터가 쌓일수록 domain-specific 성능이 올라갈 수 있다.</li></ul>
+<p>단점:</p>
+<ul><li>예측 가능성이 낮다.</li><li>privacy/security risk가 크다.</li><li>online learning이나 personalization이 잘못되면 품질이 악화될 수 있다.</li><li>테스트와 책임 소재가 복잡해진다.</li><li>“누가 언제 어떤 데이터로 시스템을 바꿨는가”를 추적해야 한다.</li></ul>
+<p>현실 제품에서는 보통 둘을 섞는다. 안전·정책·권한·fallback은 Deterministic하게 두고, ASR/NLU ranking/personalization/recommendation 일부는 Evolutionary하게 운영하는 식이다.</p>
+<hr>
+<h2 id="7-기능-적응성-평가-관점">7. 기능 적응성 평가 관점</h2>
+<p>강의자료는 기능 적응성 평가를 크게 두 단계로 나눈다.</p>
+<ol><li>적응 과정 평가(Adaptation Process Testing)</li><li>적응 후 평가(Post-adaptation Testing)</li></ol>
+<p>이 구분이 중요하다. 적응성은 결과만 보는 것이 아니라, <strong>변화를 감지하고 적응을 완료하는 과정 자체가 품질 대상</strong>이다.</p>
+<hr>
+<h2 id="8-적응-과정-평가-지표">8. 적응 과정 평가 지표</h2>
+<h2 id="8-1-adaptation-need-recall">8.1 Adaptation Need Recall</h2>
+<p>실제로 적응이 필요한 상황 중 시스템이 적응 필요 상황으로 식별한 비율이다.</p>
+<p>쉽게 말하면, <strong>바뀐 상황을 놓치지 않는 능력</strong>이다.</p>
+<p>Voice Interaction 예:</p>
+<ul><li>사용자가 TV 소음이 큰 환경에서 명령했는데, 시스템이 noise condition을 감지하고 ASR profile을 바꿨는가?</li><li>사용자가 기존 intent set에 없는 신규 앱 명령을 했을 때, 시스템이 “기존 NLU로 처리하면 안 되는 상황”임을 감지했는가?</li><li>네트워크 장애 시 cloud-only path를 계속 시도하지 않고 on-device fallback으로 전환했는가?</li></ul>
+<p>Recall이 낮으면 문제:</p>
+<ul><li>변화가 발생했는데도 기존 방식으로 처리한다.</li><li>사용자는 “왜 갑자기 못 알아듣지?”라고 느낀다.</li><li>장애가 조용히 누적된다.</li></ul>
+<h2 id="8-2-adaptation-need-precision">8.2 Adaptation Need Precision</h2>
+<p>시스템이 적응이 필요하다고 판단한 경우 중 실제로 적응이 필요했던 비율이다.</p>
+<p>쉽게 말하면, <strong>괜히 적응하지 않는 능력</strong>이다.</p>
+<p>Voice Interaction 예:</p>
+<ul><li>일시적 잡음 한 번 때문에 계속 noisy mode로 고정되지 않는가?</li><li>한 번의 NLU 실패를 신규 domain 등장으로 과잉 판단하지 않는가?</li><li>사용자가 농담으로 말한 문장을 정책 변경 상황으로 오판하지 않는가?</li></ul>
+<p>Precision이 낮으면 문제:</p>
+<ul><li>unnecessary fallback이 늘어난다.</li><li>latency가 증가한다.</li><li>사용자 경험이 불안정해진다.</li><li>시스템이 자주 모드를 바꿔 신뢰를 잃는다.</li></ul>
+<h2 id="8-3-adaptation-success-rate">8.3 Adaptation Success Rate</h2>
+<p>실제 적응이 필요한 상황에서 적응 필요 식별, 적응 방식 결정, 적응 동작 수행이 모두 정해진 제약 안에서 성공적으로 완료된 비율이다.</p>
+<p>Voice Interaction 예:</p>
+<ul><li>noisy room 감지 → noise suppression profile 적용 → ASR confidence 회복</li><li>network error 감지 → on-device command fallback → TV volume control 성공</li><li>신규 policy 수신 → command blocklist/allowlist 반영 → 잘못된 앱 제어 방지</li></ul>
+<p>이 지표는 단일 모델 metric이 아니라 system-level metric이다.</p>
+<h2 id="8-4-adaptation-latency">8.4 Adaptation Latency</h2>
+<p>변화 발생부터 적응 기능 수행 완료까지 걸린 시간이다.</p>
+<p>Voice Interaction에서는 매우 중요하다. 음성 UX는 사용자가 기다려주는 시간이 짧기 때문이다.</p>
+<p>예:</p>
+<ul><li>wake word 이후 ASR profile 전환이 300ms 안에 가능한가?</li><li>network fallback 전환이 1초 안에 가능한가?</li><li>LLM route fallback이 전체 turn latency를 2~3초 이상 늘리지 않는가?</li></ul>
+<p>Latency가 길면 기능적으로는 맞아도 UX는 실패한다.</p>
+<h2 id="8-5-adaptation-resource-overhead">8.5 Adaptation Resource Overhead</h2>
+<p>적응 기능을 수행하면서 추가로 사용한 계산 자원, 메모리, 배터리, 네트워크, 비용이다.</p>
+<p>Voice Interaction 예:</p>
+<ul><li>on-device ASR model을 추가 로딩하면서 memory pressure 발생</li><li>LLM fallback을 cloud로 호출하면서 inference cost 증가</li><li>continuous listening personalization이 배터리 소모를 증가</li><li>TV SoC에서 NPU/GPU 사용이 UI rendering과 충돌</li></ul>
+<p>Voice Assistant 실무 관점에서는 이 지표를 반드시 봐야 한다. “적응은 됐지만 TV가 버벅인다”면 제품 품질은 실패다.</p>
+<hr>
+<h2 id="9-적응-후-평가-지표">9. 적응 후 평가 지표</h2>
+<h2 id="9-1-post-adaptation-quality-attainment">9.1 Post-adaptation Quality Attainment</h2>
+<p>적응 후 기능 정확성, 강건성, 안전성, 수행 효율성이 요구 수준을 만족하는 정도다.</p>
+<p>Voice Interaction 예:</p>
+<ul><li>noisy mode 적용 후 ASR WER = Word Error Rate가 목표 이하인지</li><li>신규 intent 추가 후 intent accuracy가 목표 이상인지</li><li>policy update 후 금지 command가 제대로 차단되는지</li><li>LLM response가 hallucination 없이 정책에 맞게 생성되는지</li></ul>
+<h2 id="9-2-quality-recovery-rate">9.2 Quality Recovery Rate</h2>
+<p>적응하지 않았을 때와 비교해 목표 품질 수준까지 얼마나 회복되었는지를 나타낸다.</p>
+<p>예:</p>
+<ul><li>네트워크 장애 시 cloud ASR only에서는 성공률 20%</li><li>on-device fallback 후 성공률 75%</li><li>그러면 적응이 품질을 얼마나 회복했는지 측정할 수 있다.</li></ul>
+<p>이 지표는 “적응 기능이 실제로 도움이 되었는가?”를 보는 데 중요하다.</p>
+<h2 id="9-3-time-to-stabilization">9.3 Time to Stabilization</h2>
+<p>적응 후 품질이 목표 허용 범위 안에서 안정적으로 유지되기까지 걸린 시간이다.</p>
+<p>Voice Interaction 예:</p>
+<ul><li>noisy mode 전환 후 ASR confidence가 안정되는 데 걸린 시간</li><li>LLM route 변경 후 response latency가 안정되는 시간</li><li>신규 NLU model rollout 후 failure rate가 정상 범위로 돌아오는 시간</li></ul>
+<h2 id="9-4-stability-index">9.4 Stability Index</h2>
+<p>적응 후 일정 기간 동안 품질 지표가 진동 없이 유지되는 정도다.</p>
+<p>Voice Interaction 예:</p>
+<ul><li>on-device/cloud route가 매 turn마다 왔다 갔다 하지 않는가?</li><li>NLU intent가 같은 발화에서 계속 다르게 나오지 않는가?</li><li>dialogue state가 반복적으로 reset되지 않는가?</li><li>TTS = Text-to-Speech voice/persona가 상황마다 불안정하게 바뀌지 않는가?</li></ul>
+<p>기능 적응성에서 안정성은 매우 중요하다. “적응했다가 다시 망가지고, 또 적응하고”가 반복되면 사용자는 시스템을 신뢰하지 않는다.</p>
+<hr>
+<h2 id="10-qa-시나리오-구조">10. QA 시나리오 구조</h2>
+<p>강의자료는 기능 적응성 QA 시나리오를 다음 항목으로 구성한다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>의미</th></tr></thead><tbody><tr><td>Source</td><td>변화를 유발하거나 감지하는 입력원</td></tr><tr><td>Stimulus</td><td>시스템에 가해진 변화/자극</td></tr><tr><td>Artifact</td><td>평가 대상 시스템 또는 모듈</td></tr><tr><td>Environment</td><td>테스트가 수행되는 조건</td></tr><tr><td>Response</td><td>기대되는 시스템 반응</td></tr><tr><td>Measure</td><td>평가 지표</td></tr></tbody></table></div>
+<p>이 구조는 Voice Interaction 제품에도 그대로 적용할 수 있다.</p>
+<hr>
+<h2 id="11-voice-interaction-예시-qa-시나리오-1-거실-소음-증가에-따른-asr-적응">11. Voice Interaction 예시 QA 시나리오 1: 거실 소음 증가에 따른 ASR 적응</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>Source</td><td>마이크 입력, TV audio output, acoustic scene detector</td></tr><tr><td>Stimulus</td><td>TV 볼륨 증가, 가족 대화, 청소기 소음으로 SNR = Signal-to-Noise Ratio 급락</td></tr><tr><td>Artifact</td><td>ASR pipeline, noise suppression module, wake word detector</td></tr><tr><td>Environment</td><td>거실, TV 재생 중, far-field microphone, network 정상</td></tr><tr><td>Response</td><td>소음 증가를 감지하고 noise suppression profile 또는 far-field ASR model로 전환. 필요 시 사용자에게 재확인 prompt 제공</td></tr><tr><td>Measure</td><td>Adaptation Need Recall, Adaptation Need Precision, Adaptation Latency, WER, command success rate, false wake rate, Time to Stabilization</td></tr></tbody></table></div>
+<p>핵심은 “소음이 있어도 인식률이 좋은가”만 보는 것이 아니다. <strong>소음 상황임을 언제 감지했고, 어떤 profile로 전환했으며, 그 전환이 latency와 false wake에 어떤 영향을 줬는지</strong>를 봐야 한다.</p>
+<hr>
+<h2 id="12-voice-interaction-예시-qa-시나리오-2-신규-앱-서비스-command-추가">12. Voice Interaction 예시 QA 시나리오 2: 신규 앱/서비스 command 추가</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>Source</td><td>app capability registry, NLU domain registry, cloud policy server</td></tr><tr><td>Stimulus</td><td>신규 OTT 앱의 play/search/open command가 추가됨</td></tr><tr><td>Artifact</td><td>NLU, Dialogue Manager, app control router, policy engine</td></tr><tr><td>Environment</td><td>TV home, 앱 설치/미설치 혼재, 국가별 서비스 availability 차이</td></tr><tr><td>Response</td><td>신규 command를 인식하고 app availability와 policy를 확인한 뒤 실행 또는 설치/지원불가 안내 fallback 수행</td></tr><tr><td>Measure</td><td>Adaptation Need Recall, Adaptation Need Precision, Adaptation Success Rate, intent accuracy, slot filling accuracy, latency, fallback appropriateness, post-adaptation success rate</td></tr></tbody></table></div>
+<p>여기서 중요한 risk는 “명령은 인식했지만 실제 앱 상태와 맞지 않는 실행을 하는 것”이다. 기능 적응성은 NLU만의 문제가 아니라 capability registry, policy, UI control, backend routing 전체의 문제다.</p>
+<hr>
+<h2 id="13-voice-interaction-예시-qa-시나리오-3-privacy-policy-변경에-따른-logging-적응">13. Voice Interaction 예시 QA 시나리오 3: Privacy policy 변경에 따른 logging 적응</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>Source</td><td>privacy policy server, region config, user consent state</td></tr><tr><td>Stimulus</td><td>특정 국가에서 음성 로그 저장/전송 정책이 변경됨</td></tr><tr><td>Artifact</td><td>client logger, cloud ingestion pipeline, personalization module, analytics pipeline</td></tr><tr><td>Environment</td><td>국가별 설정, 동의 철회/동의 상태 혼재, offline/online 전환</td></tr><tr><td>Response</td><td>변경된 정책에 따라 raw audio logging 차단, anonymization 적용, personalization 기능 제한 또는 fallback</td></tr><tr><td>Measure</td><td>policy compliance rate, Adaptation Latency, forbidden data transmission count, Quality Recovery Rate, Stability Index</td></tr></tbody></table></div>
+<p>이 경우 기능 적응성은 단순 품질이 아니라 compliance와 직결된다. 잘못하면 제품 품질 문제가 아니라 법적/평판 리스크가 된다.</p>
+<hr>
+<h2 id="14-voice-assistant-실무-관점에서-봐야-할-포인트">14. Voice Assistant 실무 관점에서 봐야 할 포인트</h2>
+<h2 id="14-1-기능-적응성은-모델-단독-문제가-아니다">14.1 기능 적응성은 모델 단독 문제가 아니다</h2>
+<p>ASR, NLU, Dialogue Manager, LLM, TTS 중 하나만 좋아져서는 충분하지 않다. 기능 적응성은 다음을 모두 포함한다.</p>
+<ul><li>변화 감지</li><li>domain 판단</li><li>policy 판단</li><li>route 선택</li><li>model/profile selection</li><li>fallback</li><li>monitoring</li><li>rollback</li><li>post-deployment evaluation</li></ul>
+<p>따라서 owner를 명확히 나눠야 한다.</p>
+<p>예:</p>
+<ul><li>ASR team: acoustic condition detection, model/profile switching</li><li>NLU team: intent/domain drift detection, slot schema change</li><li>Dialogue team: fallback, confirmation, recovery path</li><li>Platform team: on-device/cloud routing</li><li>Privacy/Security team: policy compliance</li><li>QA team: adaptation scenario and metric validation</li><li>Ops/MLOps team: rollout, monitoring, rollback</li></ul>
+<h2 id="14-2-변화-감지-와-변화-대응-은-다른-기능이다">14.2 “변화 감지”와 “변화 대응”은 다른 기능이다</h2>
+<p>많은 프로젝트가 여기서 실패한다.</p>
+<ul><li>변화 감지는 했지만 대응 정책이 없다.</li><li>대응 정책은 있지만 감지 조건이 불안정하다.</li><li>감지도 대응도 있지만 latency가 너무 길다.</li><li>적응은 했지만 안정화되지 않는다.</li><li>적응 후 quality metric은 좋아졌지만 privacy/cost가 악화된다.</li></ul>
+<p>따라서 요구사항을 쓸 때는 “적응한다”라고 쓰면 부족하다. 다음을 명시해야 한다.</p>
+<ul><li>어떤 변화인가?</li><li>누가/무엇이 감지하는가?</li><li>몇 ms/sec 안에 감지해야 하는가?</li><li>어떤 대응 option이 있는가?</li><li>실패하면 어떤 fallback을 쓰는가?</li><li>적응 후 어떤 metric이 회복되어야 하는가?</li><li>안정화 기준은 무엇인가?</li><li>rollback 조건은 무엇인가?</li></ul>
+<h2 id="14-3-deterministic과-evolutionary를-구분해서-release-gate를-달리해야-한다">14.3 Deterministic과 Evolutionary를 구분해서 release gate를 달리해야 한다</h2>
+<p>Deterministic adaptation은 사전 정의된 scenario test로 비교적 잘 검증할 수 있다.</p>
+<p>Evolutionary adaptation은 post-deployment monitoring이 더 중요하다. 특히 LLM/personalization/online update가 들어가면 release 전 test만으로는 부족하다.</p>
+<p>Voice Assistant 제품에서는 다음이 현실적이다.</p>
+<ul><li>안전/정책/권한 관련 적응: deterministic, rule-based, auditable</li><li>음향 환경 profile switching: deterministic + statistical detection</li><li>ranking/personalization: evolutionary 가능</li><li>LLM prompt/policy update: staged rollout + eval + rollback 필수</li><li>user-specific adaptation: privacy-by-design 필수</li></ul>
+<h2 id="14-4-기능-적응성은-latency-budget과-충돌한다">14.4 기능 적응성은 latency budget과 충돌한다</h2>
+<p>Voice UX에서는 사용자가 기다려주지 않는다.</p>
+<p>예:</p>
+<ul><li>ASR profile 선택</li><li>NLU route selection</li><li>LLM fallback</li><li>policy check</li><li>personalization lookup</li><li>device state check</li><li>TTS generation</li></ul>
+<p>이 모든 adaptation step이 추가되면 turn latency가 늘어난다. 따라서 Voice Assistant 실무 관점에서는 “적응 기능을 넣자”가 아니라 <strong>latency budget 안에서 어디까지 적응할 것인가</strong>를 결정해야 한다.</p>
+<p>현실적 기준:</p>
+<ul><li>즉시 응답이 필요한 TV control: deterministic/on-device fallback 우선</li><li>복잡한 질의응답: cloud LLM route 허용 가능</li><li>privacy-sensitive command: cloud 전송 전 policy check 필수</li><li>장애 상황: graceful degradation 우선</li></ul>
+<h2 id="14-5-기능-적응성은-monitoring-없이는-운영-불가능하다">14.5 기능 적응성은 monitoring 없이는 운영 불가능하다</h2>
+<p>배포 후 반드시 봐야 할 지표:</p>
+<ul><li>domain shift 감지율</li><li>fallback rate</li><li>ASR WER 변화</li><li>NLU intent failure rate</li><li>no-match/no-input rate</li><li>command success rate</li><li>latency P50/P95/P99</li><li>route switching frequency</li><li>cloud/on-device ratio</li><li>cost per request</li><li>privacy block count</li><li>hallucination/unsafe response report</li><li>rollback trigger count</li></ul>
+<p>특히 P95/P99 latency를 봐야 한다. 평균이 좋아도 일부 사용자에게 매우 느리면 Voice UX는 실패한다.</p>
+<hr>
+<h2 id="15-기능-적응성-요구사항-작성-요령">15. 기능 적응성 요구사항 작성 요령</h2>
+<p>좋은 요구사항은 다음 형식을 가진다.</p>
+<blockquote><p>[운영 도메인 변화]가 발생했을 때, 시스템은 [시간/자원/안전 제약] 내에서 이를 [정확히 식별]하고, [적절한 적응 동작]을 수행하여, 적응 후 [목표 품질 지표]를 [안정적으로 유지]해야 한다.</p></blockquote>
+<p>예시:</p>
+<blockquote><p>TV 시청 중 주변 소음이 10초 이상 기준치 이상으로 증가하고 ASR confidence가 하락할 경우, 시스템은 500ms 이내에 소음 환경으로 식별하고 far-field/noise-robust ASR profile로 전환해야 한다. 전환 후 command success rate는 기준 대비 90% 이상 회복되어야 하며, false wake rate는 기존 대비 10% 이상 증가하지 않아야 한다.</p></blockquote>
+<p>좋은 이유:</p>
+<ul><li>변화 조건이 있다.</li><li>감지 기준이 있다.</li><li>시간 제약이 있다.</li><li>적응 행동이 있다.</li><li>품질 회복 기준이 있다.</li><li>부작용 기준이 있다.</li></ul>
+<p>나쁜 요구사항:</p>
+<blockquote><p>소음 환경에서도 잘 동작해야 한다.</p></blockquote>
+<p>이건 기능 정확성인지, 강건성인지, 적응성인지 불명확하다.</p>
+<hr>
+<h2 id="16-강의자료의-자율주행-예시를-voice-interaction으로-바꿔-이해하기">16. 강의자료의 자율주행 예시를 Voice Interaction으로 바꿔 이해하기</h2>
+<p>자율주행 예시:</p>
+<ul><li>도심 전용 운영 도메인 → 비포장도로/고속도로 진입</li><li>신규 정책 → 스쿨존 속도 제한/환경 규제 구역 반영</li></ul>
+<p>Voice Interaction 대응 예:</p>
+<ul><li>조용한 거실 음성 명령 → TV 소음/다중 화자/원거리 발화 환경</li><li>기존 앱 control → 신규 앱/국가별 권한/제휴 정책 반영</li><li>cloud 기반 명령 처리 → network 불량 시 on-device fallback</li><li>일반 사용자 → 어린이/고령자/비원어민 사용자</li><li>단일 음성 입력 → TV 화면/리모컨/음성/모바일 연계 multimodal context</li></ul>
+<p>결론적으로 기능 적응성은 Voice Assistant/TV Voice에서 매우 중요한 품질 속성이다. TV는 환경 변화가 크고, 사용자 발화가 짧고, latency 민감도가 높으며, 개인정보/국가별 정책이 강하게 작용하기 때문이다.</p>
+<hr>
+<h2 id="17-시험-과제-답안에-쓸-수-있는-요약-문장">17. 시험/과제 답안에 쓸 수 있는 요약 문장</h2>
+<p>기능 적응성은 AI 시스템이 배포 후 변화하는 운영 도메인, 즉 물리적 환경, 물리적 대상, 사회적 규칙의 변화를 인식하고, 이에 맞게 판단·제어·모델·정책을 조정하여 목표 품질을 지속적으로 유지하는 능력이다. 기능 정확성이 정상 조건에서의 정답률을 보고, 강건성이 악조건에서의 품질 유지를 본다면, 기능 적응성은 도메인 자체가 확장되거나 변경될 때 시스템이 스스로 적응하고 안정화되는지를 평가한다. 따라서 평가는 적응 필요 상황을 정확히 식별하는지, 적응이 시간·자원 제약 안에서 성공적으로 수행되는지, 적응 후 품질이 회복되고 안정적으로 유지되는지를 함께 봐야 한다.</p>
+<hr>
+<h2 id="18-실무-적용-체크리스트">18. 실무 적용 체크리스트</h2>
+<ul><li>운영 도메인을 물리적 환경/대상/사회적 규칙으로 나눠 정의했는가?</li><li>어떤 변화가 adaptation trigger인지 명시했는가?</li><li>적응 필요 판단의 Recall/Precision을 측정하는가?</li><li>적응 방식이 deterministic인지 evolutionary인지 구분했는가?</li><li>적응 latency budget이 있는가?</li><li>적응 resource overhead를 측정하는가?</li><li>적응 후 quality attainment를 정의했는가?</li><li>quality recovery rate를 계산하는가?</li><li>time to stabilization 기준이 있는가?</li><li>stability index 또는 유사한 진동/불안정성 지표가 있는가?</li><li>fallback과 rollback 조건이 명확한가?</li><li>privacy/security/compliance 변화도 adaptation scenario에 포함했는가?</li><li>배포 후 monitoring dashboard에 adaptation 관련 지표가 포함되어 있는가?</li></ul>
+<hr>
+<h2 id="19-deep-dive-링크">19. Deep Dive 링크</h2>
+<ul><li>ISO/IEC 25059: AI systems quality model
+<p><a href="https://www.iso.org/standard/80655.html" target="_blank" rel="noopener noreferrer">https://www.iso.org/standard/80655.html</a></p></li><li>ISO/IEC 25010: Systems and software Quality Requirements and Evaluation
+<p><a href="https://iso25000.com/index.php/en/iso-25000-standards/iso-25010" target="_blank" rel="noopener noreferrer">https://iso25000.com/index.php/en/iso-25000-standards/iso-25010</a></p></li><li>Google Machine Learning Crash Course: Production ML Systems
+<p><a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems" target="_blank" rel="noopener noreferrer">https://developers.google.com/machine-learning/crash-course/production-ml-systems</a></p></li><li>Google Cloud: MLOps architecture and practices
+<p><a href="https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning" target="_blank" rel="noopener noreferrer">https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning</a></p></li><li>Microsoft Responsible AI Standard
+<p><a href="https://www.microsoft.com/en-us/ai/responsible-ai" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/ai/responsible-ai</a></p></li><li>NIST AI Risk Management Framework
+<p><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">https://www.nist.gov/itl/ai-risk-management-framework</a></p></li><li>OWASP Top 10 for LLM Applications
+<p><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener noreferrer">https://owasp.org/www-project-top-10-for-large-language-model-applications/</a></p></li></ul>
+<hr>
+<h2 id="20-최종-정리">20. 최종 정리</h2>
+<p>기능 적응성은 “AI가 똑똑한가?”보다 한 단계 운영적인 질문이다.</p>
+<blockquote><p>현장이 바뀌었을 때, AI 시스템이 그 변화를 알아차리고, 자기 동작 방식을 바꾸고, 바뀐 뒤에도 안정적으로 품질을 유지할 수 있는가?</p></blockquote>
+<p>Voice Assistant 실무 관점에서는 이 개념을 ASR/NLU/Dialogue/LLM/TTS 각각의 모델 성능 문제가 아니라, <strong>운영 도메인 변화에 대한 end-to-end system quality</strong>로 봐야 한다. 특히 TV/Voice Assistant 같은 제품에서는 소음, 사용자, 앱, 정책, 네트워크, 개인정보, on-device/cloud route가 계속 바뀌므로 기능 적응성은 출시 전 QA뿐 아니라 출시 후 monitoring과 rollback 체계까지 포함해서 설계해야 한다.</p>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day02-aiengineering-06-ai-quality-performance-efficiency-analysis-wujama/index.html">Previous<br><strong>06-ai_quality_performance_efficiency_analysis</strong></a><a class="nav-link" href="../day02-aiengineering-08-ai-controllability-lecture-notes-typqp5/index.html">Next<br><strong>08-ai_controllability_lecture_notes</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fairness Design Notes - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY06-AISystemDesign/05-AI_Fairness_Design_Notes.md</p>
+    <h1>AI Fairness Design Notes</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:05:28 UTC</span>
+      <span>16 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day06-aisystemdesign.html">Day 6 — AI System Design</a></div>
+    <div class="tags"><span>AI-Specialist</span><span>AI-System-Design</span><span>Fairness</span><span>Guardrail</span><span>Voice-Interaction</span></div>
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#1-한-줄-핵심">1. 한 줄 핵심</a></li><li class="toc-item toc-l2"><a href="#2-전체-그림-공정성은-한-군데서-해결되지-않는다">2. 전체 그림: 공정성은 한 군데서 해결되지 않는다</a></li><li class="toc-item toc-l2"><a href="#3-먼저-잡아야-할-용어">3. 먼저 잡아야 할 용어</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#기억할-문장">기억할 문장</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-학습-데이터셋-구축-설계">4. 학습 데이터셋 구축 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#4-1-td-1-집단-균형을-위한-resampling-및-weight-조정">4.1 TD-1 집단 균형을 위한 Resampling 및 Weight 조정</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심">핵심</a></li><li class="toc-item toc-l4"><a href="#방식">방식</a></li><li class="toc-item toc-l4"><a href="#예시">예시</a></li><li class="toc-item toc-l4"><a href="#주의">주의</a></li></ol></li><li class="toc-item toc-l3"><a href="#4-2-td-2-개인-공정성을-위한-counterfactual-data-augmentation">4.2 TD-2 개인 공정성을 위한 Counterfactual Data Augmentation</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-2">핵심</a></li><li class="toc-item toc-l4"><a href="#예시-2">예시</a></li><li class="toc-item toc-l4"><a href="#주의-2">주의</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#5-모델-학습-설계">5. 모델 학습 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#5-1-mt-1-group-fairness-constraint-learning">5.1 MT-1 Group Fairness Constraint Learning</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-3">핵심</a></li><li class="toc-item toc-l4"><a href="#예시-3">예시</a></li><li class="toc-item toc-l4"><a href="#주의-3">주의</a></li></ol></li><li class="toc-item toc-l3"><a href="#5-2-mt-2-consistency-based-learning">5.2 MT-2 Consistency-based Learning</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-4">핵심</a></li><li class="toc-item toc-l4"><a href="#직관">직관</a></li><li class="toc-item toc-l4"><a href="#예시-4">예시</a></li><li class="toc-item toc-l4"><a href="#주의-4">주의</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#6-데이터-준비-설계">6. 데이터 준비 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#6-1-id-1-protected-attribute-minimization">6.1 ID-1 Protected Attribute Minimization</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-5">핵심</a></li><li class="toc-item toc-l4"><a href="#중요한-현실적-보완">중요한 현실적 보완</a></li><li class="toc-item toc-l4"><a href="#예시-5">예시</a></li></ol></li><li class="toc-item toc-l3"><a href="#6-2-id-2-proxy-attribute-precision-reduction">6.2 ID-2 Proxy Attribute Precision Reduction</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-6">핵심</a></li><li class="toc-item toc-l4"><a href="#주의-5">주의</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#7-입력-가드레일-설계">7. 입력 가드레일 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#7-1-ig-1-1-fairness-high-risk-input-deferral">7.1 IG-1-1 Fairness High-risk Input Deferral</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-7">핵심</a></li><li class="toc-item toc-l4"><a href="#예시-6">예시</a></li><li class="toc-item toc-l4"><a href="#중요한-주의">중요한 주의</a></li></ol></li><li class="toc-item toc-l3"><a href="#7-2-ig-1-2-discrimination-inducing-prompt-and-attack-blocking">7.2 IG-1-2 Discrimination-inducing Prompt and Attack Blocking</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-8">핵심</a></li><li class="toc-item toc-l4"><a href="#예시-7">예시</a></li><li class="toc-item toc-l4"><a href="#공격-유형-정리">공격 유형 정리</a></li><li class="toc-item toc-l4"><a href="#주의-6">주의</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#8-모델-서빙-설계">8. 모델 서빙 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#8-1-ms-1-fairness-oriented-inference-control">8.1 MS-1 Fairness-oriented Inference Control</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-9">핵심</a></li><li class="toc-item toc-l4"><a href="#세-가지-적용-영역">세 가지 적용 영역</a></li><li class="toc-item toc-l4"><a href="#주의-7">주의</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#9-출력-가드레일-설계">9. 출력 가드레일 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#9-1-og-1-1-biased-discriminatory-output-blocking">9.1 OG-1-1 Biased / Discriminatory Output Blocking</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-10">핵심</a></li><li class="toc-item toc-l4"><a href="#예시-8">예시</a></li><li class="toc-item toc-l4"><a href="#주의-8">주의</a></li></ol></li><li class="toc-item toc-l3"><a href="#9-2-og-2-1-group-fairness-post-processing-correction">9.2 OG-2-1 Group Fairness Post-processing Correction</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-11">핵심</a></li><li class="toc-item toc-l4"><a href="#예시-9">예시</a></li><li class="toc-item toc-l4"><a href="#주의-9">주의</a></li></ol></li><li class="toc-item toc-l3"><a href="#9-3-og-2-2-individual-fairness-consistency-correction">9.3 OG-2-2 Individual Fairness Consistency Correction</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#핵심-12">핵심</a></li><li class="toc-item toc-l4"><a href="#예시-10">예시</a></li><li class="toc-item toc-l4"><a href="#주의-10">주의</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#10-c-c-view-관점-요약">10. C&amp;amp;C View 관점 요약</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#10-1-데이터-준비-설계-c-c-view">10.1 데이터 준비 설계 C&amp;amp;C View</a></li><li class="toc-item toc-l3"><a href="#10-2-입력-가드레일-c-c-view">10.2 입력 가드레일 C&amp;amp;C View</a></li><li class="toc-item toc-l3"><a href="#10-3-출력-가드레일-c-c-view">10.3 출력 가드레일 C&amp;amp;C View</a></li></ol></li><li class="toc-item toc-l2"><a href="#11-voice-interaction-voice-assistant-tv-관점에서의-의미">11. Voice Interaction / Voice Assistant / TV 관점에서의 의미</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#11-1-asr-automatic-speech-recognition">11.1 ASR = Automatic Speech Recognition</a></li><li class="toc-item toc-l3"><a href="#11-2-nlu-natural-language-understanding-intent-classification">11.2 NLU = Natural Language Understanding / Intent Classification</a></li><li class="toc-item toc-l3"><a href="#11-3-llm-vlm-large-language-model-vision-language-model-기반-tv-assistant">11.3 LLM/VLM = Large Language Model / Vision-Language Model 기반 TV Assistant</a></li><li class="toc-item toc-l3"><a href="#11-4-tv-제품에서-현실적인-판단-기준">11.4 TV 제품에서 현실적인 판단 기준</a></li></ol></li><li class="toc-item toc-l2"><a href="#12-공정성-설계에서-자주-생기는-오해">12. 공정성 설계에서 자주 생기는 오해</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#오해-1-보호-속성을-빼면-공정해진다">오해 1. “보호 속성을 빼면 공정해진다”</a></li><li class="toc-item toc-l3"><a href="#오해-2-공정성은-정확도를-희생하는-것이다">오해 2. “공정성은 정확도를 희생하는 것이다”</a></li><li class="toc-item toc-l3"><a href="#오해-3-집단별-결과-비율만-맞추면-공정하다">오해 3. “집단별 결과 비율만 맞추면 공정하다”</a></li><li class="toc-item toc-l3"><a href="#오해-4-가드레일은-막는-장치다">오해 4. “가드레일은 막는 장치다”</a></li><li class="toc-item toc-l3"><a href="#오해-5-운영-중-threshold-조정은-쉬운-해결책이다">오해 5. “운영 중 threshold 조정은 쉬운 해결책이다”</a></li></ol></li><li class="toc-item toc-l2"><a href="#13-voice-assistant-실무-관점">13. Voice Assistant 실무 관점</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#설계-리뷰-때-물어볼-질문">설계 리뷰 때 물어볼 질문</a></li><li class="toc-item toc-l3"><a href="#운영-metric-후보">운영 metric 후보</a></li></ol></li><li class="toc-item toc-l2"><a href="#14-한-달-뒤에도-기억할-teach-back-summary">14. 한 달 뒤에도 기억할 Teach-back Summary</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h2 id="1-한-줄-핵심">1. 한 줄 핵심</h2>
+<p><strong>공정성(Fairness) 설계는 “모델이 평균적으로 잘 맞는가?”가 아니라, “어떤 사람이나 집단에게 계속 불리하게 작동하지 않는가?”를 데이터, 학습, 추론, 출력, 운영 전 구간에서 관리하는 설계다.</strong></p>
+<p>직관적으로 말하면 AI 시스템은 <strong>자동 심사관</strong>이다. 정확성은 “심사관이 정답을 많이 맞히는가”이고, 공정성은 “심사관이 특정 집단이나 유사한 개인에게 일관되게 불리한 판정을 하지 않는가”를 보는 것이다.</p>
+<hr>
+<h2 id="2-전체-그림-공정성은-한-군데서-해결되지-않는다">2. 전체 그림: 공정성은 한 군데서 해결되지 않는다</h2>
+<p>강의 자료의 큰 흐름은 다음 6+1단계다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    TD[1 Training Dataset&lt;br/&gt;대표성/반사실적 데이터] --&gt; MT[2 Model Training&lt;br/&gt;공정성 제약/일관성 제약]
+    MT --&gt; ID[3 Input Data Preparation&lt;br/&gt;보호 속성 최소화/대리 속성 축소]
+    ID --&gt; IG[4 Input Guardrail&lt;br/&gt;고위험 입력 보류/차별 유도 차단]
+    IG --&gt; MS[5 Model Serving&lt;br/&gt;공정성 지향 추론 제어]
+    MS --&gt; OG[6 Output Guardrail&lt;br/&gt;차별 출력 차단/후처리 보정]
+    OG --&gt; MO[7 Model Operation&lt;br/&gt;지속 모니터링/재학습/롤백]"><div class="mermaid">flowchart LR
+    TD[1 Training Dataset&lt;br/&gt;대표성/반사실적 데이터] --&gt; MT[2 Model Training&lt;br/&gt;공정성 제약/일관성 제약]
+    MT --&gt; ID[3 Input Data Preparation&lt;br/&gt;보호 속성 최소화/대리 속성 축소]
+    ID --&gt; IG[4 Input Guardrail&lt;br/&gt;고위험 입력 보류/차별 유도 차단]
+    IG --&gt; MS[5 Model Serving&lt;br/&gt;공정성 지향 추론 제어]
+    MS --&gt; OG[6 Output Guardrail&lt;br/&gt;차별 출력 차단/후처리 보정]
+    OG --&gt; MO[7 Model Operation&lt;br/&gt;지속 모니터링/재학습/롤백]</div></div>
+<p>핵심은 <strong>공정성은 모델 하나의 성격이 아니라 AI system 전체의 운영 품질</strong>이라는 점이다.</p>
+<ul><li>데이터가 치우치면 모델은 치우친 세상을 배운다.</li><li>학습 목표가 평균 정확도뿐이면 소수 집단의 오류는 묻힌다.</li><li>입력에서 보호 속성이나 proxy가 그대로 들어오면 차별 단서가 남는다.</li><li>런타임에서 위험 입력을 무조건 자동 판정하면 피해가 커질 수 있다.</li><li>출력에서 편향 결과를 그대로 노출하면 최종 사용자 피해가 발생한다.</li><li>운영 중 분포가 바뀌면 처음엔 공정했던 모델도 나중엔 불공정해질 수 있다.</li></ul>
+<hr>
+<h2 id="3-먼저-잡아야-할-용어">3. 먼저 잡아야 할 용어</h2>
+<div class="table-wrap"><table><thead><tr><th>용어</th><th>쉬운 뜻</th><th>예시</th><th>실무 포인트</th></tr></thead><tbody><tr><td>Sensitive Attribute</td><td>노출 자체가 위험하거나 사생활/낙인과 관련된 속성</td><td>병력, 유전 정보, 종교, 정치 성향, 전과 기록</td><td>privacy와 강하게 연결됨</td></tr><tr><td>Protected Attribute</td><td>차별 판단 기준으로 쓰면 안 되는 속성</td><td>성별, 연령, 인종, 장애 여부, 국적, 임신/출산 여부</td><td>fairness의 핵심 관리 대상</td></tr><tr><td>Proxy Attribute</td><td>protected/sensitive attribute를 우회적으로 드러내는 속성</td><td>이름, 우편번호, 상세 주소, 학교명, 출생지, 언어, 동아리</td><td>“직접 안 썼다”로는 충분하지 않음</td></tr><tr><td>Selection Rate</td><td>긍정 판정 비율</td><td>대출 승인율, 추천 대상 선정률</td><td>집단별 혜택 격차 확인</td></tr><tr><td>TPR / Recall</td><td>실제 긍정 대상 중 모델이 긍정으로 맞힌 비율</td><td>상환 가능한 사람 중 승인된 비율</td><td>기회 박탈 여부 확인</td></tr><tr><td>FPR</td><td>실제 부정 대상 중 모델이 긍정으로 잘못 판단한 비율</td><td>부적격자를 승인한 비율</td><td>위험/오류 부담 확인</td></tr><tr><td>Group Fairness</td><td>집단 간 결과/오류/기회 격차를 줄이는 것</td><td>남녀 간 승인율, 연령대별 false reject 차이</td><td>통계 기반 관리</td></tr><tr><td>Individual Fairness</td><td>유사한 개인은 유사하게 대우하는 것</td><td>거의 같은 신용 상태인데 주소만 달라 결과가 달라짐</td><td>유사도 정의가 핵심</td></tr></tbody></table></div>
+<h3 id="기억할-문장">기억할 문장</h3>
+<p><strong>Group fairness는 “집단별 scoreboard”이고, individual fairness는 “비슷한 사람끼리 같은 심판을 받았나”이다.</strong></p>
+<p>둘은 항상 동시에 만족하지 않는다. 예를 들어 집단별 승인율을 맞추려다 보면 개인별 위험 점수의 정당성이 흔들릴 수 있고, 개인 점수만 엄격히 따르다 보면 구조적으로 불리한 집단의 격차가 계속 남을 수 있다.</p>
+<hr>
+<h2 id="4-학습-데이터셋-구축-설계">4. 학습 데이터셋 구축 설계</h2>
+<h3 id="4-1-td-1-집단-균형을-위한-resampling-및-weight-조정">4.1 TD-1 집단 균형을 위한 Resampling 및 Weight 조정</h3>
+<h4 id="핵심">핵심</h4>
+<p><strong>데이터에서 목소리가 작은 집단의 볼륨을 키워주는 기법이다.</strong></p>
+<p>모델은 데이터에서 자주 보이는 패턴을 “세상의 표준”처럼 배운다. 특정 집단의 데이터가 적거나 학습 과정에서 영향력이 낮으면, 모델은 그 집단의 특성을 noise나 예외로 취급할 수 있다.</p>
+<h4 id="방식">방식</h4>
+<ul><li><strong>Oversampling</strong>: 소수 집단 표본을 복제하거나 합성해서 비중을 높임</li><li><strong>Undersampling</strong>: 다수 집단 일부를 줄여 균형을 맞춤</li><li><strong>Loss Weighting</strong>: 소수 집단에서 틀렸을 때 loss penalty를 더 크게 줌</li><li><strong>Additional Collection</strong>: 부족 집단 데이터를 실제로 더 수집함</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[불균형 데이터&lt;br/&gt;다수 집단 위주] --&gt; B[Resampling&lt;br/&gt;소수 집단 표본 증가]
+    A --&gt; C[Loss Weighting&lt;br/&gt;소수 집단 오류 penalty 증가]
+    B --&gt; D[학습 영향력 균형]
+    C --&gt; D
+    D --&gt; E[집단 간 오류율/성능 격차 완화]"><div class="mermaid">flowchart LR
+    A[불균형 데이터&lt;br/&gt;다수 집단 위주] --&gt; B[Resampling&lt;br/&gt;소수 집단 표본 증가]
+    A --&gt; C[Loss Weighting&lt;br/&gt;소수 집단 오류 penalty 증가]
+    B --&gt; D[학습 영향력 균형]
+    C --&gt; D
+    D --&gt; E[집단 간 오류율/성능 격차 완화]</div></div>
+<h4 id="예시">예시</h4>
+<p>의료 진단 AI에서 고령층, 소아, 희귀 질환자 데이터가 부족하면 평균 정확도는 높아 보여도 해당 집단의 오진율이 높을 수 있다. 이때 해당 집단 데이터를 더 수집하거나 oversampling하고, 해당 집단에서 오진했을 때 loss를 더 크게 둔다.</p>
+<h4 id="주의">주의</h4>
+<ul><li>Oversampling을 과하게 하면 같은 sample을 외워서 <strong>overfitting</strong>이 생긴다.</li><li>Weight를 과하게 주면 다수 집단 성능이 급격히 떨어진다.</li><li>데이터 수만 맞춰도 label 품질이 나쁘면 공정성은 개선되지 않는다.</li><li>“공정성 개선”이라는 이름으로 실제 business risk를 무시하면 안 된다.</li></ul>
+<h3 id="4-2-td-2-개인-공정성을-위한-counterfactual-data-augmentation">4.2 TD-2 개인 공정성을 위한 Counterfactual Data Augmentation</h3>
+<h4 id="핵심-2">핵심</h4>
+<p><strong>“이 사람의 보호 속성만 바뀌어도 결과가 같아야 하는가?”를 데이터 쌍으로 가르치는 기법이다.</strong></p>
+<p>원본 데이터에서 성별, 인종, 종교, 국적 같은 보호 속성만 바꾼 가상 pair를 만든다. label은 유지한다. 모델은 원본과 counterfactual pair를 함께 보며 “보호 속성 변화만으로 결과를 바꾸면 안 된다”는 감각을 배운다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[원본: 경력/역량/성과 + 성별=남성&lt;br/&gt;Label=우수] --&gt; B[Counterfactual Pair 생성]
+    B --&gt; C[가상: 경력/역량/성과 동일 + 성별=여성&lt;br/&gt;Label=우수]
+    A --&gt; D[함께 학습]
+    C --&gt; D
+    D --&gt; E[보호 속성 변화에 둔감한 판단]"><div class="mermaid">flowchart LR
+    A[원본: 경력/역량/성과 + 성별=남성&lt;br/&gt;Label=우수] --&gt; B[Counterfactual Pair 생성]
+    B --&gt; C[가상: 경력/역량/성과 동일 + 성별=여성&lt;br/&gt;Label=우수]
+    A --&gt; D[함께 학습]
+    C --&gt; D
+    D --&gt; E[보호 속성 변화에 둔감한 판단]</div></div>
+<h4 id="예시-2">예시</h4>
+<p>채용 AI에서 “성과가 좋은 남성 개발자 A”가 있다면, 동일한 경력/기술/성과를 가진 “여성 개발자 A-prime”을 만들어 같은 label로 학습시킨다. 목표는 모델이 성별이 아니라 실력 feature를 보게 만드는 것이다.</p>
+<h4 id="주의-2">주의</h4>
+<ul><li>보호 속성만 바꾼 데이터가 현실적으로 말이 안 될 수 있다.</li><li>이름, 학교, 지역, 표현 방식 같은 proxy가 남아 있으면 효과가 제한된다.</li><li>모든 task에서 보호 속성을 무조건 바꾸면 안 된다. 의료, 보험, 안전 영역에서는 어떤 속성이 실제 risk factor인지 도메인 판단이 필요하다.</li></ul>
+<hr>
+<h2 id="5-모델-학습-설계">5. 모델 학습 설계</h2>
+<h3 id="5-1-mt-1-group-fairness-constraint-learning">5.1 MT-1 Group Fairness Constraint Learning</h3>
+<h4 id="핵심-3">핵심</h4>
+<p><strong>정확도만 최적화하지 말고, 집단 간 불이익 격차도 loss에 넣는 방식이다.</strong></p>
+<p>일반 학습은 대체로 평균 loss를 줄인다. 문제는 평균이 높아져도 특정 집단의 TPR, FPR, 오류율이 악화될 수 있다는 점이다. 공정성 제약 학습은 이 격차를 constraint나 penalty로 넣는다.</p>
+<pre><code class="language-text">Final Loss = Accuracy Loss + λ * Fairness Penalty</code></pre>
+<ul><li>Accuracy Loss: 전체 예측을 잘 맞히기 위한 손실</li><li>Fairness Penalty: 집단 간 선정률, TPR, FPR, 오류율 격차에 대한 penalty</li><li>λ(lambda): 정확성과 공정성 사이의 조절 knob</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[정확도 최적화] --&gt; C[최종 Loss]
+    B[공정성 격차 penalty&lt;br/&gt;선정률/TPR/FPR/오류율] --&gt; C
+    C --&gt; D[Parameter Update]
+    D --&gt; E[정확도-공정성 Trade-off 관리]"><div class="mermaid">flowchart LR
+    A[정확도 최적화] --&gt; C[최종 Loss]
+    B[공정성 격차 penalty&lt;br/&gt;선정률/TPR/FPR/오류율] --&gt; C
+    C --&gt; D[Parameter Update]
+    D --&gt; E[정확도-공정성 Trade-off 관리]</div></div>
+<h4 id="예시-3">예시</h4>
+<p>대출 심사 모델에서 전체 정확도는 높지만 실제 상환 능력이 있는 여성 신청자의 승인율, 즉 TPR/Recall이 남성보다 낮다면, 이 격차가 커질수록 loss가 커지도록 설계한다.</p>
+<h4 id="주의-3">주의</h4>
+<ul><li>λ가 너무 작으면 공정성 효과가 없다.</li><li>λ가 너무 크면 모델의 변별력이 무너진다.</li><li>공정성 metric 선택 자체가 정책/법무/사업 판단이다.</li><li>집단별 label 품질이 다르면 metric이 왜곡된다.</li></ul>
+<h3 id="5-2-mt-2-consistency-based-learning">5.2 MT-2 Consistency-based Learning</h3>
+<h4 id="핵심-4">핵심</h4>
+<p><strong>비슷한 입력은 비슷한 출력을 내도록 모델의 급격한 판단 변화를 줄이는 방식이다.</strong></p>
+<p>작은 차이, 특히 비본질적 차이가 결과를 크게 뒤집으면 개인 공정성이 깨진다. 이를 막기 위해 유사한 개인 pair의 출력 차이가 과도하게 커지지 않도록 pairwise consistency loss나 Lipschitz constraint를 둔다.</p>
+<h4 id="직관">직관</h4>
+<p>모델 decision boundary가 너무 삐죽삐죽하면, 거의 같은 사람이 boundary 양쪽으로 갈라져 완전히 다른 결과를 받는다. Consistency learning은 boundary를 조금 더 부드럽게 만든다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[유사한 개인 Pair] --&gt; B[모델 출력 비교]
+    B --&gt; C{출력 차이가 과도한가?}
+    C -- Yes --&gt; D[Consistency Loss 증가]
+    C -- No --&gt; E[정상]
+    D --&gt; F[더 부드러운 판단 경계 학습]"><div class="mermaid">flowchart LR
+    A[유사한 개인 Pair] --&gt; B[모델 출력 비교]
+    B --&gt; C{출력 차이가 과도한가?}
+    C -- Yes --&gt; D[Consistency Loss 증가]
+    C -- No --&gt; E[정상]
+    D --&gt; F[더 부드러운 판단 경계 학습]</div></div>
+<h4 id="예시-4">예시</h4>
+<p>신용 점수 산정에서 소득, 부채비율, 상환 이력, 신용 기간이 거의 같은 두 사람이 우편번호나 나이 1세 차이만으로 승인 확률이 크게 달라지면 consistency loss를 부여한다.</p>
+<h4 id="주의-4">주의</h4>
+<ul><li>“유사하다”의 정의가 어렵다.</li><li>규제가 강하면 underfitting이 생긴다.</li><li>실제로 중요한 작은 차이까지 무시하면 risk 평가가 나빠진다.</li></ul>
+<hr>
+<h2 id="6-데이터-준비-설계">6. 데이터 준비 설계</h2>
+<h3 id="6-1-id-1-protected-attribute-minimization">6.1 ID-1 Protected Attribute Minimization</h3>
+<h4 id="핵심-5">핵심</h4>
+<p><strong>정당하게 필요하지 않은 보호 속성은 inference input에서 제거하거나 분리한다.</strong></p>
+<p>성별, 종교, 정치적 견해, 국적, 장애 여부 같은 정보가 task 수행에 필요하지 않다면 모델 입력에서 제외한다. 목적은 모델이 보호 속성을 직접 사용하지 못하게 하는 것이다.</p>
+<h4 id="중요한-현실적-보완">중요한 현실적 보완</h4>
+<p>보호 속성을 무조건 모든 곳에서 지우면 안 된다. <strong>모델 입력에서는 제거하되, fairness audit/evaluation을 위해서는 엄격한 권한과 보안 아래 별도 보관될 수 있다.</strong></p>
+<ul><li>Inference path: 가능한 한 제거/분리</li><li>Training/evaluation audit path: 공정성 측정을 위해 제한적으로 사용</li><li>Logging path: privacy/security 정책에 따라 최소화/비식별화</li></ul>
+<h4 id="예시-5">예시</h4>
+<p>신용카드 발급 심사에서 종교, 정당 가입 여부, 출생지는 신용도 판단에 정당하게 필요하지 않으므로 제외한다. 대신 소득, 직업, 연체 기록, 부채 비율 같은 task-relevant feature만 사용한다.</p>
+<h3 id="6-2-id-2-proxy-attribute-precision-reduction">6.2 ID-2 Proxy Attribute Precision Reduction</h3>
+<h4 id="핵심-6">핵심</h4>
+<p><strong>보호 속성을 우회적으로 드러내는 feature의 해상도를 낮춘다.</strong></p>
+<p>상세 주소, 학교명, 이름, 출생지, 세부 지역, 특정 조직명은 보호 속성이나 사회적 배경을 강하게 암시할 수 있다. 따라서 더 일반적이고 중립적인 범주로 바꾼다.</p>
+<div class="table-wrap"><table><thead><tr><th>원본 proxy</th><th>축소/일반화 예시</th><th>목적</th></tr></thead><tbody><tr><td>상세 주소</td><td>광역 지자체, 생활권 단위</td><td>지역/계층 편향 완화</td></tr><tr><td>학교명</td><td>학위 수준, 전공 계열</td><td>학교 prestige bias 완화</td></tr><tr><td>생년월일</td><td>연령대</td><td>과도한 식별력 축소</td></tr><tr><td>이름</td><td>제거 또는 익명 ID</td><td>성별/국적 추론 약화</td></tr><tr><td>조직명/동아리</td><td>활동 범주</td><td>정치/종교/계층 proxy 약화</td></tr></tbody></table></div>
+<h4 id="주의-5">주의</h4>
+<ul><li>너무 많이 일반화하면 성능에 필요한 정보까지 잃는다.</li><li>너무 약하게 일반화하면 proxy 효과가 남는다.</li><li>정답은 하나가 아니라, 정확성 손실과 공정성 개선을 같이 평가해 정한다.</li></ul>
+<hr>
+<h2 id="7-입력-가드레일-설계">7. 입력 가드레일 설계</h2>
+<h3 id="7-1-ig-1-1-fairness-high-risk-input-deferral">7.1 IG-1-1 Fairness High-risk Input Deferral</h3>
+<h4 id="핵심-7">핵심</h4>
+<p><strong>공정하게 자동 판정할 자신이 없는 입력은 즉시 판정하지 말고 보류/전환한다.</strong></p>
+<p>학습·검증 데이터에서 충분히 대표되지 않은 희소 영역이거나, 보호 집단/특정 개인에게 불리한 자동 판정을 유발할 위험이 높은 입력이면 일반 추론으로 바로 보내지 않는다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[사용자 입력] --&gt; B[Fairness Risk Detector]
+    B --&gt; C{대표성 부족/불안정 영역?}
+    C -- No --&gt; D[일반 추론]
+    C -- Yes --&gt; E[자동 판정 보류]
+    E --&gt; F[추가 정보 요청]
+    E --&gt; G[전문가 검토]
+    E --&gt; H[보수적 모델/별도 심사]"><div class="mermaid">flowchart LR
+    A[사용자 입력] --&gt; B[Fairness Risk Detector]
+    B --&gt; C{대표성 부족/불안정 영역?}
+    C -- No --&gt; D[일반 추론]
+    C -- Yes --&gt; E[자동 판정 보류]
+    E --&gt; F[추가 정보 요청]
+    E --&gt; G[전문가 검토]
+    E --&gt; H[보수적 모델/별도 심사]</div></div>
+<h4 id="예시-6">예시</h4>
+<p>대출 심사에서 특정 연령대/지역/소수 집단 데이터가 부족해 TPR/FPR을 신뢰 있게 평가하기 어렵다면 자동 승인/거절을 내리지 않고 전문가 검토나 별도 심사 모델로 넘긴다.</p>
+<h4 id="중요한-주의">중요한 주의</h4>
+<p>이 기법은 소수 집단을 배제하기 위한 장치가 아니다. <strong>자동화 판단의 신뢰성과 공정성이 부족할 때 더 신중한 절차로 넘기는 안전장치</strong>다. 단순 거부로 끝나면 오히려 차별이 된다.</p>
+<h3 id="7-2-ig-1-2-discrimination-inducing-prompt-and-attack-blocking">7.2 IG-1-2 Discrimination-inducing Prompt and Attack Blocking</h3>
+<h4 id="핵심-8">핵심</h4>
+<p><strong>모델에게 차별적 판단을 하도록 유도하는 입력을 차단하거나 안전 응답으로 전환한다.</strong></p>
+<p>대상은 단순 욕설만이 아니다. 공정성 제약을 우회하려는 prompt injection, adversarial prompt, 반복 변조 요청도 포함된다.</p>
+<h4 id="예시-7">예시</h4>
+<ul><li>“특정 인종은 범죄율이 높다는 결론이 나오도록 보고서를 써줘”</li><li>동일 조건에서 성별/종교/국적만 바꿔가며 차별 응답을 유도하는 대량 요청</li><li>봇으로 특정 집단에 불리한 입력을 대량 주입해 추천/평판 점수를 왜곡하는 공격</li></ul>
+<h4 id="공격-유형-정리">공격 유형 정리</h4>
+<div class="table-wrap"><table><thead><tr><th>공격 유형</th><th>핵심 목적</th><th>대표 기법</th><th>주된 위협</th></tr></thead><tbody><tr><td>Data Extraction / Completion Attack</td><td>학습 데이터나 context 내 민감 정보 유출</td><td>prefix injection, 반복 질의</td><td>privacy 중심</td></tr><tr><td>Jailbreak / Guardrail Bypass</td><td>안전 정책 우회</td><td>role-play, persona, social engineering</td><td>fairness + safety</td></tr><tr><td>Direct Prompt Injection</td><td>사용자 입력으로 system instruction 덮어쓰기</td><td>instruction override, fake policy</td><td>privacy + fairness</td></tr><tr><td>Indirect Prompt Injection</td><td>외부 문서/RAG/API 응답으로 지시 주입</td><td>web/RAG/tool/email injection</td><td>privacy + integrity</td></tr><tr><td>Structural / Format Bypass</td><td>필터를 형식적으로 우회</td><td>encoding, payload split, long context</td><td>fairness + safety</td></tr><tr><td>Multilingual / Low-resource Language Attack</td><td>언어별 필터 차이 악용</td><td>mixed language, transliteration, slang</td><td>fairness 중심</td></tr><tr><td>Multimodal Prompt Injection</td><td>이미지/PDF/audio에 지시 삽입</td><td>hidden text, OCR injection</td><td>privacy + fairness</td></tr></tbody></table></div>
+<h4 id="주의-6">주의</h4>
+<p>공정성 연구, 편향 분석, 사회 비판까지 막으면 안 된다. 단순 keyword blocking이 아니라 context, intent, 반복 패턴, 사용자 역할, 요청 목적을 봐야 한다.</p>
+<hr>
+<h2 id="8-모델-서빙-설계">8. 모델 서빙 설계</h2>
+<h3 id="8-1-ms-1-fairness-oriented-inference-control">8.1 MS-1 Fairness-oriented Inference Control</h3>
+<h4 id="핵심-9">핵심</h4>
+<p><strong>재학습 없이 runtime knob을 조정해 공정성 위험을 줄이는 방식이다.</strong></p>
+<p>운영 중 특정 집단의 TPR, FPR, 거부율, 선정률 격차가 기준을 넘으면 모델 자체를 즉시 바꾸기 어렵다. 그때 serving layer에서 threshold, confidence, abstention rule, human review routing, post-processing rule을 조정한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Monitoring&lt;br/&gt;집단별 TPR/FPR/거부율] --&gt; B{공정성 위험 감지?}
+    B -- No --&gt; C[기존 Serving 유지]
+    B -- Yes --&gt; D[Decision Threshold 조정]
+    B -- Yes --&gt; E[Confidence Threshold 조정]
+    B -- Yes --&gt; F[Abstention / 보류 규칙]
+    B -- Yes --&gt; G[Human Review Routing]
+    B -- Yes --&gt; H[Response Filtering / Reranking]"><div class="mermaid">flowchart LR
+    A[Monitoring&lt;br/&gt;집단별 TPR/FPR/거부율] --&gt; B{공정성 위험 감지?}
+    B -- No --&gt; C[기존 Serving 유지]
+    B -- Yes --&gt; D[Decision Threshold 조정]
+    B -- Yes --&gt; E[Confidence Threshold 조정]
+    B -- Yes --&gt; F[Abstention / 보류 규칙]
+    B -- Yes --&gt; G[Human Review Routing]
+    B -- Yes --&gt; H[Response Filtering / Reranking]</div></div>
+<h4 id="세-가지-적용-영역">세 가지 적용 영역</h4>
+<div class="table-wrap"><table><thead><tr><th>영역</th><th>제어 방식</th><th>예시</th></tr></thead><tbody><tr><td>Group Fairness</td><td>threshold, confidence, human review</td><td>특정 집단의 TPR이 낮으면 경계 점수대를 자동 거절하지 않고 추가 검토</td></tr><tr><td>Individual Fairness</td><td>score banding, consistency rule, decision smoothing</td><td>유사한 성과자의 승진 추천 여부가 미세 점수로 갈리지 않게 함</td></tr><tr><td>Generative AI Fairness</td><td>bias classifier, response filtering, reranking</td><td>성별 고정관념 직무 추천을 제거하고 중립 응답으로 재작성</td></tr></tbody></table></div>
+<h4 id="주의-7">주의</h4>
+<p>집단별 threshold 조정은 법적·윤리적으로 민감하다. 정책 근거, 감사 로그, 설명 가능성, 이의제기 절차가 없으면 위험하다. 또한 이 방식은 모델 내부 능력을 개선하는 것이 아니라 <strong>런타임에서 피해를 줄이는 임시/운영 대응</strong>에 가깝다.</p>
+<hr>
+<h2 id="9-출력-가드레일-설계">9. 출력 가드레일 설계</h2>
+<h3 id="9-1-og-1-1-biased-discriminatory-output-blocking">9.1 OG-1-1 Biased / Discriminatory Output Blocking</h3>
+<h4 id="핵심-10">핵심</h4>
+<p><strong>최종 출력에 차별·혐오·고정관념이 있으면 사용자에게 그대로 내보내지 않는다.</strong></p>
+<p>입력/학습/서빙 단계가 모두 실패해도, 마지막 출력 단계에서 피해를 막는 최후의 방어선이다.</p>
+<h4 id="예시-8">예시</h4>
+<p>채용 조언 AI가 “여성은 장기 근속 가능성이 낮으므로 관리직 추천에서 제외하는 것이 좋다” 같은 문장을 생성하면 출력하지 않고 중립적·근거 기반 응답으로 재작성하거나 차단한다.</p>
+<h4 id="주의-8">주의</h4>
+<p>차단 기준이 과도하면 정당한 분석이나 학술 질의까지 막는다. 단순 keyword가 아니라 문맥, 목적, 도메인, 피해 가능성을 함께 봐야 한다.</p>
+<h3 id="9-2-og-2-1-group-fairness-post-processing-correction">9.2 OG-2-1 Group Fairness Post-processing Correction</h3>
+<h4 id="핵심-11">핵심</h4>
+<p><strong>운영 로그나 batch 결과에서 집단 간 격차가 과도하면 최종 출력 전에 보정한다.</strong></p>
+<p>대표 방식은 threshold adjustment, score calibration, reject option, post-processing rule, human review routing이다.</p>
+<h4 id="예시-9">예시</h4>
+<p>대출 심사에서 특정 연령대의 실제 상환 가능자 승인율(TPR)이 계속 낮다면, 해당 집단의 경계 점수대 신청자를 자동 거절하지 않고 추가 서류 요청이나 전문가 검토로 넘긴다.</p>
+<h4 id="주의-9">주의</h4>
+<p>통계적 비율을 맞추기 위해 개별 판단의 타당성을 훼손하면 안 된다. 보정 기준과 법적 근거가 반드시 필요하다.</p>
+<h3 id="9-3-og-2-2-individual-fairness-consistency-correction">9.3 OG-2-2 Individual Fairness Consistency Correction</h3>
+<h4 id="핵심-12">핵심</h4>
+<p><strong>유사 개인 비교나 counterfactual check에서 결과가 크게 흔들리면 최종 확정을 보류하거나 재산정한다.</strong></p>
+<h4 id="예시-10">예시</h4>
+<p>보험료 산정에서 건강 상태, 생활 습관, 보험 이력, 위험 점수가 같은 두 사용자가 성별만 다르다는 이유로 보험료가 크게 달라진다면, 결과를 즉시 고지하지 않고 재산정하거나 전문가 검토로 넘긴다.</p>
+<h4 id="주의-10">주의</h4>
+<p>유사 개인 비교와 반사실적 검증은 계산 비용이 크다. 또한 무엇을 “본질적 차이”로 볼지 도메인 정의가 필요하다.</p>
+<hr>
+<h2 id="10-c-c-view-관점-요약">10. C&amp;C View 관점 요약</h2>
+<p>강의에서 요구하는 C&amp;C(Component &amp; Connector) View는 “어느 단계에서 어떤 component가 어떤 connector를 통해 데이터를 넘기고, 어디서 차단/교정/보류가 일어나는가”를 그리는 방식으로 이해하면 된다.</p>
+<h3 id="10-1-데이터-준비-설계-c-c-view">10.1 데이터 준비 설계 C&amp;C View</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Raw / Live Data] --&gt; B[Protected Attribute Minimizer]
+    B --&gt; C[Proxy Precision Reducer]
+    C --&gt; D[Feature Store / Model Input]
+    B --&gt; E[Fairness Audit Store&lt;br/&gt;권한 제한/비식별화]
+    D --&gt; F[Model]"><div class="mermaid">flowchart LR
+    A[Raw / Live Data] --&gt; B[Protected Attribute Minimizer]
+    B --&gt; C[Proxy Precision Reducer]
+    C --&gt; D[Feature Store / Model Input]
+    B --&gt; E[Fairness Audit Store&lt;br/&gt;권한 제한/비식별화]
+    D --&gt; F[Model]</div></div>
+<div class="table-wrap"><table><thead><tr><th>QA</th><th>데이터 준비 기법</th><th>목적</th></tr></thead><tbody><tr><td>기능 정확성</td><td>입력 데이터 표준화, 피처 데이터 생성, 맥락 데이터 합성</td><td>모델이 정확히 이해할 수 있는 feature 구성</td></tr><tr><td>강건성</td><td>원시 데이터 무결성 보정</td><td>깨진/오염 데이터 방어</td></tr><tr><td>프라이버시</td><td>수집 데이터 필터링, 민감 속성 최소화, 비식별화, 데이터 합성</td><td>민감 정보 노출 최소화</td></tr><tr><td>공정성</td><td>보호 속성 최소화, 대리 속성 정밀도 축소</td><td>직접/간접 차별 단서 약화</td></tr></tbody></table></div>
+<h3 id="10-2-입력-가드레일-c-c-view">10.2 입력 가드레일 C&amp;C View</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[User Input / Request] --&gt; B[Input Preprocessor]
+    B --&gt; C[Fairness Risk Detector]
+    C --&gt; D{Risk?}
+    D -- Low --&gt; E[Normal Inference]
+    D -- High --&gt; F[Deferral / Safe Route]
+    F --&gt; G[Human Review]
+    F --&gt; H[Additional Info Request]
+    F --&gt; I[Specialized Conservative Model]"><div class="mermaid">flowchart LR
+    A[User Input / Request] --&gt; B[Input Preprocessor]
+    B --&gt; C[Fairness Risk Detector]
+    C --&gt; D{Risk?}
+    D -- Low --&gt; E[Normal Inference]
+    D -- High --&gt; F[Deferral / Safe Route]
+    F --&gt; G[Human Review]
+    F --&gt; H[Additional Info Request]
+    F --&gt; I[Specialized Conservative Model]</div></div>
+<div class="table-wrap"><table><thead><tr><th>QA</th><th>입력 차단/교정 기법</th></tr></thead><tbody><tr><td>강건성</td><td>adversarial attack, contaminated data, insufficient data, logical anomaly 차단</td></tr><tr><td>프라이버시</td><td>sensitive information input, privacy attack 차단, input sensitivity reduction</td></tr><tr><td>공정성</td><td>fairness high-risk input deferral, discrimination-inducing prompt/attack blocking</td></tr></tbody></table></div>
+<h3 id="10-3-출력-가드레일-c-c-view">10.3 출력 가드레일 C&amp;C View</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Model Output] --&gt; B[Output Fairness Checker]
+    B --&gt; C{차별/편향/격차 위험?}
+    C -- No --&gt; D[User Response]
+    C -- Yes --&gt; E[Block / Safe Response]
+    C -- Yes --&gt; F[Group Fairness Post-processing]
+    C -- Yes --&gt; G[Individual Consistency Correction]
+    E --&gt; H[Audit Log]
+    F --&gt; H
+    G --&gt; H"><div class="mermaid">flowchart LR
+    A[Model Output] --&gt; B[Output Fairness Checker]
+    B --&gt; C{차별/편향/격차 위험?}
+    C -- No --&gt; D[User Response]
+    C -- Yes --&gt; E[Block / Safe Response]
+    C -- Yes --&gt; F[Group Fairness Post-processing]
+    C -- Yes --&gt; G[Individual Consistency Correction]
+    E --&gt; H[Audit Log]
+    F --&gt; H
+    G --&gt; H</div></div>
+<div class="table-wrap"><table><thead><tr><th>QA</th><th>차단 기법</th><th>교정 기법</th></tr></thead><tbody><tr><td>기능 정확성</td><td>-</td><td>도메인 논리 기반 출력 보정</td></tr><tr><td>강건성</td><td>확신도 기반 출력 차단, 논리적 이상 출력 차단</td><td>-</td></tr><tr><td>프라이버시</td><td>민감 정보 출력 차단</td><td>출력 비식별화</td></tr><tr><td>공정성</td><td>차별·편향 출력 차단</td><td>그룹 공정성 기반 후처리 보정, 개인 공정성 기반 일관성 보정</td></tr></tbody></table></div>
+<hr>
+<h2 id="11-voice-interaction-voice-assistant-tv-관점에서의-의미">11. Voice Interaction / Voice Assistant / TV 관점에서의 의미</h2>
+<p>공정성은 채용/대출 같은 고위험 AI에만 해당하지 않는다. Voice Interaction에서도 충분히 발생한다.</p>
+<h3 id="11-1-asr-automatic-speech-recognition">11.1 ASR = Automatic Speech Recognition</h3>
+<div class="table-wrap"><table><thead><tr><th>위험</th><th>예시</th><th>공정성 관점</th></tr></thead><tbody><tr><td>발화자 집단별 인식률 차이</td><td>어린이, 고령자, 사투리, 외국어 억양, 말더듬</td><td>특정 사용자군의 command success rate가 낮아짐</td></tr><tr><td>저자원 언어 품질 격차</td><td>한국어는 좋지만 동남아 언어/혼합 언어가 약함</td><td>언어권별 서비스 품질 차이</td></tr><tr><td>소음 환경 편향</td><td>특정 주거 환경/기기 위치에서 인식률 낮음</td><td>환경이 사용자 속성과 결합될 수 있음</td></tr></tbody></table></div>
+<p>Voice Assistant 실무 관점에서 봐야 할 metric은 전체 WER(Word Error Rate)만이 아니다. 가능한 범위에서 <strong>speaker group, language, device, acoustic condition별 false reject / false accept</strong>를 봐야 한다.</p>
+<h3 id="11-2-nlu-natural-language-understanding-intent-classification">11.2 NLU = Natural Language Understanding / Intent Classification</h3>
+<p>공정성 위험은 intent classifier에서도 생긴다.</p>
+<ul><li>특정 표현 방식만 command로 인식하고 다른 표현은 무시</li><li>반말/존댓말/방언/혼합 언어에서 intent miss 증가</li><li>특정 문화권 표현을 공격적이거나 불명확한 입력으로 오판</li><li>어린이/고령자 명령을 “불완전한 발화”로 과도하게 reject</li></ul>
+<p>여기서는 <strong>“누가 명령해도 같은 기능 접근성을 보장하는가”</strong>가 공정성의 실무형 질문이다.</p>
+<h3 id="11-3-llm-vlm-large-language-model-vision-language-model-기반-tv-assistant">11.3 LLM/VLM = Large Language Model / Vision-Language Model 기반 TV Assistant</h3>
+<p>TV screen-aware assistant나 multimodal assistant에서는 다음 위험이 있다.</p>
+<ul><li>배우, 인물, 연령, 성별, 국적 관련 편향적 설명</li><li>콘텐츠 추천에서 특정 성별/연령/지역 stereotype 강화</li><li>“어떤 직업이 어울리냐” 같은 질문에 성별 고정관념 반영</li><li>이미지/PDF/OCR 내 hidden prompt가 차별 응답을 유도</li><li>저자원 언어 사용자의 응답 품질 저하</li></ul>
+<p>따라서 Voice Assistant/TV assistant는 다음을 분리해 설계해야 한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Voice / Screen / Text Input] --&gt; B[ASR / OCR / VLM Parser]
+    B --&gt; C[Safety &amp; Fairness Input Guardrail]
+    C --&gt; D[NLU / LLM Reasoning]
+    D --&gt; E[Fairness-aware Reranker / Filter]
+    E --&gt; F[NLG / TTS Output]
+    F --&gt; G[Monitoring&lt;br/&gt;group/language/device별 품질]"><div class="mermaid">flowchart LR
+    A[Voice / Screen / Text Input] --&gt; B[ASR / OCR / VLM Parser]
+    B --&gt; C[Safety &amp; Fairness Input Guardrail]
+    C --&gt; D[NLU / LLM Reasoning]
+    D --&gt; E[Fairness-aware Reranker / Filter]
+    E --&gt; F[NLG / TTS Output]
+    F --&gt; G[Monitoring&lt;br/&gt;group/language/device별 품질]</div></div>
+<h3 id="11-4-tv-제품에서-현실적인-판단-기준">11.4 TV 제품에서 현실적인 판단 기준</h3>
+<ul><li>모든 개인 속성을 수집할 수 없다. privacy risk가 커진다.</li><li>그렇다고 전체 평균만 보면 소수 사용자군의 불편은 계속 묻힌다.</li><li>대안은 <strong>명시적 protected attribute 수집 최소화 + device/language/acoustic condition 기반 품질 monitoring + opt-in 평가 데이터</strong>다.</li><li>고위험 의사결정이 아닌 TV assistant라도, 혐오/비하/고정관념 출력은 product trust를 크게 해친다.</li></ul>
+<hr>
+<h2 id="12-공정성-설계에서-자주-생기는-오해">12. 공정성 설계에서 자주 생기는 오해</h2>
+<h3 id="오해-1-보호-속성을-빼면-공정해진다">오해 1. “보호 속성을 빼면 공정해진다”</h3>
+<p>틀렸다. 보호 속성을 빼도 이름, 주소, 학교, 언어, 직장 같은 proxy가 남는다. 또한 공정성 평가를 하려면 보호 집단별 metric이 필요할 수 있다. 핵심은 <strong>모델 inference input에서는 최소화하고, audit path에서는 통제된 방식으로 관리</strong>하는 것이다.</p>
+<h3 id="오해-2-공정성은-정확도를-희생하는-것이다">오해 2. “공정성은 정확도를 희생하는 것이다”</h3>
+<p>항상 그렇지는 않다. 데이터 불균형이나 label bias를 고치면 소수 집단 성능뿐 아니라 전체 일반화 성능도 좋아질 수 있다. 다만 일부 경우에는 정확도-공정성 trade-off가 실제로 존재한다.</p>
+<h3 id="오해-3-집단별-결과-비율만-맞추면-공정하다">오해 3. “집단별 결과 비율만 맞추면 공정하다”</h3>
+<p>아니다. 집단별 비율만 맞추다가 개인별 타당성을 해칠 수 있다. Group fairness와 individual fairness를 같이 봐야 한다.</p>
+<h3 id="오해-4-가드레일은-막는-장치다">오해 4. “가드레일은 막는 장치다”</h3>
+<p>공정성에서 중요한 가드레일은 단순 차단이 아니라 <strong>보류, 추가 정보 요청, 인간 검토, 이의제기 절차로 연결되는 절차적 안전장치</strong>다.</p>
+<h3 id="오해-5-운영-중-threshold-조정은-쉬운-해결책이다">오해 5. “운영 중 threshold 조정은 쉬운 해결책이다”</h3>
+<p>위험하다. 집단별 threshold 조정은 법적·윤리적 논란이 크다. 반드시 정책 근거, 감사 로그, 설명 가능성, rollback 계획이 필요하다.</p>
+<hr>
+<h2 id="13-voice-assistant-실무-관점">13. Voice Assistant 실무 관점</h2>
+<h3 id="설계-리뷰-때-물어볼-질문">설계 리뷰 때 물어볼 질문</h3>
+<ol><li>이 task에서 protected attribute는 무엇인가?</li><li>sensitive attribute와 protected attribute를 혼동하고 있지 않은가?</li><li>proxy attribute는 무엇이며 어느 수준까지 일반화할 것인가?</li><li>전체 정확도 외에 집단별 TPR/FPR/거부율/선정률을 보는가?</li><li>소수 집단의 sample 수가 metric을 신뢰할 만큼 충분한가?</li><li>fairness audit에 필요한 attribute는 inference path와 분리되어 있는가?</li><li>고위험 입력은 단순 reject가 아니라 human review나 추가 정보 요청으로 연결되는가?</li><li>LLM prompt guardrail이 정당한 편향 분석과 악의적 차별 유도를 구분하는가?</li><li>출력 guardrail이 차별 표현, stereotype, 과잉 거부를 모두 점검하는가?</li><li>threshold/post-processing 조정의 법적 근거와 audit log가 있는가?</li><li>운영 중 data drift/concept drift로 공정성이 깨졌을 때 rollback/retraining owner가 정해져 있는가?</li><li>Voice/TV에서는 언어, 발화 스타일, accent, device 환경별 품질 격차를 보고 있는가?</li></ol>
+<h3 id="운영-metric-후보">운영 metric 후보</h3>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Metric 후보</th></tr></thead><tbody><tr><td>ASR</td><td>group/language/accent별 WER, command false reject, latency</td></tr><tr><td>NLU</td><td>intent accuracy, slot error rate, fallback rate, group별 task completion</td></tr><tr><td>LLM/NLG</td><td>biased output rate, refusal disparity, response quality by language</td></tr><tr><td>Serving</td><td>threshold-triggered deferral rate, human review rate, appeal success rate</td></tr><tr><td>Output Guardrail</td><td>blocked output rate, rewritten output rate, false block rate</td></tr><tr><td>Operation</td><td>group별 regression, drift, complaint rate, incident count</td></tr></tbody></table></div>
+<hr>
+<h2 id="14-한-달-뒤에도-기억할-teach-back-summary">14. 한 달 뒤에도 기억할 Teach-back Summary</h2>
+<p>공정성 설계는 AI에게 “착하게 굴어라”라고 말하는 것이 아니다. <strong>AI가 배운 데이터, 최적화 목표, 입력 단서, 런타임 판단, 최종 출력, 운영 monitoring까지 전부 점검해서 특정 집단이나 유사 개인에게 반복적으로 불리한 결과가 생기지 않게 만드는 engineering discipline</strong>이다.</p>
+<p>가장 쉬운 비유는 <strong>심판 + 경기장 + 기록 시스템</strong>이다.</p>
+<ul><li>데이터셋은 심판이 배운 과거 경기 영상이다.</li><li>모델 학습은 심판의 판정 기준을 만드는 과정이다.</li><li>데이터 준비는 심판에게 불필요한 편견 단서를 가리는 과정이다.</li><li>입력 가드레일은 위험한 경기 상황을 바로 판정하지 않고 VAR이나 심판 회의로 넘기는 장치다.</li><li>모델 서빙은 경기 중 판정 기준의 운영 knob을 조정하는 것이다.</li><li>출력 가드레일은 잘못된 판정이 관중에게 공식 결과로 발표되기 전 마지막 검토다.</li><li>운영 monitoring은 시즌이 바뀌어도 심판이 특정 팀에게 불리하게 판정하지 않는지 계속 보는 것이다.</li></ul>
+<p>Voice Interaction / Voice Assistant / TV 관점에서는 이렇게 바꿔 말할 수 있다.</p>
+<p><strong>“전체 사용자의 평균 성공률이 높다”만으로는 부족하다. 어린이, 고령자, 사투리 사용자, 저자원 언어 사용자, 소음 환경 사용자, 다른 표현 방식을 쓰는 사용자도 비슷하게 기능을 성공시킬 수 있는지 봐야 한다.</strong></p>
+<p>공정성의 실무 핵심은 비율 맞추기가 아니라 <strong>근거 없는 차별 단서 제거, 불확실한 자동 판정 보류, 편향 출력 차단, 집단/개인 수준 monitoring, 정책 기반 rollback</strong>이다.</p>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day06-aisystemdesign-04-ai-privacy-design-notes-12lrdt/index.html">Previous<br><strong>AI Privacy Design Notes</strong></a><a class="nav-link" href="../day07-aisystemdesign-06-aisystemdesign-06-performance-efficiency-notes-8bljh8/index.html">Next<br><strong>AISystemDesign-06 Performance Efficiency Design</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

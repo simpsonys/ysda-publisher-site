@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AISystemDesign-07 AI 설계 — 시스템 운영 상세 학습 노트 - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY07-AISystemDesign/07-AISystemDesign_07_AI_System_Operation_Notes.md</p>
+    <h1>AISystemDesign-07 AI 설계 — 시스템 운영 상세 학습 노트</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:05:28 UTC</span>
+      <span>26 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day07-aisystemdesign.html">Day 7 — AI System Design</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#0-한-줄-핵심">0. 한 줄 핵심</a></li><li class="toc-item toc-l2"><a href="#1-가장-중요한-mental-picture">1. 가장 중요한 mental picture</a></li><li class="toc-item toc-l2"><a href="#2-전체-구조-monitor-act-learn">2. 전체 구조: Monitor → Act → Learn</a></li><li class="toc-item toc-l2"><a href="#3-기능-정확성-운영">3. 기능 정확성 운영</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#3-1-essence">3.1 Essence</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-drift-기반-정확성-모니터링">4. Drift 기반 정확성 모니터링</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#4-1-한-줄-핵심">4.1 한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#4-2-비유">4.2 비유</a></li><li class="toc-item toc-l3"><a href="#4-3-drift의-3종류">4.3 Drift의 3종류</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#4-3-1-data-drift-p-x">4.3.1 Data Drift — P(X)</a></li><li class="toc-item toc-l4"><a href="#4-3-2-target-drift-p-y">4.3.2 Target Drift — P(Y)</a></li><li class="toc-item toc-l4"><a href="#4-3-3-concept-drift-p-y-x">4.3.3 Concept Drift — P(Y|X)</a></li></ol></li><li class="toc-item toc-l3"><a href="#4-4-drift-monitoring의-목적">4.4 Drift monitoring의 목적</a></li><li class="toc-item toc-l3"><a href="#4-5-주의-변동과-결함은-다르다">4.5 주의: 변동과 결함은 다르다</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-confidence-기반-정확성-모니터링">5. Confidence 기반 정확성 모니터링</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#5-1-한-줄-핵심">5.1 한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#5-2-비유">5.2 비유</a></li><li class="toc-item toc-l3"><a href="#5-3-confidence가-왜-필요한가">5.3 Confidence가 왜 필요한가?</a></li><li class="toc-item toc-l3"><a href="#5-4-모델-유형별-confidence">5.4 모델 유형별 Confidence</a></li><li class="toc-item toc-l3"><a href="#5-5-중요한-함정-softmax-확률은-진짜-확률이-아닐-수-있다">5.5 중요한 함정: Softmax 확률은 진짜 확률이 아닐 수 있다</a></li><li class="toc-item toc-l3"><a href="#5-6-calibration이란">5.6 Calibration이란?</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-drift-vs-confidence-외부-변화-vs-내부-불안">6. Drift vs Confidence: 외부 변화 vs 내부 불안</a></li><li class="toc-item toc-l2"><a href="#7-정확도-강화를-위한-운영-조치">7. 정확도 강화를 위한 운영 조치</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#7-1-낮은-심각도-판단-임계치-강화">7.1 낮은 심각도: 판단 임계치 강화</a></li><li class="toc-item toc-l3"><a href="#7-2-중간-심각도-정확성-강화-모델로-교체">7.2 중간 심각도: 정확성 강화 모델로 교체</a></li><li class="toc-item toc-l3"><a href="#7-3-높은-심각도-정확성-강화-재학습">7.3 높은 심각도: 정확성 강화 재학습</a></li></ol></li><li class="toc-item toc-l2"><a href="#8-실습-r1-r7-해석">8. 실습 R1~R7 해석</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#8-1-case별-해석">8.1 Case별 해석</a></li><li class="toc-item toc-l3"><a href="#8-2-왜-concept-drift가-특히-위험한가">8.2 왜 Concept Drift가 특히 위험한가?</a></li></ol></li><li class="toc-item toc-l2"><a href="#9-강건성-운영">9. 강건성 운영</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#9-1-한-줄-핵심">9.1 한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#9-2-강건성-운영-조치-4종">9.2 강건성 운영 조치 4종</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#9-2-1-추론-수용성-제한">9.2.1 추론 수용성 제한</a></li><li class="toc-item toc-l4"><a href="#9-2-2-강건성-강화-모델-교체">9.2.2 강건성 강화 모델 교체</a></li><li class="toc-item toc-l4"><a href="#9-2-3-강건성-강화-재학습">9.2.3 강건성 강화 재학습</a></li><li class="toc-item toc-l4"><a href="#9-2-4-서빙-플랫폼-안정성-강화">9.2.4 서빙 플랫폼 안정성 강화</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#10-프라이버시-운영">10. 프라이버시 운영</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#10-1-한-줄-핵심">10.1 한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#10-2-민감-정보-유출-모니터링">10.2 민감 정보 유출 모니터링</a></li><li class="toc-item toc-l3"><a href="#10-3-프라이버시-추론-공격-모니터링">10.3 프라이버시 추론 공격 모니터링</a></li><li class="toc-item toc-l3"><a href="#10-4-dp-differential-privacy-예산-추적">10.4 DP = Differential Privacy 예산 추적</a></li><li class="toc-item toc-l3"><a href="#10-5-프라이버시-강화-모델로-교체">10.5 프라이버시 강화 모델로 교체</a></li></ol></li><li class="toc-item toc-l2"><a href="#11-공정성-운영">11. 공정성 운영</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#11-1-한-줄-핵심">11.1 한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#11-2-그룹-공정성-지표-모니터링">11.2 그룹 공정성 지표 모니터링</a></li><li class="toc-item toc-l3"><a href="#11-3-개인-공정성-지표-모니터링">11.3 개인 공정성 지표 모니터링</a></li><li class="toc-item toc-l3"><a href="#11-4-voice-assistant에서-공정성은-꽤-현실적인-문제다">11.4 Voice Assistant에서 공정성은 꽤 현실적인 문제다</a></li><li class="toc-item toc-l3"><a href="#11-5-공정성-강화를-위한-추론-동작-조정">11.5 공정성 강화를 위한 추론 동작 조정</a></li><li class="toc-item toc-l3"><a href="#11-6-공정성-강화-모델로-교체">11.6 공정성 강화 모델로 교체</a></li></ol></li><li class="toc-item toc-l2"><a href="#12-수행-효율성-운영">12. 수행 효율성 운영</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#12-1-한-줄-핵심">12.1 한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#12-2-추론-시간-및-용량-모니터링">12.2 추론 시간 및 용량 모니터링</a></li><li class="toc-item toc-l3"><a href="#12-3-추론-자원-활용-모니터링">12.3 추론 자원 활용 모니터링</a></li><li class="toc-item toc-l3"><a href="#12-4-추론-동작-제어">12.4 추론 동작 제어</a></li><li class="toc-item toc-l3"><a href="#12-5-수행-효율성-강화-모델로-교체">12.5 수행 효율성 강화 모델로 교체</a></li><li class="toc-item toc-l3"><a href="#12-6-서빙-플랫폼-성능-강화">12.6 서빙 플랫폼 성능 강화</a></li></ol></li><li class="toc-item toc-l2"><a href="#13-품질-속성-간-trade-off">13. 품질 속성 간 Trade-off</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#13-1-모델-운영은-점-하나를-고르는-문제가-아니다">13.1 모델 운영은 점 하나를 고르는 문제가 아니다</a></li></ol></li><li class="toc-item toc-l2"><a href="#14-voice-assistant-voice-service-관점의-운영-아키텍처">14. Voice Assistant / Voice Service 관점의 운영 아키텍처</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#14-1-전체-관제-포인트">14.1 전체 관제 포인트</a></li><li class="toc-item toc-l3"><a href="#14-2-각-layer에서-봐야-할-운영-지표">14.2 각 layer에서 봐야 할 운영 지표</a></li></ol></li><li class="toc-item toc-l2"><a href="#15-운영-설계에서-반드시-물어야-할-질문">15. 운영 설계에서 반드시 물어야 할 질문</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#15-1-정확성">15.1 정확성</a></li><li class="toc-item toc-l3"><a href="#15-2-강건성">15.2 강건성</a></li><li class="toc-item toc-l3"><a href="#15-3-프라이버시">15.3 프라이버시</a></li><li class="toc-item toc-l3"><a href="#15-4-공정성">15.4 공정성</a></li><li class="toc-item toc-l3"><a href="#15-5-수행-효율성">15.5 수행 효율성</a></li></ol></li><li class="toc-item toc-l2"><a href="#16-실무적으로-가장-중요한-운영-원칙">16. 실무적으로 가장 중요한 운영 원칙</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#16-1-평균보다-tail을-봐라">16.1 평균보다 tail을 봐라</a></li><li class="toc-item toc-l3"><a href="#16-2-model-issue와-system-issue를-구분하라">16.2 Model issue와 System issue를 구분하라</a></li><li class="toc-item toc-l3"><a href="#16-3-운영-조치는-단계적으로-해야-한다">16.3 운영 조치는 단계적으로 해야 한다</a></li></ol></li><li class="toc-item toc-l2"><a href="#17-강의-내용을-한-장으로-압축">17. 강의 내용을 한 장으로 압축</a></li><li class="toc-item toc-l2"><a href="#18-teach-back-summary">18. Teach-back summary</a></li><li class="toc-item toc-l2"><a href="#19-이번-강의에서-꼭-남겨야-할-7개-문장">19. 이번 강의에서 꼭 남겨야 할 7개 문장</a></li><li class="toc-item toc-l2"><a href="#21-기억용-비유-모음">21. 기억용 비유 모음</a></li><li class="toc-item toc-l2"><a href="#22-실무-적용-예-voice-assistant-운영-runbook-초안">22. 실무 적용 예: Voice Assistant 운영 Runbook 초안</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#상황-a-특정-device에서-command-success-rate-급락">상황 A: 특정 device에서 command success rate 급락</a></li><li class="toc-item toc-l3"><a href="#상황-b-특정-지역-언어에서-asr-실패-증가">상황 B: 특정 지역/언어에서 ASR 실패 증가</a></li><li class="toc-item toc-l3"><a href="#상황-c-llm-응답에서-개인정보-노출-의심">상황 C: LLM 응답에서 개인정보 노출 의심</a></li><li class="toc-item toc-l3"><a href="#상황-d-p99-latency-급증">상황 D: P99 latency 급증</a></li></ol></li><li class="toc-item toc-l2"><a href="#23-이-강의에서-헷갈리기-쉬운-지점">23. 이 강의에서 헷갈리기 쉬운 지점</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#23-1-drift-monitoring은-accuracy-monitoring이지만-accuracy를-직접-재는-것이-아니다">23.1 Drift monitoring은 accuracy monitoring이지만 accuracy를 직접 재는 것이 아니다</a></li><li class="toc-item toc-l3"><a href="#23-2-confidence가-높다고-맞는-것은-아니다">23.2 Confidence가 높다고 맞는 것은 아니다</a></li><li class="toc-item toc-l3"><a href="#23-3-threshold-강화는-품질을-올리는-것이-아니라-위험-노출을-줄이는-것이다">23.3 Threshold 강화는 품질을 올리는 것이 아니라 위험 노출을 줄이는 것이다</a></li><li class="toc-item toc-l3"><a href="#23-4-모델-교체는-기술-조치이면서-제품-정책-조치다">23.4 모델 교체는 기술 조치이면서 제품 정책 조치다</a></li><li class="toc-item toc-l3"><a href="#23-5-재학습은-마지막-카드에-가깝다">23.5 재학습은 마지막 카드에 가깝다</a></li></ol></li><li class="toc-item toc-l2"><a href="#24-최종-결론">24. 최종 결론</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h1 id="aisystemdesign-07-ai-설계-시스템-운영-상세-학습-노트">AISystemDesign-07 AI 설계 — 시스템 운영 상세 학습 노트</h1>
+<h2 id="0-한-줄-핵심">0. 한 줄 핵심</h2>
+<p><strong>AI 시스템 운영 설계는 “모델을 배포한 뒤에도 계속 망가지지 않게 감시하고, 위험 징후가 보이면 즉시 조치하고, 필요하면 모델 자체를 교체/재학습하는 운영 체계”다.</strong></p>
+<p>배포는 끝이 아니라 시작이다. Software는 배포 후 bug fix 중심이지만, AI는 배포 후에도 <strong>세상, 사용자, 데이터, 비용, 법적 리스크, 사회적 기준</strong>이 계속 바뀐다. 그래서 AI 운영은 단순 서버 모니터링이 아니라 <strong>지능의 상태를 관제하는 일</strong>에 가깝다.</p>
+<hr>
+<h2 id="1-가장-중요한-mental-picture">1. 가장 중요한 mental picture</h2>
+<p>AI 운영을 <strong>병원 ICU = Intensive Care Unit</strong>으로 보면 된다.</p>
+<div class="table-wrap"><table><thead><tr><th>AI 운영 요소</th><th>ICU 비유</th><th>실제 의미</th></tr></thead><tbody><tr><td>Monitoring</td><td>심박수/혈압/산소포화도 감시</td><td>Drift, confidence, latency, privacy leak, fairness gap 감시</td></tr><tr><td>Threshold 조정</td><td>산소 공급량 조절</td><td>불확실한 판단을 덜 통과시킴</td></tr><tr><td>Model switching</td><td>일반 병동 → 중환자 치료</td><td>더 정확/안전/공정/경량 모델로 전환</td></tr><tr><td>Retraining</td><td>재활 치료/수술</td><td>모델의 지식 구조를 다시 고침</td></tr><tr><td>Rollback</td><td>치료법 부작용 시 이전 치료로 복귀</td><td>새 모델/정책 문제가 있으면 이전 버전으로 복귀</td></tr></tbody></table></div>
+<p>핵심은 이것이다.</p>
+<blockquote><p><strong>모델이 틀리는 순간을 기다려서 고치는 것이 아니라, 틀리기 시작할 조짐을 먼저 잡는 것.</strong></p></blockquote>
+<hr>
+<h2 id="2-전체-구조-monitor-act-learn">2. 전체 구조: Monitor → Act → Learn</h2>
+<p>강의 전체는 품질 속성별로 비슷한 패턴을 반복한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Live Requests] --&gt; B[Monitoring]
+    B --&gt; C{Risk Signal?}
+    C -- No --&gt; D[Continue Serving]
+    C -- Low --&gt; E[Runtime Control]
+    C -- Medium --&gt; F[Switch Model / Route]
+    C -- High --&gt; G[Retrain / Redesign]
+    E --&gt; H[Observe Again]
+    F --&gt; H
+    G --&gt; I[Validate / Deploy / Rollback Plan]
+    I --&gt; H"><div class="mermaid">flowchart LR
+    A[Live Requests] --&gt; B[Monitoring]
+    B --&gt; C{Risk Signal?}
+    C -- No --&gt; D[Continue Serving]
+    C -- Low --&gt; E[Runtime Control]
+    C -- Medium --&gt; F[Switch Model / Route]
+    C -- High --&gt; G[Retrain / Redesign]
+    E --&gt; H[Observe Again]
+    F --&gt; H
+    G --&gt; I[Validate / Deploy / Rollback Plan]
+    I --&gt; H</div></div>
+<p>이 패턴은 정확성, 강건성, 프라이버시, 공정성, 수행 효율성에 모두 적용된다.</p>
+<div class="table-wrap"><table><thead><tr><th>품질 속성</th><th>감시 대상</th><th>즉시 조치</th><th>중간 조치</th><th>근본 조치</th></tr></thead><tbody><tr><td>정확성</td><td>Drift, confidence</td><td>threshold 강화</td><td>정확성 강화 모델</td><td>재학습</td></tr><tr><td>강건성</td><td>공격/이상/가혹 환경</td><td>수용성 제한</td><td>robust model</td><td>edge case 재학습</td></tr><tr><td>프라이버시</td><td>민감정보 유출/추론 공격</td><td>필터 강화</td><td>privacy model</td><td>데이터 제거/비식별 재학습</td></tr><tr><td>공정성</td><td>집단/개인 불공정 지표</td><td>decision rule 조정</td><td>guardian model</td><td>bias feedback 재학습</td></tr><tr><td>수행 효율성</td><td>latency, TPS, resource</td><td>batching/cache 제어</td><td>lightweight model</td><td>scale-out/platform 강화</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-기능-정확성-운영">3. 기능 정확성 운영</h2>
+<h3 id="3-1-essence">3.1 Essence</h3>
+<p>정확성 운영은 <strong>모델이 아직 지금 세상에서도 맞는 판단을 하고 있는지</strong> 감시하고, 품질 저하 징후가 보이면 대응하는 체계다.</p>
+<p>강의는 크게 두 가지 monitoring을 다룬다.</p>
+<ol><li><strong>Drift 기반 정확성 모니터링</strong>
+<p>→ “세상이 변했는가?”</p></li><li><strong>Confidence 기반 정확성 모니터링</strong>
+<p>→ “모델이 당황하고 있는가?”</p></li></ol>
+<hr>
+<h2 id="4-drift-기반-정확성-모니터링">4. Drift 기반 정확성 모니터링</h2>
+<h3 id="4-1-한-줄-핵심">4.1 한 줄 핵심</h3>
+<p><strong>Drift monitoring은 모델이 학습했던 세상과 지금 들어오는 세상이 달라졌는지 보는 것이다.</strong></p>
+<h3 id="4-2-비유">4.2 비유</h3>
+<p>모델을 오래된 내비게이션이라고 생각하면 된다.</p>
+<ul><li>학습 당시 지도: 2024년 도로</li><li>운영 시점 현실: 2026년 새 도로, 공사, 일방통행 변경</li></ul>
+<p>내비게이션이 갑자기 바보가 된 것이 아니다. <strong>세상이 바뀌었는데 지도는 그대로인 것</strong>이다.</p>
+<p>AI에서도 마찬가지다. 모델은 학습 데이터의 세계관을 배운다. 운영 환경이 바뀌면 모델의 “상식”이 낡는다.</p>
+<hr>
+<h3 id="4-3-drift의-3종류">4.3 Drift의 3종류</h3>
+<h4 id="4-3-1-data-drift-p-x">4.3.1 Data Drift — P(X)</h4>
+<p><strong>입력 데이터의 분포가 바뀌는 것.</strong></p>
+<p>예:</p>
+<ul><li>카메라 모델이 바뀌어 이미지 밝기/색감이 달라짐</li><li>음성 서비스에서 새 마이크 array가 적용되어 noise profile이 달라짐</li><li>TV 사용자가 기존 리모컨 음성보다 far-field voice를 더 많이 쓰기 시작함</li><li>특정 국가/연령대 사용자 유입이 늘어 발화 패턴이 달라짐</li></ul>
+<p>Voice Assistant 관점:</p>
+<ul><li>ASR = Automatic Speech Recognition 입력 음성의 SNR = Signal-to-Noise Ratio가 바뀜</li><li>“켜줘/틀어줘/찾아줘” 같은 명령 패턴 비율이 바뀜</li><li>TV 주변 소음, 발화 거리, 방 구조, 가족 발화가 달라짐</li></ul>
+<p><strong>중요한 점:</strong> Data Drift는 정답이 없어도 감지할 수 있다. 입력 데이터의 통계만 보면 되기 때문이다.</p>
+<hr>
+<h4 id="4-3-2-target-drift-p-y">4.3.2 Target Drift — P(Y)</h4>
+<p><strong>예측해야 하는 결과의 분포가 바뀌는 것.</strong></p>
+<p>예:</p>
+<ul><li>예전에는 “날씨 알려줘”가 많았는데, 요즘은 “OTT에서 특정 콘텐츠 찾아줘”가 많아짐</li><li>특정 시즌에 스포츠/월드컵/선거 관련 intent가 급증함</li><li>신제품 출시 후 setup 관련 query가 폭증함</li></ul>
+<p>Voice Assistant 관점:</p>
+<ul><li>Intent distribution이 바뀐다.</li><li>Slot value 분포가 바뀐다.</li><li>특정 domain routing 비율이 바뀐다.</li></ul>
+<p>예:</p>
+<pre><code class="language-text">기존 운영:
+- TV control: 40%
+- Content search: 25%
+- Weather/info: 15%
+- SmartThings: 10%
+- 기타: 10%
+
+이벤트 이후:
+- Content search: 55%
+- TV control: 25%
+- Sports query: 15%
+- 기타: 5%</code></pre>
+<p>모델 입장에서는 “자주 나오던 문제”와 “드물게 나오던 문제”의 비중이 바뀐 것이다.</p>
+<hr>
+<h4 id="4-3-3-concept-drift-p-y-x">4.3.3 Concept Drift — P(Y|X)</h4>
+<p><strong>입력과 정답 사이의 관계 자체가 바뀌는 것.</strong></p>
+<p>이게 가장 위험하다.</p>
+<p>예:</p>
+<ul><li>특정 표현의 의미가 시대/지역/서비스 정책 때문에 바뀜</li><li>UI 개편 후 “위에 있는 거 틀어줘”의 대상이 달라짐</li><li>콘텐츠 provider policy 변경으로 같은 query라도 허용/차단 결과가 달라짐</li><li>“무료 영화 보여줘”가 예전에는 특정 앱 검색이었지만, 새 정책에서는 무료/구독 상태 확인이 필요해짐</li></ul>
+<p>Voice Assistant 관점:</p>
+<ul><li>같은 utterance라도 screen state, app state, policy가 바뀌면 정답 action이 바뀐다.</li><li>그래서 Concept Drift는 단순 model issue가 아니라 product/policy/runtime context issue일 수 있다.</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    X[Same user utterance&lt;br/&gt;이거 틀어줘] --&gt; C1[Old UI / Old Policy]
+    X --&gt; C2[New UI / New Policy]
+    C1 --&gt; Y1[Play highlighted content]
+    C2 --&gt; Y2[Open detail page or ask confirmation]"><div class="mermaid">flowchart TD
+    X[Same user utterance&lt;br/&gt;이거 틀어줘] --&gt; C1[Old UI / Old Policy]
+    X --&gt; C2[New UI / New Policy]
+    C1 --&gt; Y1[Play highlighted content]
+    C2 --&gt; Y2[Open detail page or ask confirmation]</div></div>
+<p><strong>핵심:</strong> Concept Drift는 “모델이 예전에는 맞았는데 지금은 틀리는” 대표 원인이다.</p>
+<hr>
+<h3 id="4-4-drift-monitoring의-목적">4.4 Drift monitoring의 목적</h3>
+<p>운영 환경에서는 정답 label이 늦게 들어오거나 아예 없을 때가 많다.</p>
+<p>예:</p>
+<ul><li>사용자가 command 실패 후 앱을 직접 조작했는지 바로 알기 어렵다.</li><li>ASR 결과가 틀렸는지 user correction이 없으면 모른다.</li><li>NLU = Natural Language Understanding intent가 맞았는지 explicit feedback이 없다.</li><li>추천/검색 결과가 만족스러웠는지 장기 행동으로 추론해야 한다.</li></ul>
+<p>그래서 drift monitoring은 <strong>정답이 없을 때도 위험 징후를 먼저 보는 장치</strong>다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Training Data World] --&gt; B[Model]
+    C[Live Data World] --&gt; D[Drift Detector]
+    A --&gt; D
+    D --&gt; E{World changed?}
+    E -- Minor --&gt; F[Observe]
+    E -- Significant --&gt; G[Alert / Threshold / Routing / Retrain]"><div class="mermaid">flowchart LR
+    A[Training Data World] --&gt; B[Model]
+    C[Live Data World] --&gt; D[Drift Detector]
+    A --&gt; D
+    D --&gt; E{World changed?}
+    E -- Minor --&gt; F[Observe]
+    E -- Significant --&gt; G[Alert / Threshold / Routing / Retrain]</div></div>
+<hr>
+<h3 id="4-5-주의-변동과-결함은-다르다">4.5 주의: 변동과 결함은 다르다</h3>
+<p>모든 distribution change가 문제는 아니다.</p>
+<p>예:</p>
+<ul><li>주말에는 콘텐츠 검색이 많다.</li><li>명절에는 가족/음식/교통 관련 query가 많다.</li><li>월드컵 기간에는 스포츠 query가 많다.</li><li>특정 시간대에는 volume control이 많다.</li></ul>
+<p>이건 정상적인 seasonality일 수 있다.</p>
+<p>따라서 운영자는 다음을 구분해야 한다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>의미</th><th>조치</th></tr></thead><tbody><tr><td>Normal variation</td><td>예상 가능한 일시 변동</td><td>관찰</td></tr><tr><td>Seasonal drift</td><td>반복되는 패턴 변화</td><td>seasonal baseline 적용</td></tr><tr><td>Data quality issue</td><td>log/input pipeline 이상</td><td>pipeline 점검</td></tr><tr><td>Real drift</td><td>모델 유효성 저하 가능</td><td>alert/action</td></tr><tr><td>Concept drift</td><td>정답 관계 변화</td><td>policy/model/data 재설계</td></tr></tbody></table></div>
+<p>Voice Assistant 실무 관점:</p>
+<ul><li>Drift가 생긴 feature가 실제 품질에 중요한가?</li><li>서비스 이벤트/캠페인/신제품 출시와 관련된 정상 변화인가?</li><li>client version, region, device model별로 분리해 봤는가?</li><li>ASR/NLU/Dialogue/Backend 중 어느 layer의 drift인가?</li><li>Retraining이 답인가, routing/policy/config 수정이 답인가?</li></ul>
+<hr>
+<h2 id="5-confidence-기반-정확성-모니터링">5. Confidence 기반 정확성 모니터링</h2>
+<h3 id="5-1-한-줄-핵심">5.1 한 줄 핵심</h3>
+<p><strong>Confidence monitoring은 모델이 자기 판단을 얼마나 확신하는지 보는 것이다.</strong></p>
+<h3 id="5-2-비유">5.2 비유</h3>
+<p>사람이 회의에서 답할 때를 생각하면 된다.</p>
+<ul><li>확신 있음: “이건 A입니다.”</li><li>애매함: “아마 A일 것 같은데요…”</li><li>모름: “판단이 어렵습니다.”</li></ul>
+<p>Confidence monitoring은 모델의 이런 “목소리 떨림”을 숫자로 보는 것이다.</p>
+<hr>
+<h3 id="5-3-confidence가-왜-필요한가">5.3 Confidence가 왜 필요한가?</h3>
+<p>정답 label은 늦게 오지만, 모델 confidence는 추론 시점에 바로 나온다.</p>
+<p>즉, confidence는 <strong>실시간 위험 온도계</strong>다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Input] --&gt; B[Model]
+    B --&gt; C[Prediction]
+    B --&gt; D[Confidence]
+    D --&gt; E{Low Confidence?}
+    E -- No --&gt; F[Serve Result]
+    E -- Yes --&gt; G[Ask Clarification / Fallback / Block]"><div class="mermaid">flowchart LR
+    A[Input] --&gt; B[Model]
+    B --&gt; C[Prediction]
+    B --&gt; D[Confidence]
+    D --&gt; E{Low Confidence?}
+    E -- No --&gt; F[Serve Result]
+    E -- Yes --&gt; G[Ask Clarification / Fallback / Block]</div></div>
+<p>Voice Assistant 예:</p>
+<ul><li>“거기서 그거 틀어줘” → screen context 없으면 confidence 낮음</li><li>배경 소음 때문에 ASR n-best가 흔들림 → NLU confidence 낮음</li><li>여러 app이 같은 콘텐츠를 제공함 → action confidence 낮음</li><li>user profile/context 부족 → personalization confidence 낮음</li></ul>
+<hr>
+<h3 id="5-4-모델-유형별-confidence">5.4 모델 유형별 Confidence</h3>
+<div class="table-wrap"><table><thead><tr><th>모델 유형</th><th>Confidence 예</th><th>직관</th></tr></thead><tbody><tr><td>DNN = Deep Neural Network</td><td>Softmax max probability</td><td>가장 높은 class 확률</td></tr><tr><td>Tree-based model</td><td>Vote ratio, Gini impurity</td><td>여러 tree가 얼마나 같은 결론을 냈는가</td></tr><tr><td>SVM = Support Vector Machine</td><td>Functional margin</td><td>decision boundary에서 얼마나 멀리 있는가</td></tr><tr><td>Bayesian model</td><td>Predictive variance</td><td>예측 분산이 작을수록 확신 높음</td></tr><tr><td>LLM = Large Language Model</td><td>Log-likelihood, Perplexity</td><td>다음 token을 얼마나 자연스럽게 예측하는가</td></tr></tbody></table></div>
+<hr>
+<h3 id="5-5-중요한-함정-softmax-확률은-진짜-확률이-아닐-수-있다">5.5 중요한 함정: Softmax 확률은 진짜 확률이 아닐 수 있다</h3>
+<p>DNN의 Softmax 0.95가 항상 “95% 맞다”는 뜻은 아니다.</p>
+<p>모델은 자주 <strong>overconfidence</strong>를 보인다.</p>
+<p>예:</p>
+<ul><li>처음 보는 입력인데도 0.99로 자신 있게 틀림</li><li>training distribution 밖인데도 확률을 높게 냄</li><li>adversarial input에 자신 있게 속음</li></ul>
+<p>그래서 강의에서 “보정된 모델의 확신도”라는 표현이 중요하다. 여기서 보정은 보통 <strong>calibration</strong>을 의미한다.</p>
+<h3 id="5-6-calibration이란">5.6 Calibration이란?</h3>
+<p><strong>모델 confidence와 실제 정답률을 맞추는 작업</strong>이다.</p>
+<p>예:</p>
+<ul><li>confidence 0.8인 샘플 100개 중 실제로 80개 정도 맞으면 well-calibrated</li><li>confidence 0.8인데 실제로 50개만 맞으면 overconfident</li><li>confidence 0.5인데 실제로 80개 맞으면 underconfident</li></ul>
+<p>Voice Assistant 운영에서는 calibration이 매우 중요하다.</p>
+<p>왜냐하면 threshold 기반 조치가 confidence에 의존하기 때문이다.</p>
+<pre><code class="language-text">잘못 보정된 confidence
+→ threshold를 올려도 위험한 오답이 통과하거나
+→ 정상 요청이 과도하게 차단됨</code></pre>
+<hr>
+<h2 id="6-drift-vs-confidence-외부-변화-vs-내부-불안">6. Drift vs Confidence: 외부 변화 vs 내부 불안</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>Drift Monitoring</th><th>Confidence Monitoring</th></tr></thead><tbody><tr><td>보는 것</td><td>세상이 바뀌었는가</td><td>모델이 당황하는가</td></tr><tr><td>관점</td><td>External</td><td>Internal</td></tr><tr><td>정답 필요 여부</td><td>없어도 가능</td><td>없어도 가능</td></tr><tr><td>대표 지표</td><td>P(X), P(Y), P(Y\</td><td>X) 변화</td><td>calibrated confidence 분포</td></tr><tr><td>장점</td><td>사전 감지 가능</td><td>실시간 개별 판단 가능</td></tr><tr><td>한계</td><td>변화가 성능 하락과 직접 연결되지는 않음</td><td>모델이 자신 있게 틀리면 감지 어려움</td></tr></tbody></table></div>
+<p>이 둘은 경쟁 관계가 아니라 보완 관계다.</p>
+<div class="mermaid-block" data-mermaid-source="quadrantChart
+    title Accuracy Risk Diagnosis
+    x-axis &quot;Low Drift&quot; --&gt; &quot;High Drift&quot;
+    y-axis &quot;Confidence Stable&quot; --&gt; &quot;Confidence Degraded&quot;
+    quadrant-1 &quot;즉시 대응&quot;
+    quadrant-2 &quot;모델 점검&quot;
+    quadrant-3 &quot;정상 운영&quot;
+    quadrant-4 &quot;과신 위험&quot;"><div class="mermaid">quadrantChart
+    title Accuracy Risk Diagnosis
+    x-axis &quot;Low Drift&quot; --&gt; &quot;High Drift&quot;
+    y-axis &quot;Confidence Stable&quot; --&gt; &quot;Confidence Degraded&quot;
+    quadrant-1 &quot;즉시 대응&quot;
+    quadrant-2 &quot;모델 점검&quot;
+    quadrant-3 &quot;정상 운영&quot;
+    quadrant-4 &quot;과신 위험&quot;</div></div>
+<p>사분면 해석은 아래처럼 읽으면 된다.</p>
+<ul><li><strong>즉시 대응</strong>: High Drift + Confidence Degraded
+<p>세상도 변했고 모델도 흔들림. 즉시 threshold 강화, fallback, model switching 검토.</p></li><li><strong>모델 점검</strong>: Low Drift + Confidence Degraded
+<p>세상은 크게 안 변했는데 모델이 불안정. 입력 품질, calibration, serving skew 점검.</p></li><li><strong>정상 운영</strong>: Low Drift + Confidence Stable
+<p>세상 변화도 작고 모델 confidence도 안정적.</p></li><li><strong>과신 위험</strong>: High Drift + Confidence Stable
+<p>세상은 변했는데 모델은 계속 자신만만. 가장 위험한 overconfidence 구간.</p></li></ul>
+<hr>
+<h2 id="7-정확도-강화를-위한-운영-조치">7. 정확도 강화를 위한 운영 조치</h2>
+<p>강의는 심각도에 따라 3단계 조치를 제시한다.</p>
+<h3 id="7-1-낮은-심각도-판단-임계치-강화">7.1 낮은 심각도: 판단 임계치 강화</h3>
+<p><strong>Confidence threshold를 올려 불확실한 결과를 덜 내보내는 것.</strong></p>
+<p>예:</p>
+<pre><code class="language-text">기존:
+confidence &gt;= 0.70이면 실행
+
+이상 징후 후:
+confidence &gt;= 0.85일 때만 실행
+그 미만은 clarification/fallback</code></pre>
+<p>Voice Assistant 예:</p>
+<ul><li>바로 실행하지 않고 “말씀하신 게 Netflix에서 재생하라는 뜻인가요?”라고 확인</li><li>high-risk action은 confirmation 요구</li><li>low confidence command는 검색 결과 제시로 fallback</li><li>smart home/device control은 더 엄격한 threshold 적용</li></ul>
+<p>장점:</p>
+<ul><li>초 단위로 적용 가능</li><li>config 변경으로 가능</li><li>위험한 오답을 빠르게 줄임</li></ul>
+<p>단점:</p>
+<ul><li>false reject 증가</li><li>사용자에게 “못 알아듣는다”는 인상 증가</li><li>friction 증가</li></ul>
+<hr>
+<h3 id="7-2-중간-심각도-정확성-강화-모델로-교체">7.2 중간 심각도: 정확성 강화 모델로 교체</h3>
+<p><strong>일반 모델이 불안정하면 더 강한 모델로 route를 바꾸는 것.</strong></p>
+<p>예:</p>
+<ul><li>on-device lightweight NLU → cloud larger NLU</li><li>general model → domain expert model</li><li>fast model → slower but accurate model</li><li>small ASR → noise-robust ASR</li><li>cheap LLM → high-quality LLM</li></ul>
+<p>Voice Assistant 구조 예:</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[User Request] --&gt; B[Fast Default Model]
+    B --&gt; C{Confidence / Risk}
+    C -- Safe --&gt; D[Execute]
+    C -- Ambiguous --&gt; E[Expert Model]
+    E --&gt; F{Still risky?}
+    F -- No --&gt; D
+    F -- Yes --&gt; G[Clarify / Fallback]"><div class="mermaid">flowchart TD
+    A[User Request] --&gt; B[Fast Default Model]
+    B --&gt; C{Confidence / Risk}
+    C -- Safe --&gt; D[Execute]
+    C -- Ambiguous --&gt; E[Expert Model]
+    E --&gt; F{Still risky?}
+    F -- No --&gt; D
+    F -- Yes --&gt; G[Clarify / Fallback]</div></div>
+<p>장점:</p>
+<ul><li>분 단위로 routing 변경 가능</li><li>재학습보다 빠름</li><li>edge case에서 품질 방어 가능</li></ul>
+<p>단점:</p>
+<ul><li>latency 증가</li><li>inference cost 증가</li><li>privacy risk 증가 가능</li><li>model consistency 관리 필요</li></ul>
+<hr>
+<h3 id="7-3-높은-심각도-정확성-강화-재학습">7.3 높은 심각도: 정확성 강화 재학습</h3>
+<p><strong>세상이 근본적으로 바뀌었으면 모델의 지식을 새 데이터로 업데이트해야 한다.</strong></p>
+<p>필요한 경우:</p>
+<ul><li>Concept Drift가 명확함</li><li>product policy/UI가 바뀜</li><li>특정 domain에서 반복 failure 발생</li><li>confidence threshold/model switching으로 해결 불가</li><li>user behavior가 장기적으로 바뀜</li></ul>
+<p>재학습은 가장 근본적인 해결책이지만 느리고 비용이 크다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>임계치 강화</th><th>모델 교체</th><th>재학습</th></tr></thead><tbody><tr><td>속도</td><td>초/분</td><td>분/시간</td><td>주/월</td></tr><tr><td>비용</td><td>낮음</td><td>중간~높음</td><td>높음</td></tr><tr><td>효과</td><td>임시 방어</td><td>상황별 안정화</td><td>근본 해결</td></tr><tr><td>위험</td><td>reject 증가</td><td>latency/cost 증가</td><td>regression 가능</td></tr></tbody></table></div>
+<hr>
+<h2 id="8-실습-r1-r7-해석">8. 실습 R1~R7 해석</h2>
+<p>강의 실습 표는 Data Drift, Target Drift, Concept Drift, Confidence 하락을 S/M/L로 주고 품질 수준을 추정하는 형태다.</p>
+<p>여기서 S/M/L은 문맥상 다음처럼 보는 것이 자연스럽다.</p>
+<div class="table-wrap"><table><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>S</td><td>Small / Stable / Safe 수준의 낮은 위험</td></tr><tr><td>M</td><td>Medium 위험</td></tr><tr><td>L</td><td>Large 위험</td></tr></tbody></table></div>
+<p>즉 L이 많을수록 품질 위험이 크다.</p>
+<h3 id="8-1-case별-해석">8.1 Case별 해석</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>상태</th><th>품질 추정</th><th>해석</th></tr></thead><tbody><tr><td>R1</td><td>모두 S</td><td>High</td><td>세상도 안정적이고 모델도 흔들리지 않음</td></tr><tr><td>R2</td><td>Data Drift만 M</td><td>High</td><td>입력 분포 변화는 있지만 아직 심각하지 않음</td></tr><tr><td>R3</td><td>Data Drift L + Confidence M</td><td>Mid</td><td>입력 세계가 크게 바뀌고 모델도 약간 흔들림</td></tr><tr><td>R4</td><td>Target Drift L + Confidence M</td><td>Mid</td><td>요청/정답 분포가 바뀌었지만 아직 내부 확신은 중간 수준</td></tr><tr><td>R5</td><td>Concept Drift L + Confidence L</td><td>Low</td><td>정답 관계가 바뀌고 모델도 크게 흔들림</td></tr><tr><td>R6</td><td>모두 M</td><td>Mid</td><td>전반적 불안정, 관찰과 부분 조치 필요</td></tr><tr><td>R7</td><td>모두 L</td><td>Low</td><td>운영 품질 위험이 높고 즉시 조치 필요</td></tr></tbody></table></div>
+<h3 id="8-2-왜-concept-drift가-특히-위험한가">8.2 왜 Concept Drift가 특히 위험한가?</h3>
+<p>Data Drift는 “들어오는 문제 모양이 달라짐”이다. Target Drift는 “문제 유형 비중이 달라짐”이다. Concept Drift는 “정답지가 바뀜”이다.</p>
+<p>정답지가 바뀐 상황에서 기존 모델을 계속 쓰면, 모델이 아무리 열심히 답해도 틀릴 가능성이 크다.</p>
+<hr>
+<h2 id="9-강건성-운영">9. 강건성 운영</h2>
+<h3 id="9-1-한-줄-핵심">9.1 한 줄 핵심</h3>
+<p><strong>강건성 운영은 모델이 공격, 이상 입력, 가혹 환경, resource pressure 속에서도 무너지지 않게 하는 운영 체계다.</strong></p>
+<p>정확성이 “평상시 잘 맞는가”라면, 강건성은 “비정상/가혹 상황에서도 버티는가”다.</p>
+<hr>
+<h3 id="9-2-강건성-운영-조치-4종">9.2 강건성 운영 조치 4종</h3>
+<h4 id="9-2-1-추론-수용성-제한">9.2.1 추론 수용성 제한</h4>
+<p>불확실성이 커지면 모델의 출력을 더 엄격하게 제한한다.</p>
+<p>예:</p>
+<ul><li>confidence threshold 상향</li><li>input/output guardrail 강화</li><li>이상 입력 차단</li><li>high-risk action confirmation</li><li>suspicious prompt 차단</li></ul>
+<p>Voice Assistant 예:</p>
+<ul><li>“모든 설정 초기화해” 같은 high-risk command는 confirmation 필수</li><li>화면 맥락이 불명확하면 action 실행 대신 질문</li><li>ASR confidence 낮으면 command execution 금지</li><li>아이 발화/TV 소음/광고 음성 등 command-or-not ambiguity가 있으면 보수적으로 판단</li></ul>
+<hr>
+<h4 id="9-2-2-강건성-강화-모델-교체">9.2.2 강건성 강화 모델 교체</h4>
+<p>특정 가혹 환경에 강한 모델로 바꾼다.</p>
+<p>예:</p>
+<ul><li>야간/폭설 이미지에 특화된 vision model</li><li>noise robust ASR</li><li>adversarial training된 classifier</li><li>domain-specific ensemble</li><li>out-of-distribution detector 포함 모델</li></ul>
+<p>Voice Assistant 예:</p>
+<ul><li>far-field noisy 환경이면 cloud ASR로 route</li><li>low-resource device에서는 short command grammar로 fallback</li><li>TV screen OCR이 불안정하면 visual grounding model 대신 deterministic UI tree 기반으로 fallback</li></ul>
+<hr>
+<h4 id="9-2-3-강건성-강화-재학습">9.2.3 강건성 강화 재학습</h4>
+<p>운영 중 발견한 edge case를 다시 학습에 넣는다.</p>
+<p>예:</p>
+<ul><li>낮은 confidence sample 수집</li><li>실패 query cluster 분석</li><li>noisy audio augmentation</li><li>paraphrase augmentation</li><li>adversarial example 학습</li><li>과대 확신 sample에 calibration penalty 적용</li></ul>
+<p>핵심은 단순히 “틀린 것 다시 학습”이 아니라 <strong>어떤 상황에서 취약했는지 구조화해서 넣는 것</strong>이다.</p>
+<hr>
+<h4 id="9-2-4-서빙-플랫폼-안정성-강화">9.2.4 서빙 플랫폼 안정성 강화</h4>
+<p>AI 운영에서 강건성은 모델만의 문제가 아니다. serving platform이 흔들리면 모델이 아무리 좋아도 서비스는 실패한다.</p>
+<p>예:</p>
+<ul><li>overload 시 graceful degradation</li><li>FP32 → INT8 전환</li><li>large model → small model fallback</li><li>non-critical feature 일시 중단</li><li>priority queue</li><li>resource isolation</li><li>timeout budget 관리</li></ul>
+<p>Voice Assistant 예:</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Traffic Spike / Resource Pressure] --&gt; B{Critical Request?}
+    B -- Yes --&gt; C[Reserve GPU/CPU budget]
+    B -- No --&gt; D[Defer / degrade / disable]
+    C --&gt; E[Lightweight fallback model]
+    D --&gt; F[User-friendly fallback]"><div class="mermaid">flowchart TD
+    A[Traffic Spike / Resource Pressure] --&gt; B{Critical Request?}
+    B -- Yes --&gt; C[Reserve GPU/CPU budget]
+    B -- No --&gt; D[Defer / degrade / disable]
+    C --&gt; E[Lightweight fallback model]
+    D --&gt; F[User-friendly fallback]</div></div>
+<p>Voice Assistant 실무 관점:</p>
+<ul><li>장애 시 무엇을 살리고 무엇을 죽일 것인가?</li><li>high-risk command와 low-risk query의 resource priority가 같은가?</li><li>timeout이 나면 어느 layer가 fallback message를 책임지는가?</li><li>model fallback 시 user experience가 자연스러운가?</li><li>fallback path도 monitoring되고 있는가?</li></ul>
+<hr>
+<h2 id="10-프라이버시-운영">10. 프라이버시 운영</h2>
+<h3 id="10-1-한-줄-핵심">10.1 한 줄 핵심</h3>
+<p><strong>프라이버시 운영은 모델이 사용자 정보나 학습 데이터의 흔적을 새어나가게 하지 않도록 실시간 감시하고 통제하는 체계다.</strong></p>
+<p>프라이버시는 설계 단계에서만 끝나지 않는다. 운영 중에도 사용자 query, model output, attack pattern, privacy budget을 계속 봐야 한다.</p>
+<hr>
+<h3 id="10-2-민감-정보-유출-모니터링">10.2 민감 정보 유출 모니터링</h3>
+<p>모델 출력 stream을 실시간으로 검사한다.</p>
+<p>탐지 대상 예:</p>
+<ul><li>전화번호</li><li>이메일</li><li>주소</li><li>주민등록번호/개인식별번호</li><li>계정 ID</li><li>access token/API key</li><li>device ID</li><li>위치 정보</li><li>가족/건강/금융 관련 민감 문장</li></ul>
+<p>방법:</p>
+<ul><li>regex</li><li>NLP = Natural Language Processing 기반 PII detector</li><li>secret scanner</li><li>output policy classifier</li><li>redaction pipeline</li></ul>
+<p>Voice Assistant 예:</p>
+<ul><li>TV 화면에 개인 calendar나 message 내용을 그대로 노출하지 않는가?</li><li>음성 응답으로 가족 구성원 정보, 주소, 결제 정보가 노출되지 않는가?</li><li>multi-user 환경에서 다른 사람의 profile 기반 결과를 말하지 않는가?</li></ul>
+<hr>
+<h3 id="10-3-프라이버시-추론-공격-모니터링">10.3 프라이버시 추론 공격 모니터링</h3>
+<p>공격자는 직접 “개인정보 알려줘”라고 묻지 않는다. 여러 query를 조합해서 모델이 학습 데이터나 특정 사용자를 기억하는지 추론한다.</p>
+<p>대표 유형:</p>
+<ul><li>Membership inference: 특정 데이터가 학습에 포함되었는지 추정</li><li>Model inversion: 모델 응답을 통해 원본 데이터 일부 복원</li><li>Attribute inference: 특정 사용자 속성 추론</li><li>Prompt probing: 반복 질의로 guardrail 우회</li></ul>
+<p>운영 관점에서는 query pattern을 본다.</p>
+<p>예:</p>
+<pre><code class="language-text">한 사용자가 특정 이름/전화번호/주소 조합을 계속 변형해서 질문
+→ privacy attack 가능성</code></pre>
+<hr>
+<h3 id="10-4-dp-differential-privacy-예산-추적">10.4 DP = Differential Privacy 예산 추적</h3>
+<p>DP는 수학적으로 privacy leakage를 제한하는 방식이다. 운영에서는 누적 privacy cost를 추적해야 한다.</p>
+<p>간단히 말하면:</p>
+<blockquote><p><strong>사용자/집단에 대해 너무 많이 물어보면 privacy budget이 소진된다.</strong></p></blockquote>
+<p>비유:</p>
+<ul><li>Privacy budget은 “개인정보 노출 허용 잔액”이다.</li><li>잔액이 줄어들면 더 이상 자세히 답하지 않거나 noise를 더 넣어야 한다.</li></ul>
+<p>주의:</p>
+<ul><li>실제 제품에서 DP budget tracking은 구현 난도가 높다.</li><li>모든 AI 서비스가 DP를 쓰는 것은 아니다.</li><li>하지만 민감 도메인에서는 운영 설계 항목으로 고려해야 한다.</li></ul>
+<hr>
+<h3 id="10-5-프라이버시-강화-모델로-교체">10.5 프라이버시 강화 모델로 교체</h3>
+<p>강의의 privacy-utility trade-off 그림은 매우 중요하다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Normal Mode&lt;br/&gt;High Utility] --&gt;|Privacy Issue / Regulation / Incident| B[Privacy-Strengthened Mode&lt;br/&gt;Lower Utility]
+    B --&gt;|Risk resolved| A"><div class="mermaid">flowchart LR
+    A[Normal Mode&lt;br/&gt;High Utility] --&gt;|Privacy Issue / Regulation / Incident| B[Privacy-Strengthened Mode&lt;br/&gt;Lower Utility]
+    B --&gt;|Risk resolved| A</div></div>
+<p>핵심은 이것이다.</p>
+<blockquote><p>평상시에는 utility를 높게 운영하다가, 사회적 이슈/침해 위험/규제 이벤트가 발생하면 privacy를 강화한 모델이나 정책으로 switch한다.</p></blockquote>
+<p>예:</p>
+<ul><li>일반 LLM → DP-trained model</li><li>personalized response → non-personalized response</li><li>detailed answer → summarized/redacted answer</li><li>cloud processing → on-device processing</li><li>long retention logging → short retention/no logging</li></ul>
+<p>Voice Assistant 관점:</p>
+<ul><li>가족 공용 TV는 privacy risk가 높다.</li><li>“내 일정 보여줘”는 사용자 인증/프로필 분리가 없으면 위험하다.</li><li>음성만으로 본인 확인이 부족할 수 있다.</li><li>민감정보는 TV screen/voice output 양쪽 모두에서 leak 가능하다.</li></ul>
+<hr>
+<h2 id="11-공정성-운영">11. 공정성 운영</h2>
+<h3 id="11-1-한-줄-핵심">11.1 한 줄 핵심</h3>
+<p><strong>공정성 운영은 모델의 판단이 특정 집단이나 개인에게 불합리하게 불리하지 않은지 계속 감시하고 조정하는 체계다.</strong></p>
+<p>공정성은 학습 데이터에서만 해결되지 않는다. 운영 중 사용자 구성, 요청 분포, 정책, 사회적 이슈가 바뀌면 공정성도 흔들린다.</p>
+<hr>
+<h3 id="11-2-그룹-공정성-지표-모니터링">11.2 그룹 공정성 지표 모니터링</h3>
+<p>집단 단위로 결과 차이를 본다.</p>
+<p>대표 지표:</p>
+<ul><li>DP = Demographic Parity</li><li>EO = Equalized Odds</li><li>Equal Opportunity</li><li>Disparate Impact</li><li>False Positive Rate gap</li><li>False Negative Rate gap</li></ul>
+<p>예:</p>
+<ul><li>특정 지역 사용자에게 추천 품질이 낮은가?</li><li>특정 언어/억양 사용자에게 ASR error가 높은가?</li><li>특정 연령대 사용자의 command success rate가 낮은가?</li><li>특정 device model에서 실패율이 높은가?</li></ul>
+<p>Voice Assistant에서는 “법적 보호 속성”뿐 아니라 product fairness도 중요하다.</p>
+<p>예:</p>
+<ul><li>지역별 언어/방언</li><li>어린이/노년층 발화</li><li>장애 발화 패턴</li><li>저가형/구형 TV device</li><li>noisy home environment</li></ul>
+<hr>
+<h3 id="11-3-개인-공정성-지표-모니터링">11.3 개인 공정성 지표 모니터링</h3>
+<p>그룹 평균이 괜찮아도 개인 단위에서 이상한 판단이 있을 수 있다.</p>
+<p>강의의 개인 공정성 지표는 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>지표</th><th>핵심 질문</th><th>쉬운 예</th></tr></thead><tbody><tr><td>Consistency Score</td><td>비슷한 사람/상황은 비슷한 결과를 받는가?</td><td>거의 같은 query인데 결과가 크게 다름</td></tr><tr><td>Lipschitz Continuity</td><td>입력이 조금 바뀌었는데 결과가 폭발적으로 바뀌는가?</td><td>“영화 추천해줘” vs “영화 좀 추천해줘” 결과가 완전히 달라짐</td></tr><tr><td>Theil Index</td><td>오차가 특정 개인/소수 집단에 집중되는가?</td><td>특정 억양 사용자에게만 ASR error 집중</td></tr><tr><td>Counterfactual Fairness</td><td>보호 속성만 바꾸면 결과가 유지되는가?</td><td>성별/연령 표현만 바꿨는데 응답이 달라짐</td></tr><tr><td>Causal Fairness</td><td>proxy 경로로 차별하지 않는가?</td><td>지역/기기/말투가 부당한 proxy가 됨</td></tr></tbody></table></div>
+<hr>
+<h3 id="11-4-voice-assistant에서-공정성은-꽤-현실적인-문제다">11.4 Voice Assistant에서 공정성은 꽤 현실적인 문제다</h3>
+<p>Voice Assistant에서는 공정성이 “윤리 교과서” 문제가 아니라 품질 문제다.</p>
+<p>예:</p>
+<ul><li>특정 억양을 못 알아듣는다.</li><li>어린이 발화를 command로 과소 인식한다.</li><li>노년층의 느린 발화를 timeout으로 잘라버린다.</li><li>regional dialect를 잘못 해석한다.</li><li>고가 TV에서는 잘 되는데 저가 TV에서는 latency 때문에 실패한다.</li></ul>
+<p>이건 단순 정확도 문제가 아니라 <strong>서비스 접근성</strong> 문제다.</p>
+<hr>
+<h3 id="11-5-공정성-강화를-위한-추론-동작-조정">11.5 공정성 강화를 위한 추론 동작 조정</h3>
+<p>재학습 없이 serving 단계에서 조정할 수 있다.</p>
+<p>예:</p>
+<ul><li>특정 group/device/locale에서 threshold 다르게 적용</li><li>ASR timeout window 확대</li><li>clarification 빈도 조정</li><li>fallback route 개선</li><li>confidence calibration을 group별로 보정</li><li>특정 proxy feature 사용 제한</li></ul>
+<p>주의:</p>
+<ul><li>group별 threshold 조정은 법적/윤리적 리스크가 있다.</li><li>공정성을 개선하려다 reverse discrimination 논란이 생길 수 있다.</li><li>제품 정책, 법무, 개인정보, 품질 팀과 함께 설계해야 한다.</li></ul>
+<hr>
+<h3 id="11-6-공정성-강화-모델로-교체">11.6 공정성 강화 모델로 교체</h3>
+<p>강의의 fairness-correctness trade-off 그림은 privacy와 같은 구조다.</p>
+<p>평상시에는 correctness 중심으로 운영하다가, 사회적 이슈나 지표 악화가 발생하면 <strong>guardian model</strong>로 switch한다.</p>
+<p>예:</p>
+<ul><li>fairness-constrained model</li><li>bias-mitigated model</li><li>safety/consistency model</li><li>sensitive domain 전용 모델</li><li>rule-based guardrail 강화 모델</li></ul>
+<p>핵심:</p>
+<blockquote><p>정확도만 최고인 모델이 항상 운영상 좋은 모델은 아니다.</p></blockquote>
+<p>사회적 리스크가 큰 상황에서는 약간 덜 똑똑해도 더 안전하고 공정한 모델이 낫다.</p>
+<hr>
+<h2 id="12-수행-효율성-운영">12. 수행 효율성 운영</h2>
+<h3 id="12-1-한-줄-핵심">12.1 한 줄 핵심</h3>
+<p><strong>수행 효율성 운영은 AI가 정해진 latency, TPS, resource budget 안에서 계속 동작하도록 감시하고 제어하는 체계다.</strong></p>
+<p>AI 품질은 accuracy만으로 끝나지 않는다. 실시간 서비스에서는 느리면 틀린 것과 비슷하다.</p>
+<p>Voice Assistant에서는 특히 그렇다.</p>
+<ul><li>음성 응답이 5초 늦으면 사용자는 실패로 느낀다.</li><li>TV UI에서 command result가 늦으면 리모컨을 누른다.</li><li>cloud round-trip이 길면 대화 흐름이 끊긴다.</li><li>비용이 너무 높으면 rollout 범위가 제한된다.</li></ul>
+<hr>
+<h3 id="12-2-추론-시간-및-용량-모니터링">12.2 추론 시간 및 용량 모니터링</h3>
+<p>핵심 지표:</p>
+<ul><li>Latency 평균</li><li>P50/P90/P95/P99 latency</li><li>TPS = Transactions Per Second</li><li>Queue time</li><li>Timeout rate</li><li>Error rate</li><li>Cold start latency</li><li>End-to-end latency</li></ul>
+<p>P99가 중요한 이유:</p>
+<ul><li>평균이 좋아도 tail latency가 나쁘면 일부 사용자는 계속 느리다.</li><li>Voice Assistant는 tail user experience가 complaint로 이어진다.</li></ul>
+<p>예:</p>
+<pre><code class="language-text">평균 latency: 600ms
+P99 latency: 5.5s
+
+→ 평균만 보면 정상 같지만, 1% 사용자는 사실상 실패 경험</code></pre>
+<hr>
+<h3 id="12-3-추론-자원-활용-모니터링">12.3 추론 자원 활용 모니터링</h3>
+<p>모델 추론은 자원을 많이 먹는다.</p>
+<p>봐야 할 것:</p>
+<ul><li>CPU usage</li><li>GPU usage</li><li>NPU usage</li><li>Memory/VRAM</li><li>Battery</li><li>Thermal throttling</li><li>Network bandwidth</li><li>Cache hit ratio</li><li>Model loading time</li><li>Token generation speed</li><li>Queue depth</li></ul>
+<p>On-device AI에서는 특히 thermal/battery가 중요하다. Cloud inference에서는 GPU utilization/cost/queue가 중요하다.</p>
+<hr>
+<h3 id="12-4-추론-동작-제어">12.4 추론 동작 제어</h3>
+<p>모델 교체 전 단계에서 runtime parameter를 조정한다.</p>
+<p>예:</p>
+<ul><li>batch size 조정</li><li>cache TTL 조정</li><li>top-k/top-p/max tokens 제한</li><li>prompt/context length 축소</li><li>low-value feature 비활성화</li><li>streaming response 사용</li><li>early exit</li><li>speculative decoding</li><li>request coalescing</li><li>rate limiting</li></ul>
+<p>Voice Assistant 예:</p>
+<ul><li>긴 대화 context를 매번 LLM에 넣지 않고 요약 context만 사용</li><li>화면 이해가 필요 없으면 VLM = Vision-Language Model 호출 생략</li><li>자주 쓰는 command는 deterministic path/cache 사용</li><li>device control은 LLM보다 rule/intent path 우선 사용</li></ul>
+<hr>
+<h3 id="12-5-수행-효율성-강화-모델로-교체">12.5 수행 효율성 강화 모델로 교체</h3>
+<p>자원 부족이나 latency 악화가 심하면 경량 모델로 switch한다.</p>
+<p>예:</p>
+<ul><li>large LLM → small LLM</li><li>cloud model → on-device model</li><li>full precision model → quantized INT8 model</li><li>full NLU → command grammar</li><li>VLM → UI tree parser</li><li>generative answer → template answer</li></ul>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Request] --&gt; B{Latency/Resource Budget}
+    B -- Normal --&gt; C[High Quality Model]
+    B -- Pressure --&gt; D[Lightweight Model]
+    D --&gt; E[Lower quality but service continues]
+    C --&gt; F[Best quality response]"><div class="mermaid">flowchart TD
+    A[Request] --&gt; B{Latency/Resource Budget}
+    B -- Normal --&gt; C[High Quality Model]
+    B -- Pressure --&gt; D[Lightweight Model]
+    D --&gt; E[Lower quality but service continues]
+    C --&gt; F[Best quality response]</div></div>
+<p>핵심은 “항상 최고 모델”이 아니라 <strong>상황별 최적 모델</strong>이다.</p>
+<hr>
+<h3 id="12-6-서빙-플랫폼-성능-강화">12.6 서빙 플랫폼 성능 강화</h3>
+<p>소프트웨어 제어로 안 되면 platform capacity를 늘려야 한다.</p>
+<p>예:</p>
+<ul><li>autoscaling</li><li>GPU instance 추가</li><li>model server replication</li><li>region routing</li><li>load balancing</li><li>queue partitioning</li><li>priority scheduling</li><li>cache layer 확장</li><li>CDN/static response</li><li>observability 강화</li></ul>
+<p>하지만 platform 증설은 돈이 든다. 그래서 먼저 확인해야 한다.</p>
+<ul><li>정말 scale-out이 답인가?</li><li>cache miss가 원인인가?</li><li>특정 client version bug인가?</li><li>model prompt가 불필요하게 긴가?</li><li>retry storm인가?</li><li>traffic spike인가, slow leak인가?</li></ul>
+<hr>
+<h2 id="13-품질-속성-간-trade-off">13. 품질 속성 간 Trade-off</h2>
+<p>이 강의의 숨은 핵심은 trade-off다.</p>
+<div class="table-wrap"><table><thead><tr><th>올리는 것</th><th>보통 희생되는 것</th></tr></thead><tbody><tr><td>정확성</td><td>latency, cost</td></tr><tr><td>프라이버시</td><td>personalization, utility</td></tr><tr><td>공정성</td><td>raw accuracy, business optimization</td></tr><tr><td>강건성</td><td>acceptance rate, user convenience</td></tr><tr><td>수행 효율성</td><td>quality, reasoning depth</td></tr></tbody></table></div>
+<h3 id="13-1-모델-운영은-점-하나를-고르는-문제가-아니다">13.1 모델 운영은 점 하나를 고르는 문제가 아니다</h3>
+<p>운영 중에는 상황에 따라 operating point를 바꾼다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Normal Mode&lt;br/&gt;Accuracy/Utility 중심] --&gt; B[Risk Mode&lt;br/&gt;Privacy/Fairness/Robustness 중심]
+    B --&gt; C[Degraded Mode&lt;br/&gt;Efficiency/Availability 중심]
+    C --&gt; A"><div class="mermaid">flowchart LR
+    A[Normal Mode&lt;br/&gt;Accuracy/Utility 중심] --&gt; B[Risk Mode&lt;br/&gt;Privacy/Fairness/Robustness 중심]
+    B --&gt; C[Degraded Mode&lt;br/&gt;Efficiency/Availability 중심]
+    C --&gt; A</div></div>
+<p>예:</p>
+<ul><li>평상시: 품질 좋은 cloud LLM 사용</li><li>privacy issue 발생: on-device/DP/redacted mode</li><li>traffic 폭증: lightweight fallback</li><li>안전 리스크 감지: confirmation 강화</li><li>fairness issue 발생: guardian model route</li></ul>
+<hr>
+<h2 id="14-voice-assistant-voice-service-관점의-운영-아키텍처">14. Voice Assistant / Voice Service 관점의 운영 아키텍처</h2>
+<h3 id="14-1-전체-관제-포인트">14.1 전체 관제 포인트</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Mic Input] --&gt; B[ASR]
+    B --&gt; C[NLU / Intent / Slot]
+    C --&gt; D[Dialogue Manager]
+    D --&gt; E[Policy / Guardrail]
+    E --&gt; F[Tool / Device / App Action]
+    E --&gt; G[LLM / NLG]
+    G --&gt; H[TTS / Screen Response]
+
+    B -.monitor.-&gt; M[Monitoring]
+    C -.monitor.-&gt; M
+    D -.monitor.-&gt; M
+    E -.monitor.-&gt; M
+    F -.monitor.-&gt; M
+    G -.monitor.-&gt; M
+    H -.monitor.-&gt; M
+
+    M --&gt; O[Operation Action]
+    O --&gt; P[Threshold / Route / Fallback / Retrain]"><div class="mermaid">flowchart LR
+    A[Mic Input] --&gt; B[ASR]
+    B --&gt; C[NLU / Intent / Slot]
+    C --&gt; D[Dialogue Manager]
+    D --&gt; E[Policy / Guardrail]
+    E --&gt; F[Tool / Device / App Action]
+    E --&gt; G[LLM / NLG]
+    G --&gt; H[TTS / Screen Response]
+
+    B -.monitor.-&gt; M[Monitoring]
+    C -.monitor.-&gt; M
+    D -.monitor.-&gt; M
+    E -.monitor.-&gt; M
+    F -.monitor.-&gt; M
+    G -.monitor.-&gt; M
+    H -.monitor.-&gt; M
+
+    M --&gt; O[Operation Action]
+    O --&gt; P[Threshold / Route / Fallback / Retrain]</div></div>
+<h3 id="14-2-각-layer에서-봐야-할-운영-지표">14.2 각 layer에서 봐야 할 운영 지표</h3>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Accuracy</th><th>Robustness</th><th>Privacy</th><th>Fairness</th><th>Efficiency</th></tr></thead><tbody><tr><td>ASR</td><td>WER/CER, confidence</td><td>noise/far-field</td><td>voice data handling</td><td>accent/age gap</td><td>latency/on-device cost</td></tr><tr><td>NLU</td><td>intent/slot accuracy</td><td>paraphrase/OOD</td><td>sensitive intent</td><td>group-wise success</td><td>model latency</td></tr><tr><td>Dialogue</td><td>task success</td><td>ambiguity handling</td><td>profile exposure</td><td>consistency</td><td>turn count</td></tr><tr><td>LLM/NLG</td><td>factuality</td><td>hallucination</td><td>PII leak</td><td>biased language</td><td>token cost</td></tr><tr><td>TTS/Screen</td><td>response correctness</td><td>fallback clarity</td><td>sensitive display</td><td>accessibility</td><td>response delay</td></tr><tr><td>Backend Tool</td><td>action success</td><td>timeout/retry</td><td>token/credential leak</td><td>service access gap</td><td>SLA/TPS</td></tr></tbody></table></div>
+<hr>
+<h2 id="15-운영-설계에서-반드시-물어야-할-질문">15. 운영 설계에서 반드시 물어야 할 질문</h2>
+<h3 id="15-1-정확성">15.1 정확성</h3>
+<ul><li>정답 label 없이 품질 저하를 어떻게 먼저 알 것인가?</li><li>Drift는 input, target, concept 중 무엇인가?</li><li>Confidence는 calibration되어 있는가?</li><li>threshold를 올리면 user friction은 얼마나 증가하는가?</li><li>재학습 전 임시 방어책은 무엇인가?</li></ul>
+<h3 id="15-2-강건성">15.2 강건성</h3>
+<ul><li>OOD = Out-of-Distribution 입력을 감지하는가?</li><li>adversarial/noisy/ambiguous input을 어떻게 처리하는가?</li><li>잘 모르겠을 때 실행하지 않는 정책이 있는가?</li><li>fallback owner는 어느 component인가?</li><li>edge case를 재학습 데이터로 돌려보내는 loop가 있는가?</li></ul>
+<h3 id="15-3-프라이버시">15.3 프라이버시</h3>
+<ul><li>input/output 모두에서 PII = Personally Identifiable Information을 감시하는가?</li><li>multi-user 환경에서 profile isolation이 되는가?</li><li>query pattern 기반 공격을 탐지하는가?</li><li>logging retention과 masking 정책은 무엇인가?</li><li>privacy incident 발생 시 switch할 safe mode가 있는가?</li></ul>
+<h3 id="15-4-공정성">15.4 공정성</h3>
+<ul><li>group별 success rate/error rate를 보는가?</li><li>개인 단위 consistency issue를 sampling하는가?</li><li>protected attribute 없이 proxy discrimination이 생기지 않는가?</li><li>fairness 개선이 accuracy/latency에 미치는 영향은 얼마인가?</li><li>사회적 이슈 발생 시 guardian model/policy가 있는가?</li></ul>
+<h3 id="15-5-수행-효율성">15.5 수행 효율성</h3>
+<ul><li>P95/P99 latency를 보는가, 평균만 보는가?</li><li>on-device/cloud 각각의 cost budget이 있는가?</li><li>traffic spike 때 degrade path가 있는가?</li><li>cache/batching/routing parameter를 runtime에서 바꿀 수 있는가?</li><li>rollout/rollback 기준이 metric으로 정의되어 있는가?</li></ul>
+<hr>
+<h2 id="16-실무적으로-가장-중요한-운영-원칙">16. 실무적으로 가장 중요한 운영 원칙</h2>
+<h3 id="16-1-평균보다-tail을-봐라">16.1 평균보다 tail을 봐라</h3>
+<p>AI 운영에서 평균은 자주 거짓말을 한다.</p>
+<ul><li>평균 latency 정상, P99 폭망</li><li>전체 accuracy 정상, 특정 locale 폭망</li><li>전체 privacy leak 0.01%, 특정 flow에서 반복 leak</li><li>전체 fairness 정상, 특정 device/age/accent group에서 실패</li></ul>
+<p>운영은 “전체 평균”이 아니라 <strong>어디서 누구에게 반복적으로 망가지는가</strong>를 봐야 한다.</p>
+<hr>
+<h3 id="16-2-model-issue와-system-issue를-구분하라">16.2 Model issue와 System issue를 구분하라</h3>
+<p>모든 문제를 재학습으로 해결하려 하면 비용이 폭발한다.</p>
+<div class="table-wrap"><table><thead><tr><th>증상</th><th>가능 원인</th><th>재학습 필요?</th></tr></thead><tbody><tr><td>특정 client version만 실패</td><td>client bug/log schema change</td><td>보통 아님</td></tr><tr><td>특정 시간대 latency 증가</td><td>traffic/resource</td><td>아님</td></tr><tr><td>특정 utterance 반복 실패</td><td>NLU/model/data</td><td>가능</td></tr><tr><td>UI 개편 후 command 실패</td><td>context/policy/action mapping</td><td>model만으로 부족</td></tr><tr><td>특정 accent ASR 실패</td><td>data/model</td><td>가능</td></tr><tr><td>PII output 발생</td><td>guardrail/logging/model memorization</td><td>원인별 다름</td></tr></tbody></table></div>
+<hr>
+<h3 id="16-3-운영-조치는-단계적으로-해야-한다">16.3 운영 조치는 단계적으로 해야 한다</h3>
+<p>바로 재학습으로 가지 말고 다음 순서로 보는 것이 현실적이다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Issue Signal] --&gt; B[Validate Signal]
+    B --&gt; C[Segment by region/device/version/domain]
+    C --&gt; D{Immediate user risk?}
+    D -- Yes --&gt; E[Threshold / Guardrail / Fallback]
+    D -- No --&gt; F[Observe and collect labels]
+    E --&gt; G{Temporary fix enough?}
+    G -- Yes --&gt; H[Keep monitoring]
+    G -- No --&gt; I[Model route / expert model]
+    I --&gt; J{Root cause changed knowledge?}
+    J -- Yes --&gt; K[Retrain]
+    J -- No --&gt; L[Product / pipeline / infra fix]"><div class="mermaid">flowchart TD
+    A[Issue Signal] --&gt; B[Validate Signal]
+    B --&gt; C[Segment by region/device/version/domain]
+    C --&gt; D{Immediate user risk?}
+    D -- Yes --&gt; E[Threshold / Guardrail / Fallback]
+    D -- No --&gt; F[Observe and collect labels]
+    E --&gt; G{Temporary fix enough?}
+    G -- Yes --&gt; H[Keep monitoring]
+    G -- No --&gt; I[Model route / expert model]
+    I --&gt; J{Root cause changed knowledge?}
+    J -- Yes --&gt; K[Retrain]
+    J -- No --&gt; L[Product / pipeline / infra fix]</div></div>
+<hr>
+<h2 id="17-강의-내용을-한-장으로-압축">17. 강의 내용을 한 장으로 압축</h2>
+<div class="mermaid-block" data-mermaid-source="mindmap
+  root((AI System Operation))
+    Accuracy
+      Drift
+        Data P(X)
+        Target P(Y)
+        Concept P(Y|X)
+      Confidence
+        Calibration
+        Uncertainty
+      Actions
+        Threshold
+        Expert Model
+        Retraining
+    Robustness
+      Guardrails
+      Robust Model
+      Edge Case Learning
+      Graceful Degradation
+    Privacy
+      PII Monitoring
+      Attack Pattern
+      DP Budget
+      Privacy Model
+    Fairness
+      Group Metrics
+      Individual Metrics
+      Guardian Model
+      Bias Feedback
+    Efficiency
+      Latency
+      TPS
+      Resource
+      Lightweight Model
+      Scaling"><div class="mermaid">mindmap
+  root((AI System Operation))
+    Accuracy
+      Drift
+        Data P(X)
+        Target P(Y)
+        Concept P(Y|X)
+      Confidence
+        Calibration
+        Uncertainty
+      Actions
+        Threshold
+        Expert Model
+        Retraining
+    Robustness
+      Guardrails
+      Robust Model
+      Edge Case Learning
+      Graceful Degradation
+    Privacy
+      PII Monitoring
+      Attack Pattern
+      DP Budget
+      Privacy Model
+    Fairness
+      Group Metrics
+      Individual Metrics
+      Guardian Model
+      Bias Feedback
+    Efficiency
+      Latency
+      TPS
+      Resource
+      Lightweight Model
+      Scaling</div></div>
+<hr>
+<h2 id="18-teach-back-summary">18. Teach-back summary</h2>
+<p>누군가 “AI 시스템 운영 설계가 뭐야?”라고 물으면 이렇게 설명하면 된다.</p>
+<blockquote><p>AI 시스템 운영 설계는 모델을 배포한 뒤에 정확성, 강건성, 프라이버시, 공정성, 수행 효율성이 계속 유지되는지 감시하고, 위험 징후가 생기면 threshold 조정, guardrail 강화, model switching, retraining, platform scaling 같은 조치를 단계적으로 수행하는 체계다. 핵심은 정답 label이 늦게 들어오는 운영 환경에서도 drift와 confidence 같은 proxy signal로 지능의 노후화나 불안정성을 선제적으로 감지하는 것이다. Voice Assistant 같은 실시간 서비스에서는 accuracy만 보면 안 되고, latency, privacy, fallback, multi-user risk, fairness across accents/devices/locales, rollback까지 같이 설계해야 한다.</p></blockquote>
+<hr>
+<h2 id="19-이번-강의에서-꼭-남겨야-할-7개-문장">19. 이번 강의에서 꼭 남겨야 할 7개 문장</h2>
+<ol><li><strong>AI 배포는 끝이 아니라 운영의 시작이다.</strong></li><li><strong>Drift는 세상이 바뀌었다는 신호다.</strong></li><li><strong>Confidence는 모델이 당황하고 있다는 신호다.</strong></li><li><strong>Concept Drift는 정답 관계 자체가 바뀌는 것이므로 가장 위험하다.</strong></li><li><strong>Threshold 강화는 빠르지만 user friction을 키운다.</strong></li><li><strong>모델 교체는 재학습 전의 중요한 운영 카드다.</strong></li><li><strong>정확성, 프라이버시, 공정성, 효율성은 하나를 올리면 다른 하나가 내려가는 trade-off가 있다.</strong></li></ol>
+<hr>
+<p>$1Voice Assistant 실무 관점</p>
+<ul><li>[ ] 이 모델의 운영 지표는 offline accuracy 말고 무엇인가?</li><li>[ ] Drift와 confidence를 둘 다 보고 있는가?</li><li>[ ] P95/P99 latency를 보고 있는가?</li><li>[ ] high-risk command의 threshold/fallback이 별도 설계되어 있는가?</li><li>[ ] privacy leak output scanner가 있는가?</li><li>[ ] multi-user 공용 기기에서 profile leak을 막는가?</li><li>[ ] locale/accent/device별 fairness metric을 보는가?</li><li>[ ] traffic spike 시 graceful degradation이 가능한가?</li><li>[ ] model switching path가 실제로 테스트되었는가?</li><li>[ ] retraining trigger가 감이 아니라 metric으로 정의되어 있는가?</li><li>[ ] rollback 기준과 owner가 명확한가?</li><li>[ ] 장애 시 누가 무엇을 보고 어떤 결정을 내릴지 runbook이 있는가?</li></ul>
+<hr>
+<h2 id="21-기억용-비유-모음">21. 기억용 비유 모음</h2>
+<div class="table-wrap"><table><thead><tr><th>개념</th><th>기억 비유</th></tr></thead><tbody><tr><td>Drift</td><td>모델의 지도가 낡았다</td></tr><tr><td>Confidence</td><td>모델 목소리의 떨림</td></tr><tr><td>Calibration</td><td>자신감과 실제 실력의 눈금 맞추기</td></tr><tr><td>Threshold 강화</td><td>문턱을 높여 수상한 사람을 덜 들여보내기</td></tr><tr><td>Model switching</td><td>일반 의사에서 전문의로 넘기기</td></tr><tr><td>Retraining</td><td>낡은 교과서를 새 교과서로 바꾸기</td></tr><tr><td>Privacy mode</td><td>커튼 치고 민감정보 가리기</td></tr><tr><td>Fairness guardian</td><td>심판이 편파 판정 감시</td></tr><tr><td>Graceful degradation</td><td>정전 때 비상등만 켜고 핵심 기능 유지</td></tr><tr><td>P99 latency</td><td>100명 중 1명이 겪는 최악의 대기시간</td></tr></tbody></table></div>
+<hr>
+<h2 id="22-실무-적용-예-voice-assistant-운영-runbook-초안">22. 실무 적용 예: Voice Assistant 운영 Runbook 초안</h2>
+<h3 id="상황-a-특정-device에서-command-success-rate-급락">상황 A: 특정 device에서 command success rate 급락</h3>
+<ol><li>device model/client version별로 segment</li><li>ASR confidence, NLU confidence, action success 분리</li><li>최근 firmware/app update 확인</li><li>Data Drift인지 pipeline bug인지 판단</li><li>임시 조치:
+<ul><li>affected version threshold 강화</li><li>fallback phrase 개선</li><li>risky action confirmation</li></ul></li><li>근본 조치:
+<ul><li>client hotfix 또는 data/model 재학습</li></ul></li></ol>
+<hr>
+<h3 id="상황-b-특정-지역-언어에서-asr-실패-증가">상황 B: 특정 지역/언어에서 ASR 실패 증가</h3>
+<ol><li>locale/accent별 WER/CER 확인</li><li>noise profile/SNR 변화 확인</li><li>confidence calibration 확인</li><li>임시 조치:
+<ul><li>해당 locale에 robust ASR route</li><li>timeout window 조정</li><li>clarification UX 개선</li></ul></li><li>근본 조치:
+<ul><li>locale-specific data augmentation</li><li>fairness metric에 group gap 추가</li></ul></li></ol>
+<hr>
+<h3 id="상황-c-llm-응답에서-개인정보-노출-의심">상황 C: LLM 응답에서 개인정보 노출 의심</h3>
+<ol><li>output scanner alert 확인</li><li>session/query pattern 조사</li><li>민감정보 유형 분류</li><li>즉시 조치:
+<ul><li>redaction 강화</li><li>personalization disable</li><li>high-risk query block</li><li>privacy model route</li></ul></li><li>근본 조치:
+<ul><li>training data audit</li><li>prompt/guardrail 수정</li><li>privacy 강화 재학습</li></ul></li></ol>
+<hr>
+<h3 id="상황-d-p99-latency-급증">상황 D: P99 latency 급증</h3>
+<ol><li>region/model/server별 latency split</li><li>queue time vs inference time 분리</li><li>token length/prompt length 증가 여부 확인</li><li>cache hit ratio 확인</li><li>즉시 조치:
+<ul><li>max token 제한</li><li>context 축소</li><li>lightweight model route</li><li>non-critical feature disable</li></ul></li><li>근본 조치:
+<ul><li>autoscaling</li><li>model optimization</li><li>batching/caching 재설계</li></ul></li></ol>
+<hr>
+<h2 id="23-이-강의에서-헷갈리기-쉬운-지점">23. 이 강의에서 헷갈리기 쉬운 지점</h2>
+<h3 id="23-1-drift-monitoring은-accuracy-monitoring이지만-accuracy를-직접-재는-것이-아니다">23.1 Drift monitoring은 accuracy monitoring이지만 accuracy를 직접 재는 것이 아니다</h3>
+<p>정답 label 없이 <strong>정확도 하락 가능성</strong>을 추정하는 것이다. 그래서 false alarm이 생길 수 있다.</p>
+<h3 id="23-2-confidence가-높다고-맞는-것은-아니다">23.2 Confidence가 높다고 맞는 것은 아니다</h3>
+<p>Calibration이 안 된 confidence는 위험하다. 특히 LLM은 그럴듯하게 자신 있게 틀릴 수 있다.</p>
+<h3 id="23-3-threshold-강화는-품질을-올리는-것이-아니라-위험-노출을-줄이는-것이다">23.3 Threshold 강화는 품질을 올리는 것이 아니라 위험 노출을 줄이는 것이다</h3>
+<p>정확도가 근본적으로 좋아지는 게 아니다. 불확실한 결과를 덜 내보내는 것이다.</p>
+<h3 id="23-4-모델-교체는-기술-조치이면서-제품-정책-조치다">23.4 모델 교체는 기술 조치이면서 제품 정책 조치다</h3>
+<p>정확성 강화 모델, privacy model, guardian model, lightweight model은 각각 품질 기준이 다르다. 어떤 모드를 언제 쓰는지 product policy가 필요하다.</p>
+<h3 id="23-5-재학습은-마지막-카드에-가깝다">23.5 재학습은 마지막 카드에 가깝다</h3>
+<p>재학습은 비용이 크고 regression 위험이 있다. 운영에서는 먼저 monitoring validation, segmentation, runtime control, routing을 본 뒤 재학습 여부를 결정해야 한다.</p>
+<hr>
+<h2 id="24-최종-결론">24. 최종 결론</h2>
+<p>이 강의의 핵심은 <strong>AI 운영은 모델 성능 하나를 보는 일이 아니라, 살아 있는 지능 시스템의 상태를 계속 진단하고 operating point를 조정하는 일</strong>이라는 점이다.</p>
+<p>Voice Assistant 같은 제품에서는 운영 설계가 특히 중요하다.</p>
+<ul><li>사용자는 기다려주지 않는다.</li><li>가족 공용 환경이라 privacy risk가 크다.</li><li>발화/억양/소음/거리/device별 편차가 크다.</li><li>on-device와 cloud 사이의 latency/cost/privacy trade-off가 크다.</li><li>LLM/VLM을 붙이면 hallucination, 개인정보, 비용, fallback 문제가 동시에 커진다.</li></ul>
+<p>따라서 Voice Assistant 실무 관점에서 중요한 질문은 하나다.</p>
+<blockquote><p><strong>“이 모델이 배포 후 망가지기 시작할 때, 우리는 그걸 어떻게 먼저 알고, 무엇을 자동으로 바꾸고, 언제 사람이 개입하며, 어떻게 되돌릴 것인가?”</strong></p></blockquote>
+<p>이 질문에 답할 수 있어야 AI 시스템 운영 설계가 된 것이다.</p>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day07-aisystemdesign-06-aisystemdesign-06-performance-efficiency-notes-8bljh8/index.html">Previous<br><strong>AISystemDesign-06 Performance Efficiency Design</strong></a><a class="nav-link" href="../day07-aisystemdesign-08-aisystemdesign-08-functional-adaptability-notes-vgu6tg/index.html">Next<br><strong>AISystemDesign 08 - Functional Adaptability Design</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

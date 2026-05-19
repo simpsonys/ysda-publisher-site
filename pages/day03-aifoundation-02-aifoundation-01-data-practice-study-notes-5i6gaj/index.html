@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02-AIFoundation-01-Data-Practice-Study-Notes - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY03-AIFoundation/02-AIFoundation-01-Data-Practice-Study-Notes.md</p>
+    <h1>02-AIFoundation-01-Data-Practice-Study-Notes</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:28:09 UTC</span>
+      <span>22 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day03-aifoundation.html">Day 3 — AI Foundation</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#aifoundation-01-데이터-실습-무엇을-배우고-익혀야-하는가">AIFoundation-01 데이터 실습: 무엇을 배우고 익혀야 하는가</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#기준-자료">기준 자료</a></li></ol></li><li class="toc-item toc-l2"><a href="#1-전체-요약">1. 전체 요약</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#실습-4개의-의미">실습 4개의 의미</a></li><li class="toc-item toc-l3"><a href="#이-실습을-통해-익혀야-할-큰-흐름">이 실습을 통해 익혀야 할 큰 흐름</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점에서의-핵심">Voice Assistant 실무 관점에서의 핵심</a></li></ol></li><li class="toc-item toc-l2"><a href="#2-colab-환경-설정에서-배워야-할-것">2. Colab 환경 설정에서 배워야 할 것</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-2">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#초보자용-설명">초보자용 설명</a></li><li class="toc-item toc-l3"><a href="#실무적-의미">실무적 의미</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#3-실습-1-titanic-데이터-전처리-pytorch-mlp">3. 실습 1: Titanic 데이터 전처리 + PyTorch MLP</a></li><li class="toc-item toc-l2"><a href="#3-1-무엇을-하는-실습인가">3.1 무엇을 하는 실습인가</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-3">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#초보자용-설명-2">초보자용 설명</a></li></ol></li><li class="toc-item toc-l2"><a href="#3-2-데이터에서-익혀야-할-개념">3.2 데이터에서 익혀야 할 개념</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#feature와-label">Feature와 Label</a></li><li class="toc-item toc-l3"><a href="#missing-value-결측치">Missing value = 결측치</a></li><li class="toc-item toc-l3"><a href="#categorical-encoding-범주형-인코딩">Categorical encoding = 범주형 인코딩</a></li><li class="toc-item toc-l3"><a href="#feature-engineering-파생-변수-만들기">Feature engineering = 파생 변수 만들기</a></li><li class="toc-item toc-l3"><a href="#standardization-표준화">Standardization = 표준화</a></li></ol></li><li class="toc-item toc-l2"><a href="#3-3-pytorch-mlp에서-익혀야-할-개념">3.3 PyTorch MLP에서 익혀야 할 개념</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#mlp-multi-layer-perceptron">MLP = Multi-Layer Perceptron</a></li><li class="toc-item toc-l3"><a href="#logit과-sigmoid">Logit과 Sigmoid</a></li><li class="toc-item toc-l3"><a href="#train-loop">Train loop</a></li></ol></li><li class="toc-item toc-l2"><a href="#3-4-titanic-실습-빈칸-답안-핵심">3.4 Titanic 실습 빈칸 답안 핵심</a></li><li class="toc-item toc-l2"><a href="#3-5-이-실습에서-반드시-익혀야-할-것">3.5 이 실습에서 반드시 익혀야 할 것</a></li><li class="toc-item toc-l2"><a href="#3-6-voice-interaction-voice-assistant-관점">3.6 Voice Interaction/Voice Assistant 관점</a></li><li class="toc-item toc-l2"><a href="#4-실습-2-삼성전자-주가-예측-rnn-lstm-시계열-분류">4. 실습 2: 삼성전자 주가 예측 — RNN/LSTM 시계열 분류</a></li><li class="toc-item toc-l2"><a href="#4-1-무엇을-하는-실습인가">4.1 무엇을 하는 실습인가</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-4">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#초보자용-설명-3">초보자용 설명</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-2-주요-개념">4.2 주요 개념</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#time-series-data-시계열-데이터">Time-series data = 시계열 데이터</a></li><li class="toc-item toc-l3"><a href="#data-cleaning">Data cleaning</a></li><li class="toc-item toc-l3"><a href="#standardization과-data-leakage">Standardization과 data leakage</a></li><li class="toc-item toc-l3"><a href="#label-생성">Label 생성</a></li><li class="toc-item toc-l3"><a href="#sliding-window">Sliding window</a></li><li class="toc-item toc-l3"><a href="#train-test-split에서-순서-유지">Train/test split에서 순서 유지</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-3-lstm-모델에서-익혀야-할-것">4.3 LSTM 모델에서 익혀야 할 것</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#rnn-recurrent-neural-network">RNN = Recurrent Neural Network</a></li><li class="toc-item toc-l3"><a href="#lstm-long-short-term-memory">LSTM = Long Short-Term Memory</a></li><li class="toc-item toc-l3"><a href="#output-shape">Output shape</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-4-주가-실습-빈칸-답안-핵심">4.4 주가 실습 빈칸 답안 핵심</a></li><li class="toc-item toc-l2"><a href="#4-5-주의할-점-이-실습은-주식-예측-실전-모델이-아니다">4.5 주의할 점: 이 실습은 주식 예측 실전 모델이 아니다</a></li><li class="toc-item toc-l2"><a href="#4-6-voice-interaction-voice-assistant-관점">4.6 Voice Interaction/Voice Assistant 관점</a></li><li class="toc-item toc-l2"><a href="#5-실습-3-gnn-추천-시스템-영화-평점-예측">5. 실습 3: GNN 추천 시스템 — 영화 평점 예측</a></li><li class="toc-item toc-l2"><a href="#5-1-무엇을-하는-실습인가">5.1 무엇을 하는 실습인가</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-5">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#중요한-정정">중요한 정정</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-2-추천-시스템의-task-정의">5.2 추천 시스템의 task 정의</a></li><li class="toc-item toc-l2"><a href="#5-3-embedding이란-무엇인가">5.3 Embedding이란 무엇인가</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#초보자용-설명-4">초보자용 설명</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-4-genre-multi-hot-vector">5.4 Genre multi-hot vector</a></li><li class="toc-item toc-l2"><a href="#5-5-mse와-rmse">5.5 MSE와 RMSE</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#mse-mean-squared-error">MSE = Mean Squared Error</a></li><li class="toc-item toc-l3"><a href="#rmse-root-mean-squared-error">RMSE = Root Mean Squared Error</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-6-추천-실습-빈칸-답안-핵심">5.6 추천 실습 빈칸 답안 핵심</a></li><li class="toc-item toc-l2"><a href="#5-7-voice-interaction-voice-assistant-tv-관점">5.7 Voice Interaction/Voice Assistant/TV 관점</a></li><li class="toc-item toc-l2"><a href="#6-실습-4-이미지-생성-diffusion-모델">6. 실습 4: 이미지 생성 Diffusion 모델</a></li><li class="toc-item toc-l2"><a href="#6-1-무엇을-하는-실습인가">6.1 무엇을 하는 실습인가</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-요약-6">한 줄 요약</a></li><li class="toc-item toc-l3"><a href="#초보자용-설명-5">초보자용 설명</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-2-diffusion-핵심-개념">6.2 Diffusion 핵심 개념</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#forward-process">Forward process</a></li><li class="toc-item toc-l3"><a href="#reverse-process">Reverse process</a></li><li class="toc-item toc-l3"><a href="#왜-noise를-쓰는가">왜 noise를 쓰는가</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-3-stable-diffusion-구성-요소">6.3 Stable Diffusion 구성 요소</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#vae-variational-autoencoder">VAE = Variational AutoEncoder</a></li><li class="toc-item toc-l3"><a href="#unet">UNet</a></li><li class="toc-item toc-l3"><a href="#text-encoder">Text Encoder</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-4-diffusers-pipeline에서-익혀야-할-것">6.4 Diffusers pipeline에서 익혀야 할 것</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#diffusionpipeline">DiffusionPipeline</a></li><li class="toc-item toc-l3"><a href="#gpu로-이동">GPU로 이동</a></li><li class="toc-item toc-l3"><a href="#vram-video-random-access-memory">VRAM = Video Random Access Memory</a></li><li class="toc-item toc-l3"><a href="#fp16-16-bit-floating-point">FP16 = 16-bit Floating Point</a></li><li class="toc-item toc-l3"><a href="#scheduler">Scheduler</a></li><li class="toc-item toc-l3"><a href="#inference-steps">Inference steps</a></li><li class="toc-item toc-l3"><a href="#batch-generation">Batch generation</a></li><li class="toc-item toc-l3"><a href="#cpu-offload">CPU offload</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-5-diffusion-실습-빈칸-답안-핵심">6.5 Diffusion 실습 빈칸 답안 핵심</a></li><li class="toc-item toc-l2"><a href="#6-6-prompt-engineering에서-익혀야-할-것">6.6 Prompt engineering에서 익혀야 할 것</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#seed">Seed</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-7-voice-interaction-voice-assistant-multimodal-관점">6.7 Voice Interaction/Voice Assistant/Multimodal 관점</a></li><li class="toc-item toc-l2"><a href="#7-네-실습을-관통하는-핵심-개념">7. 네 실습을 관통하는 핵심 개념</a></li><li class="toc-item toc-l2"><a href="#7-1-ai-task가-먼저다">7.1 AI Task가 먼저다</a></li><li class="toc-item toc-l2"><a href="#7-2-데이터-전처리는-모델-일부다">7.2 데이터 전처리는 모델 일부다</a></li><li class="toc-item toc-l2"><a href="#7-3-모델-구조보다-input-output-shape가-먼저다">7.3 모델 구조보다 input/output shape가 먼저다</a></li><li class="toc-item toc-l2"><a href="#7-4-metric은-task에-맞게-골라야-한다">7.4 Metric은 task에 맞게 골라야 한다</a></li><li class="toc-item toc-l2"><a href="#7-5-offline-성능과-online-품질은-다르다">7.5 Offline 성능과 Online 품질은 다르다</a></li><li class="toc-item toc-l2"><a href="#8-voice-assistant-실무-관점의-실습별-질문-목록">8. Voice Assistant 실무 관점의 실습별 질문 목록</a></li><li class="toc-item toc-l2"><a href="#8-1-titanic-tabular-classification을-볼-때">8.1 Titanic/Tabular classification을 볼 때</a></li><li class="toc-item toc-l2"><a href="#8-2-rnn-lstm-sequence-model을-볼-때">8.2 RNN/LSTM/Sequence model을 볼 때</a></li><li class="toc-item toc-l2"><a href="#8-3-recommendation-embedding-model을-볼-때">8.3 Recommendation/Embedding model을 볼 때</a></li><li class="toc-item toc-l2"><a href="#8-4-diffusion-generative-model을-볼-때">8.4 Diffusion/Generative model을 볼 때</a></li><li class="toc-item toc-l2"><a href="#9-실습-후-스스로-확인할-체크리스트">9. 실습 후 스스로 확인할 체크리스트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#코드-수준">코드 수준</a></li><li class="toc-item toc-l3"><a href="#제품-리더십-수준">제품/리더십 수준</a></li></ol></li><li class="toc-item toc-l2"><a href="#10-용어-정리">10. 용어 정리</a></li><li class="toc-item toc-l2"><a href="#11-결론-이-실습의-진짜-학습-목표">11. 결론: 이 실습의 진짜 학습 목표</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h2 id="aifoundation-01-데이터-실습-무엇을-배우고-익혀야-하는가">AIFoundation-01 데이터 실습: 무엇을 배우고 익혀야 하는가</h2>
+<h3 id="기준-자료">기준 자료</h3>
+<ul><li><code>[실습PPT] 1일차.pdf</code></li><li><code>day1.zip</code>
+<ul><li><code>01_titanic_preprocessing_and_MLP.ipynb</code></li><li><code>02_RNN_stock_prediction.ipynb</code></li><li><code>03_GNN_for_Recommendation_System.ipynb</code></li><li><code>04_efficient_stable_diffusion.ipynb</code></li><li><code>titanic.csv</code></li><li><code>SamsungStock_20-25.csv</code></li><li><code>utils.py</code></li></ul></li></ul>
+<hr>
+<h2 id="1-전체-요약">1. 전체 요약</h2>
+<h3 id="한-줄-요약">한 줄 요약</h3>
+<p>이번 실습은 <strong>데이터를 모델 입력으로 바꾸고, AI Task에 맞는 모델을 학습·평가·최적화하는 전체 흐름</strong>을 네 가지 예제로 경험하는 수업이다.</p>
+<h3 id="실습-4개의-의미">실습 4개의 의미</h3>
+<div class="table-wrap"><table><thead><tr><th>실습</th><th>데이터 유형</th><th>AI Task</th><th>모델/기법</th><th>핵심 학습 포인트</th></tr></thead><tbody><tr><td>Titanic</td><td>Tabular data</td><td>이진 분류</td><td>MLP = Multi-Layer Perceptron</td><td>전처리, 결측치, 범주형 인코딩, 표준화, train loop</td></tr><tr><td>삼성전자 주가</td><td>Time-series data</td><td>다음 날 상승/하락 이진 분류</td><td>RNN/LSTM = Recurrent Neural Network / Long Short-Term Memory</td><td>시간 순서, sliding window, data leakage 방지</td></tr><tr><td>영화 추천</td><td>User-item interaction data</td><td>평점 회귀</td><td>Embedding + MLP, GNN 개념</td><td>user/movie embedding, genre multi-hot, MSE/RMSE</td></tr><tr><td>이미지 생성</td><td>Image/Text generative task</td><td>Text-to-image generation</td><td>Stable Diffusion</td><td>GPU/VRAM, FP16, scheduler, inference steps, prompt engineering</td></tr></tbody></table></div>
+<h3 id="이-실습을-통해-익혀야-할-큰-흐름">이 실습을 통해 익혀야 할 큰 흐름</h3>
+<ol><li><strong>AI Task 정의</strong>: 무엇을 예측하거나 생성할 것인가?</li><li><strong>Data schema 이해</strong>: 어떤 column이 input이고 어떤 column이 label인가?</li><li><strong>Data preprocessing</strong>: 문자열, 결측치, 이상치, 범주형 값을 모델이 먹을 수 있는 숫자 tensor로 바꾸기.</li><li><strong>Dataset/DataLoader 구성</strong>: 데이터를 batch 단위로 학습할 수 있게 만들기.</li><li><strong>Model input/output shape 이해</strong>: 모델이 받는 tensor shape와 출력 shape를 정확히 맞추기.</li><li><strong>Loss/Metric 선택</strong>: 분류는 BCE/Accuracy, 회귀는 MSE/RMSE처럼 task별로 기준이 달라짐.</li><li><strong>Train loop 이해</strong>: <code>zero_grad → forward → loss → backward → optimizer.step</code>.</li><li><strong>Inference/runtime 최적화</strong>: Diffusion 실습에서처럼 모델 품질뿐 아니라 속도, 메모리, 비용이 실제 제품의 핵심 제약임.</li></ol>
+<h3 id="voice-assistant-실무-관점에서의-핵심">Voice Assistant 실무 관점에서의 핵심</h3>
+<p>이 실습은 단순히 Titanic, 주가, 영화, 이미지 생성을 배우는 것이 아니다. 실제 Voice Assistant/Voice Assistant/TV voice interaction 제품에서는 다음 질문으로 이어져야 한다.</p>
+<ul><li>ASR = Automatic Speech Recognition 결과, NLU = Natural Language Understanding label, Dialogue Manager state, personalization feature가 <strong>어떤 데이터 schema</strong>로 정의되는가?</li><li>결측 context, 잘못된 slot, outlier utterance, noisy ASR transcript를 어떻게 전처리할 것인가?</li><li>모델 품질은 어떤 metric으로 판단할 것인가? Accuracy만 보면 되는가, 아니면 latency, fallback rate, task success rate까지 봐야 하는가?</li><li>train/test split이 실제 배포 상황을 반영하는가? 시간 순서를 무시하면 data leakage가 생기지 않는가?</li><li>모델이 cloud inference인지 on-device inference인지에 따라 latency, privacy, cost, rollback 전략이 어떻게 달라지는가?</li></ul>
+<hr>
+<h2 id="2-colab-환경-설정에서-배워야-할-것">2. Colab 환경 설정에서 배워야 할 것</h2>
+<h3 id="한-줄-요약-2">한 줄 요약</h3>
+<p>Colab 설정은 단순 준비가 아니라, <strong>실험 환경과 실행 환경이 모델 결과에 영향을 준다</strong>는 것을 배우는 단계다.</p>
+<h3 id="초보자용-설명">초보자용 설명</h3>
+<p>실습에서는 Google Drive를 mount하고, <code>day1</code> 폴더로 이동하고, Python 3 + T4 GPU runtime을 선택한다. 겉으로는 파일 경로와 GPU 설정 같지만, 실제 AI 개발에서는 이 단계가 매우 중요하다.</p>
+<p>AI 모델은 코드만 있다고 항상 같은 결과가 나오지 않는다. 다음 요소가 결과와 실행 가능성을 바꾼다.</p>
+<ul><li>파일 경로</li><li>package version</li><li>GPU 사용 여부</li><li>random seed</li><li>batch size</li><li>dtype: <code>float32</code>, <code>float16</code></li><li>runtime memory</li></ul>
+<h3 id="실무적-의미">실무적 의미</h3>
+<p>Voice Assistant 제품에서 모델을 개발할 때도 개발 환경, QA 환경, production serving 환경이 다르면 문제가 생긴다.</p>
+<p>예를 들어, Colab에서는 잘 돌아간 모델이 실제 TV on-device runtime에서는 메모리 부족으로 동작하지 않을 수 있다. Cloud GPU에서는 latency가 괜찮았지만 TV device NPU/CPU에서는 너무 느릴 수 있다.</p>
+<h3 id="voice-assistant-실무-관점">Voice Assistant 실무 관점</h3>
+<ul><li>실험 결과가 어느 환경에서 나온 것인지 명확히 기록하고 있는가?</li><li>모델 성능 수치와 함께 latency, memory, device 정보가 같이 기록되는가?</li><li>training pipeline과 serving pipeline의 preprocessing이 동일한가?</li><li>on-device 후보 모델은 실제 target device에서 측정했는가?</li></ul>
+<hr>
+<h2 id="3-실습-1-titanic-데이터-전처리-pytorch-mlp">3. 실습 1: Titanic 데이터 전처리 + PyTorch MLP</h2>
+<h2 id="3-1-무엇을-하는-실습인가">3.1 무엇을 하는 실습인가</h2>
+<h3 id="한-줄-요약-3">한 줄 요약</h3>
+<p>Titanic 실습은 <strong>표 형태의 raw data를 깨끗한 numeric tensor로 바꾼 뒤, MLP로 생존 여부를 예측하는 기본 supervised learning pipeline</strong>이다.</p>
+<p><img src="assets/pasted-image-20260513150142.png" alt="Pasted image 20260513150142.png"></p>
+<h3 id="초보자용-설명-2">초보자용 설명</h3>
+<p>Titanic 데이터는 승객별로 성별, 나이, 좌석 등급, 요금, 탑승 항구, 생존 여부가 들어 있는 표 데이터다. 모델은 사람처럼 <code>male</code>, <code>female</code>, <code>S</code>, <code>C</code>, <code>Q</code>, <code>NaN</code>을 그대로 이해하지 못한다. 따라서 문자열을 숫자로 바꾸고, 비어 있는 값을 채우고, 값의 범위를 맞춘 뒤 학습해야 한다.</p>
+<p>비유하면, 모델에게 재료를 주기 전에 <strong>재료 손질</strong>을 하는 과정이다. 결측치가 있는 재료, 단위가 제각각인 재료, 텍스트로 적힌 재료를 그대로 믹서에 넣으면 제대로 된 결과가 나오지 않는다.</p>
+<h2 id="3-2-데이터에서-익혀야-할-개념">3.2 데이터에서 익혀야 할 개념</h2>
+<h3 id="feature와-label">Feature와 Label</h3>
+<ul><li><strong>Feature</strong>: 모델 입력. 예: <code>Pclass</code>, <code>Sex</code>, <code>Age</code>, <code>SibSp</code>, <code>Parch</code>, <code>Fare</code>, <code>Embarked</code></li><li><strong>Label/Target</strong>: 모델이 맞혀야 하는 정답. 예: <code>Survived</code></li></ul>
+<p>Voice Interaction에서는 다음처럼 대응된다.</p>
+<ul><li>Feature: ASR transcript, device state, locale, user context, screen state, app state, previous dialogue turn</li><li>Label: intent, slot, action success/failure, user satisfaction, fallback 여부</li></ul>
+<h3 id="missing-value-결측치">Missing value = 결측치</h3>
+<p>Titanic 데이터에는 <code>Age</code>, <code>Cabin</code>, <code>Embarked</code> 같은 column에 결측치가 있다. 모델 입력에 <code>NaN</code>이 들어가면 PyTorch tensor 계산이 깨지거나 loss가 <code>nan</code>으로 오염된다.</p>
+<p>실습에서는 <code>Age</code>를 평균으로 채운다.</p>
+<pre><code class="language-python">out[&#39;Age&#39;] = out[&#39;Age&#39;].fillna(age_mean)</code></pre>
+<p>주의할 점은 평균 대체가 항상 최선은 아니라는 것이다. 평균으로 채우면 분포가 왜곡될 수 있고, 결측 자체가 중요한 signal일 수도 있다. 예를 들어 어떤 사용자의 context가 비어 있다는 사실 자체가 privacy setting이나 guest mode를 의미할 수 있다.</p>
+<h3 id="categorical-encoding-범주형-인코딩">Categorical encoding = 범주형 인코딩</h3>
+<p><code>Sex</code>, <code>Embarked</code>는 문자열이다. 모델에는 숫자가 필요하다.</p>
+<ul><li><code>Sex</code>: <code>male → 0</code>, <code>female → 1</code></li><li><code>Embarked</code>: one-hot encoding으로 <code>Embarked_C</code>, <code>Embarked_Q</code>, <code>Embarked_S</code>처럼 분리</li></ul>
+<p>Voice/NLU에서는 intent category, app name, locale, device type 같은 값이 모두 범주형 feature가 될 수 있다.</p>
+<h3 id="feature-engineering-파생-변수-만들기">Feature engineering = 파생 변수 만들기</h3>
+<p>실습에서는 <code>SibSp + Parch + 1</code>로 <code>Family</code> 변수를 만든다.</p>
+<pre><code class="language-python">out[&#39;Family&#39;] = out[&#39;SibSp&#39;] + out[&#39;Parch&#39;] + 1</code></pre>
+<p>핵심은 단순히 원본 column을 넣는 것이 아니라, task에 의미 있는 feature를 설계할 수 있다는 점이다. Voice Assistant에서는 예를 들어 다음과 같은 feature engineering이 가능하다.</p>
+<ul><li>현재 화면에 YouTube가 떠 있는가?</li><li>사용자가 이어 말하기를 하고 있는가?</li><li>최근 3턴 안에 같은 device control intent가 있었는가?</li><li>ASR confidence가 낮고 NLU confidence도 낮은가?</li></ul>
+<h3 id="standardization-표준화">Standardization = 표준화</h3>
+<p>수치 feature를 평균 0, 표준편차 1 근처로 맞추는 과정이다.</p>
+<pre><code class="language-python">out[col] = (out[col] - mean_val) / std_val</code></pre>
+<p>나이와 요금처럼 scale이 다른 값을 그대로 넣으면 큰 값을 가진 feature가 학습에 과도하게 영향을 줄 수 있다. 표준화는 모델이 여러 feature를 비슷한 scale에서 비교하게 해준다.</p>
+<h2 id="3-3-pytorch-mlp에서-익혀야-할-개념">3.3 PyTorch MLP에서 익혀야 할 개념</h2>
+<h3 id="mlp-multi-layer-perceptron">MLP = Multi-Layer Perceptron</h3>
+<p>MLP는 표 데이터에 자주 쓰는 기본 neural network다. 여러 개의 <code>Linear</code> layer와 activation function으로 구성된다.</p>
+<p>실습 구조는 대략 다음과 같다.</p>
+<pre><code class="language-python">Linear(input_dim, 128)
+ReLU()
+Linear(128, 32)
+ReLU()
+Linear(32, 1)</code></pre>
+<p>마지막 출력이 <code>1</code>인 이유는 Titanic 생존 여부가 0/1 이진 분류이기 때문이다.</p>
+<h3 id="logit과-sigmoid">Logit과 Sigmoid</h3>
+<p><code>BCEWithLogitsLoss</code>를 쓸 때 모델 출력은 sigmoid를 거치기 전의 raw score, 즉 logit이다. 평가할 때는 sigmoid로 확률처럼 바꾸고, 0.5 이상이면 1로 판단한다.</p>
+<pre><code class="language-python">probs = torch.sigmoid(logits)
+preds = (probs &gt;= 0.5).float()</code></pre>
+<p>실무에서 이 개념은 confidence threshold와 연결된다. 예를 들어 NLU confidence가 0.5인지 0.8인지에 따라 바로 실행할지, clarification을 요청할지 정책이 달라질 수 있다.</p>
+<h3 id="train-loop">Train loop</h3>
+<p>PyTorch 학습 루프의 기본 순서는 다음이다.</p>
+<pre><code class="language-python">optimizer.zero_grad()
+logits = model(xb)
+loss = criterion(logits, yb)
+loss.backward()
+optimizer.step()</code></pre>
+<p>각 단계의 의미는 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>단계</th><th>의미</th></tr></thead><tbody><tr><td><code>zero_grad()</code></td><td>이전 batch에서 계산된 gradient 초기화</td></tr><tr><td><code>model(xb)</code></td><td>forward pass</td></tr><tr><td><code>criterion(logits, yb)</code></td><td>loss 계산</td></tr><tr><td><code>loss.backward()</code></td><td>gradient 계산</td></tr><tr><td><code>optimizer.step()</code></td><td>parameter 업데이트</td></tr></tbody></table></div>
+<h2 id="3-4-titanic-실습-빈칸-답안-핵심">3.4 Titanic 실습 빈칸 답안 핵심</h2>
+<pre><code class="language-python">out[&#39;Age&#39;] = out[&#39;Age&#39;].fillna(age_mean)
+out[col] = (out[col] - mean_val) / std_val
+nn.Linear(hidden2, 1)
+logits = model(xb)
+loss = criterion(logits, yb)</code></pre>
+<h2 id="3-5-이-실습에서-반드시-익혀야-할-것">3.5 이 실습에서 반드시 익혀야 할 것</h2>
+<ul><li>raw CSV를 그대로 model에 넣을 수 없다는 점</li><li>feature/label을 분리하는 법</li><li>결측치, 문자열, 범주형 변수, scale 차이를 처리하는 법</li><li><code>Dataset</code>, <code>DataLoader</code>, batch 학습 구조</li><li>이진 분류에서 output dimension이 왜 1인지</li><li>loss와 metric이 어떻게 다르게 쓰이는지</li><li>train accuracy와 test accuracy 차이를 보고 overfitting을 의심하는 법</li></ul>
+<h2 id="3-6-voice-interaction-voice-assistant-관점">3.6 Voice Interaction/Voice Assistant 관점</h2>
+<p>Titanic은 단순 예제지만, Voice Assistant의 NLU model pipeline과 구조가 유사하다.</p>
+<div class="table-wrap"><table><thead><tr><th>Titanic</th><th>Voice Interaction 예시</th></tr></thead><tbody><tr><td>승객 feature</td><td>utterance, ASR confidence, locale, device state, app state</td></tr><tr><td><code>Survived</code> label</td><td>intent, slot, action success, fallback 여부</td></tr><tr><td>결측 나이</td><td>누락된 user context, screen state missing</td></tr><tr><td><code>Sex</code>, <code>Embarked</code> encoding</td><td>locale/device/app/category encoding</td></tr><tr><td>MLP 이진 분류</td><td>wake-up false accept, command success/failure, fallback prediction</td></tr></tbody></table></div>
+<p>Voice Assistant 실무 관점에서 봐야 할 핵심은 “모델 구조가 멋진가”가 아니라 <strong>전처리와 label 정의가 제품 문제를 정확히 반영하는가</strong>다. Voice 제품의 실패는 모델 architecture보다 데이터 schema, label quality, train-serving skew에서 더 자주 발생한다.</p>
+<hr>
+<h2 id="4-실습-2-삼성전자-주가-예측-rnn-lstm-시계열-분류">4. 실습 2: 삼성전자 주가 예측 — RNN/LSTM 시계열 분류</h2>
+<h2 id="4-1-무엇을-하는-실습인가">4.1 무엇을 하는 실습인가</h2>
+<h3 id="한-줄-요약-4">한 줄 요약</h3>
+<p>주가 실습은 <strong>시간 순서가 있는 데이터를 sliding window로 묶고, LSTM으로 다음 날 상승/하락을 분류하는 sequence modeling 실습</strong>이다.</p>
+<h3 id="초보자용-설명-3">초보자용 설명</h3>
+<p>Titanic 데이터는 각 행이 독립적이다. 하지만 주가는 어제, 오늘, 내일이 서로 연결되어 있다. 이런 데이터를 <strong>time-series data = 시계열 데이터</strong>라고 한다.</p>
+<p>시계열에서는 순서를 섞으면 안 된다. 주가 예측에서 미래 데이터를 학습에 섞어버리면 실제보다 성능이 좋아 보이는 data leakage가 생긴다.</p>
+<p><img src="assets/pasted-image-20260513150226.png" alt="Pasted image 20260513150226.png"></p>
+<h2 id="4-2-주요-개념">4.2 주요 개념</h2>
+<h3 id="time-series-data-시계열-데이터">Time-series data = 시계열 데이터</h3>
+<p>시간 순서에 따라 기록된 데이터다.</p>
+<ul><li>주가</li><li>센서 값</li><li>사용자 interaction log</li><li>ASR latency trend</li><li>fallback rate over time</li><li>wake-up false trigger trend</li></ul>
+<p>Voice Assistant 운영에서도 시계열은 중요하다. 배포 후 특정 버전에서 NLU fallback rate가 증가하는지, 특정 지역에서 ASR error가 갑자기 늘어나는지를 시간 순서로 봐야 한다.</p>
+<h3 id="data-cleaning">Data cleaning</h3>
+<p>실습의 <code>SamsungStock_20-25.csv</code>는 숫자가 문자열로 저장되어 있고, 결측 row도 있다. <code>utils.py</code>의 <code>data_cleaning</code>은 다음을 수행한다.</p>
+<ol><li><code>일자</code>를 datetime으로 변환</li><li><code>종가</code>에서 comma 제거 후 숫자로 변환</li><li>결측값 제거</li><li>일자 기준 정렬</li></ol>
+<p>이것은 실제 로그 처리와 같다. 로그 timestamp가 문자열이면 정렬이 깨지고, 수치 field가 문자열이면 aggregation이 실패한다.</p>
+<h3 id="standardization과-data-leakage">Standardization과 data leakage</h3>
+<p>실습 코드는 train 구간의 평균과 표준편차만 사용해 전체 데이터를 표준화한다.</p>
+<pre><code class="language-python">train_close = df.loc[:train_end-1, &quot;종가&quot;]
+close_mean = train_close.mean()
+close_std = train_close.std()
+df[&quot;종가_standard&quot;] = (df[&quot;종가&quot;] - close_mean) / close_std</code></pre>
+<p>중요한 점은 <strong>test 구간 통계를 사용하면 안 된다</strong>는 것이다. 미래 데이터를 보고 현재 모델을 학습하는 셈이 되기 때문이다.</p>
+<p>Voice Interaction에서도 마찬가지다. 신규 버전 배포 후 발생한 사용자 log를 과거 모델 학습/threshold 조정에 사용하면 offline 성능은 좋아 보이지만 실제 배포 성능을 왜곡할 수 있다.</p>
+<h3 id="label-생성">Label 생성</h3>
+<p>다음 날 종가가 오늘보다 높으면 1, 아니면 0이다.</p>
+<pre><code class="language-python">df[&quot;target&quot;] = (df[&quot;종가_standard&quot;].shift(-1) &gt; df[&quot;종가_standard&quot;]).astype(int)</code></pre>
+<p><code>shift(-1)</code>은 “다음 행”, 즉 다음 날 값을 가져온다.</p>
+<h3 id="sliding-window">Sliding window</h3>
+<p>LSTM은 한 시점의 값 하나보다 일정 길이의 과거 흐름을 입력으로 받는다. <code>WINDOW_SIZE = 20</code>이면 최근 20일의 종가 흐름을 보고 다음 날 방향을 예측한다.</p>
+<pre><code class="language-python">WINDOW_SIZE = 20</code></pre>
+<p>비유하면, 오늘 온도만 보고 내일 날씨를 예측하기보다 최근 20일의 흐름을 보고 판단하는 것이다.</p>
+<h3 id="train-test-split에서-순서-유지">Train/test split에서 순서 유지</h3>
+<p>시계열 데이터에서는 random split을 하면 안 된다. 미래 날짜가 train에 들어가고 과거 날짜가 test에 들어갈 수 있기 때문이다. 이 실습은 앞 70%를 train, 뒤 30%를 test로 나누는 구조다.</p>
+<h2 id="4-3-lstm-모델에서-익혀야-할-것">4.3 LSTM 모델에서 익혀야 할 것</h2>
+<h3 id="rnn-recurrent-neural-network">RNN = Recurrent Neural Network</h3>
+<p>RNN은 순서가 있는 데이터를 처리하기 위한 신경망이다. 앞 시점의 정보를 hidden state에 담아 다음 시점으로 넘긴다.</p>
+<h3 id="lstm-long-short-term-memory">LSTM = Long Short-Term Memory</h3>
+<p>LSTM은 RNN의 장기 의존성 문제를 완화하기 위해 gate 구조를 가진 모델이다. 오래된 정보와 최근 정보를 어느 정도 기억하거나 버릴지 조절한다.</p>
+<p>실습에서는 다음 흐름을 익힌다.</p>
+<ol><li>window sequence 입력</li><li>LSTM이 hidden state 생성</li><li>마지막 hidden state를 classifier에 넣음</li><li>logit 출력</li><li>sigmoid/threshold로 상승/하락 판단</li></ol>
+<h3 id="output-shape">Output shape</h3>
+<p>분류기는 hidden state를 받아 logit 1개를 출력한다.</p>
+<pre><code class="language-python">self.classifier = nn.Linear(hidden_dim, 1)</code></pre>
+<p><code>hidden_dim</code>은 LSTM이 시계열 정보를 압축해 표현하는 차원이다.</p>
+<h2 id="4-4-주가-실습-빈칸-답안-핵심">4.4 주가 실습 빈칸 답안 핵심</h2>
+<pre><code class="language-python">df[&quot;종가_standard&quot;] = (df[&quot;종가&quot;] - close_mean) / close_std
+df[&quot;target&quot;] = (df[&quot;종가_standard&quot;].shift(-1) &gt; df[&quot;종가_standard&quot;]).astype(int)
+WINDOW_SIZE = 20
+self.classifier = nn.Linear(hidden_dim, 1)
+HIDDEN_DIM = 32
+logits = model(x_batch)
+loss = loss_function(logits, y_batch)
+acc = binary_accuracy_from_logits(logits, y_batch)</code></pre>
+<h2 id="4-5-주의할-점-이-실습은-주식-예측-실전-모델이-아니다">4.5 주의할 점: 이 실습은 주식 예측 실전 모델이 아니다</h2>
+<p>이 실습의 목적은 주가를 실제로 잘 맞히는 것이 아니라 <strong>시계열 데이터 처리와 sequence model 구조를 배우는 것</strong>이다.</p>
+<p>주가는 noise가 크고 외부 변수의 영향이 크다. 종가 하나만으로 다음 날 상승/하락을 안정적으로 예측하기는 어렵다. 실무에서는 거래량, 금리, 환율, 반도체 업황, 뉴스, 실적, macro factor 등 다양한 feature가 필요하고, 그래도 예측 안정성은 제한적이다.</p>
+<h2 id="4-6-voice-interaction-voice-assistant-관점">4.6 Voice Interaction/Voice Assistant 관점</h2>
+<p>Voice Assistant에도 sequence data가 많다.</p>
+<ul><li>multi-turn dialogue history</li><li>user command sequence</li><li>app navigation sequence</li><li>TV remote/voice mixed interaction sequence</li><li>ASR partial result sequence</li><li>latency/fallback trend over time</li></ul>
+<p>예를 들어 사용자가 “켜줘 → 아니 유튜브 → BTS 틀어줘”라고 말하면 단일 utterance만 보면 안 되고 이전 turn의 context를 반영해야 한다. Dialogue State Tracking은 본질적으로 sequence modeling 문제다.</p>
+<p>Voice Assistant 실무 관점는 다음이다.</p>
+<ul><li>모델이 단일 utterance만 보는가, dialogue history를 보는가?</li><li>과거 context window를 몇 turn까지 볼 것인가?</li><li>길게 보면 품질은 좋아질 수 있지만 latency와 memory가 증가하지 않는가?</li><li>train/test split이 시간 기준으로 되어 있는가?</li><li>배포 후 concept drift를 시간 흐름으로 감시하는가?</li></ul>
+<hr>
+<h2 id="5-실습-3-gnn-추천-시스템-영화-평점-예측">5. 실습 3: GNN 추천 시스템 — 영화 평점 예측</h2>
+<h2 id="5-1-무엇을-하는-실습인가">5.1 무엇을 하는 실습인가</h2>
+<h3 id="한-줄-요약-5">한 줄 요약</h3>
+<p>추천 시스템 실습은 <strong>사용자와 영화 ID를 embedding으로 바꾸고, 장르 정보를 결합해 평점을 예측하는 regression task</strong>다.</p>
+<h3 id="중요한-정정">중요한 정정</h3>
+<p>실습 제목은 <code>GNN 추천 시스템</code>이지만, 코드 관점에서는 엄밀한 Graph Neural Network message passing 실습은 아니다. 실제 코드는 <strong>user embedding + movie embedding + genre multi-hot vector를 concat한 뒤 MLP로 rating을 예측</strong>하는 구조다.</p>
+<p>PPT에서도 message passing은 생략한다고 설명한다. 따라서 이 실습에서 배워야 할 것은 “full GNN 구현”이라기보다 다음에 가깝다.</p>
+<ul><li>user/item을 node처럼 볼 수 있다는 관점</li><li>user-item interaction을 추천 문제로 정의하는 방식</li><li>ID를 embedding vector로 바꾸는 방식</li><li>회귀 task에서 MSE/RMSE를 쓰는 방식</li></ul>
+<p><img src="assets/pasted-image-20260513155316.png" alt="Pasted image 20260513155316.png"></p>
+<h2 id="5-2-추천-시스템의-task-정의">5.2 추천 시스템의 task 정의</h2>
+<p>추천 시스템은 대체로 다음 형태의 문제다.</p>
+<pre><code class="language-text">(User, Item, Context) → Score 또는 Rating</code></pre>
+<p>이번 실습에서는 다음을 예측한다.</p>
+<pre><code class="language-text">(userId, movieId, genre vector) → rating</code></pre>
+<p>이것은 classification이 아니라 regression이다. 정답이 0/1이 아니라 0.5~5.0 같은 연속값이기 때문이다.</p>
+<h2 id="5-3-embedding이란-무엇인가">5.3 Embedding이란 무엇인가</h2>
+<h3 id="초보자용-설명-4">초보자용 설명</h3>
+<p><code>userId = 123</code>, <code>movieId = 456</code>이라는 숫자는 그 자체로 크기 의미가 없다. 사용자 456이 사용자 123보다 “크다”는 뜻이 아니다. 이런 ID를 그대로 숫자로 넣으면 모델이 잘못된 순서/거리 의미를 학습할 수 있다.</p>
+<p>Embedding은 각 ID에 대해 학습 가능한 vector를 부여한다.</p>
+<pre><code class="language-python">self.user_embedding = nn.Embedding(num_users, embedding_dim)
+self.movie_embedding = nn.Embedding(num_movies, embedding_dim)</code></pre>
+<p>비유하면, 각 사용자와 영화를 좌표 공간의 한 점으로 배치하는 것이다. 비슷한 영화를 좋아한 사용자는 가까운 vector를 갖게 되고, 비슷한 영화도 가까운 vector를 갖게 되도록 학습된다.</p>
+<h2 id="5-4-genre-multi-hot-vector">5.4 Genre multi-hot vector</h2>
+<p>영화는 여러 장르를 동시에 가질 수 있다. 예를 들어 <code>Action|Adventure|Sci-Fi</code>라면 하나의 category가 아니라 여러 genre가 동시에 켜진다. 이런 경우 one-hot이 아니라 multi-hot을 사용한다.</p>
+<p>예:</p>
+<pre><code class="language-text">Action, Comedy, Drama, Sci-Fi
+[1,      0,      0,     1]</code></pre>
+<p>Voice Assistant에서도 하나의 command가 여러 속성을 가질 수 있다.</p>
+<ul><li>device control + media command</li><li>search + playback</li><li>follow-up + correction</li><li>TV state + app state + user profile</li></ul>
+<h2 id="5-5-mse와-rmse">5.5 MSE와 RMSE</h2>
+<h3 id="mse-mean-squared-error">MSE = Mean Squared Error</h3>
+<p>예측값과 실제값의 차이를 제곱해서 평균낸 값이다. 학습 loss로 쓰기 좋다.</p>
+<h3 id="rmse-root-mean-squared-error">RMSE = Root Mean Squared Error</h3>
+<p>MSE에 제곱근을 씌운 값이다. 실제 rating 단위와 같은 scale이라 해석이 쉽다.</p>
+<pre><code class="language-python">rmse = (mse_sum / count) ** 0.5</code></pre>
+<p>예를 들어 RMSE가 0.85라면 평균적으로 평점 예측이 약 0.85점 정도 빗나간다고 이해할 수 있다.</p>
+<h2 id="5-6-추천-실습-빈칸-답안-핵심">5.6 추천 실습 빈칸 답안 핵심</h2>
+<pre><code class="language-python">self.user_embedding = nn.Embedding(num_users, embedding_dim)
+self.fc2 = nn.Linear(hidden_dim, 1)
+movie_info = torch.cat([movie_emb, genre_id], dim=1)
+x = torch.cat([user_emb, movie_info], dim=1)
+embedding_dim = 50
+loss = criterion(outputs, rating)
+rmse = (mse_sum / count) ** 0.5</code></pre>
+<h2 id="5-7-voice-interaction-voice-assistant-tv-관점">5.7 Voice Interaction/Voice Assistant/TV 관점</h2>
+<p>TV voice product에서는 추천이 매우 현실적인 문제다.</p>
+<ul><li>“볼만한 영화 추천해줘”</li><li>“어제 보던 거 이어서 틀어줘”</li><li>“아이들이 볼 만한 거 찾아줘”</li><li>“내 취향에 맞는 유튜브 영상 틀어줘”</li></ul>
+<p>이때 시스템은 user, content, genre, app, device state, 시간대, family profile 등을 함께 봐야 한다.</p>
+<p>추천 모델에서 Voice Assistant 실무 관점에서 체크해야 할 것은 다음이다.</p>
+<ul><li>cold start: 신규 사용자/신규 콘텐츠는 embedding이 충분히 학습되지 않았는데 어떻게 처리할 것인가?</li><li>privacy: 개인 시청 이력과 선호도를 어디까지 저장/사용할 것인가?</li><li>multi-user TV: 거실 TV는 한 명의 user profile만으로 설명되지 않는다. 가족 공용 context를 어떻게 반영할 것인가?</li><li>explainability: 왜 이 콘텐츠를 추천했는지 설명할 수 있는가?</li><li>safety: 어린이/민감 콘텐츠 추천을 어떻게 제한할 것인가?</li><li>feedback loop: 사용자가 추천을 무시하거나 바로 종료하면 negative signal로 볼 것인가?</li></ul>
+<hr>
+<h2 id="6-실습-4-이미지-생성-diffusion-모델">6. 실습 4: 이미지 생성 Diffusion 모델</h2>
+<h2 id="6-1-무엇을-하는-실습인가">6.1 무엇을 하는 실습인가</h2>
+<h3 id="한-줄-요약-6">한 줄 요약</h3>
+<p>Diffusion 실습은 <strong>Stable Diffusion pipeline을 사용해 이미지를 생성하고, GPU memory와 inference speed를 최적화하는 생성형 AI runtime 실습</strong>이다.</p>
+<h3 id="초보자용-설명-5">초보자용 설명</h3>
+<p>Diffusion model은 순수한 noise에서 시작해 조금씩 noise를 제거하면서 이미지를 만든다. 마치 흐릿하고 지저분한 사진을 여러 단계에 걸쳐 선명하게 복원하는 과정과 비슷하다.</p>
+<p><img src="assets/pasted-image-20260513162714.png" alt="Pasted image 20260513162714.png"></p>
+<h2 id="6-2-diffusion-핵심-개념">6.2 Diffusion 핵심 개념</h2>
+<h3 id="forward-process">Forward process</h3>
+<p>원본 이미지에 점점 noise를 더해 순수 noise에 가깝게 만드는 과정이다.</p>
+<h3 id="reverse-process">Reverse process</h3>
+<p>noise에서 시작해 조금씩 noise를 제거하며 이미지로 복원하는 과정이다. 모델은 이 reverse process를 잘 수행하도록 학습된다.</p>
+<h3 id="왜-noise를-쓰는가">왜 noise를 쓰는가</h3>
+<p>이미지는 픽셀 차원이 매우 큰 복잡한 데이터다. 반면 정규분포 noise는 수학적으로 다루기 쉽다. Diffusion은 “복잡한 이미지를 한 번에 생성”하는 문제를 “조금씩 noise를 걷어내는 작은 문제의 반복”으로 바꾼다.</p>
+<h2 id="6-3-stable-diffusion-구성-요소">6.3 Stable Diffusion 구성 요소</h2>
+<h3 id="vae-variational-autoencoder">VAE = Variational AutoEncoder</h3>
+<p>이미지를 pixel 공간이 아니라 더 작은 latent 공간으로 압축하고 복원한다. 이 덕분에 계산량과 VRAM 사용량이 줄어든다.</p>
+<h3 id="unet">UNet</h3>
+<p>Diffusion 과정에서 noise를 예측하고 제거하는 핵심 모델이다. 여러 inference step 동안 반복 호출되므로 속도와 메모리에 큰 영향을 준다.</p>
+<h3 id="text-encoder">Text Encoder</h3>
+<p>prompt 문장을 숫자 embedding으로 변환한다. 모델은 이 embedding을 조건으로 삼아 이미지 방향을 정한다.</p>
+<h2 id="6-4-diffusers-pipeline에서-익혀야-할-것">6.4 Diffusers pipeline에서 익혀야 할 것</h2>
+<h3 id="diffusionpipeline">DiffusionPipeline</h3>
+<p>Hugging Face Diffusers의 <code>DiffusionPipeline</code>은 Stable Diffusion 실행에 필요한 여러 구성 요소를 묶어준다.</p>
+<pre><code class="language-python">pipeline = DiffusionPipeline.from_pretrained(model_id)</code></pre>
+<p>모델 로드, tokenizer, text encoder, UNet, VAE, scheduler 등을 한 번에 다루기 쉽게 만들어준다.</p>
+<h3 id="gpu로-이동">GPU로 이동</h3>
+<pre><code class="language-python">pipeline = pipeline.to(&quot;cuda&quot;)</code></pre>
+<p>CPU보다 GPU가 빠르지만, VRAM 한계가 생긴다.</p>
+<h3 id="vram-video-random-access-memory">VRAM = Video Random Access Memory</h3>
+<p>GPU memory다. Diffusion 모델은 VRAM을 많이 사용한다. 실습에서는 <code>allocated</code>와 <code>reserved</code>를 본다.</p>
+<ul><li>Allocated: 실제 tensor가 사용 중인 memory</li><li>Reserved: PyTorch가 재사용을 위해 잡아둔 cache 포함 memory</li></ul>
+<h3 id="fp16-16-bit-floating-point">FP16 = 16-bit Floating Point</h3>
+<p>기본 <code>float32</code>보다 메모리를 적게 쓰고 빠르다.</p>
+<pre><code class="language-python">pipeline = DiffusionPipeline.from_pretrained(model_id, torch_dtype=torch.float16)</code></pre>
+<p>단, 일부 모델/연산에서는 품질 저하나 수치 불안정이 생길 수 있다.</p>
+<h3 id="scheduler">Scheduler</h3>
+<p>Diffusion에서 scheduler는 noise를 제거하는 단계의 전략을 정한다. <code>DPMSolverMultistepScheduler</code>는 더 적은 step으로 괜찮은 품질을 내기 위한 선택지다.</p>
+<pre><code class="language-python">pipeline.scheduler = DPMSolverMultistepScheduler.from_config(pipeline.scheduler.config)</code></pre>
+<h3 id="inference-steps">Inference steps</h3>
+<p><code>num_inference_steps</code>는 noise 제거를 몇 번 반복할지 정한다.</p>
+<ul><li>낮음: 빠름, 품질 저하 가능</li><li>높음: 느림, 품질 개선 가능</li></ul>
+<p>실습 권장값은 20이다.</p>
+<pre><code class="language-python">num_inference_steps = 20</code></pre>
+<h3 id="batch-generation">Batch generation</h3>
+<p>한 번에 여러 이미지를 생성하면 throughput은 좋아질 수 있지만 VRAM 사용량이 늘어난다.</p>
+<pre><code class="language-python">batch_size = 8</code></pre>
+<h3 id="cpu-offload">CPU offload</h3>
+<p>VRAM이 부족할 때 model component를 필요할 때만 GPU에 올리고 나머지는 CPU에 두는 방식이다.</p>
+<pre><code class="language-python">pipeline.enable_model_cpu_offload()</code></pre>
+<p>VRAM 사용량은 줄어들지만 CPU-GPU 이동 비용 때문에 latency가 늘 수 있다.</p>
+<h2 id="6-5-diffusion-실습-빈칸-답안-핵심">6.5 Diffusion 실습 빈칸 답안 핵심</h2>
+<pre><code class="language-python">pipeline = DiffusionPipeline.from_pretrained(model_id)
+pipeline = pipeline.to(&quot;cuda&quot;)
+pipeline = DiffusionPipeline.from_pretrained(model_id, torch_dtype=torch.float16)
+pipeline.scheduler = DPMSolverMultistepScheduler.from_config(pipeline.scheduler.config)
+num_inference_steps = 20
+batch_size = 8
+pipeline.enable_model_cpu_offload()</code></pre>
+<h2 id="6-6-prompt-engineering에서-익혀야-할-것">6.6 Prompt engineering에서 익혀야 할 것</h2>
+<p>Prompt는 단순 명령문이 아니라 생성 모델의 조건 입력이다.</p>
+<p>예를 들어 다음 prompt는 결과를 더 구체화한다.</p>
+<pre><code class="language-text">portrait photo of an old warrior chief, cinematic lighting, high detail, sharp focus, studio photo</code></pre>
+<p>다만 prompt engineering은 만능이 아니다. 모델이 학습한 데이터 분포, safety filter, tokenizer, negative prompt, scheduler, seed, inference step의 영향을 함께 받는다.</p>
+<h3 id="seed">Seed</h3>
+<p>같은 seed를 쓰면 같은 조건에서 비슷한 결과를 재현할 수 있다.</p>
+<pre><code class="language-python">generator = torch.Generator(&quot;cuda&quot;).manual_seed(0)</code></pre>
+<p>실무에서는 재현성이 중요하다. 품질 이슈를 디버깅하려면 prompt, model version, seed, scheduler, step, dtype, device 정보를 함께 저장해야 한다.</p>
+<h2 id="6-7-voice-interaction-voice-assistant-multimodal-관점">6.7 Voice Interaction/Voice Assistant/Multimodal 관점</h2>
+<p>Diffusion 실습은 이미지 생성이지만, Voice Assistant 실무 관점에서도 중요하다. 이유는 생성형 AI 제품에서 공통적인 runtime trade-off를 보여주기 때문이다.</p>
+<div class="table-wrap"><table><thead><tr><th>Diffusion 실습 개념</th><th>Voice/Multimodal 제품 대응</th></tr></thead><tbody><tr><td>prompt</td><td>user utterance, system instruction, dialogue context</td></tr><tr><td>text encoder</td><td>NLU/embedding/semantic representation</td></tr><tr><td>UNet 반복 추론</td><td>LLM decoding, TTS acoustic generation 같은 반복 추론</td></tr><tr><td>inference steps</td><td>품질 vs latency 조절 knob</td></tr><tr><td>FP16</td><td>quantization/low precision inference</td></tr><tr><td>CPU offload</td><td>on-device/cloud hybrid execution</td></tr><tr><td>seed/reproducibility</td><td>QA 재현성, regression debugging</td></tr><tr><td>batch size</td><td>throughput/cost optimization</td></tr></tbody></table></div>
+<p>Voice Assistant 실무 관점에서 봐야 할 핵심은 다음이다.</p>
+<ul><li>사용자가 기다릴 수 있는 latency budget은 얼마인가?</li><li>on-device에서 가능한가, cloud inference가 필요한가?</li><li>VRAM/RAM/NPU memory 한계는 얼마인가?</li><li>FP16/quantization 적용 시 품질 저하가 허용 가능한가?</li><li>prompt 변경이 제품 정책, 안전성, consistency에 영향을 주지 않는가?</li><li>생성 결과가 잘못되었을 때 누가 fallback/rollback을 책임지는가?</li></ul>
+<hr>
+<h2 id="7-네-실습을-관통하는-핵심-개념">7. 네 실습을 관통하는 핵심 개념</h2>
+<h2 id="7-1-ai-task가-먼저다">7.1 AI Task가 먼저다</h2>
+<p>모델부터 고르면 안 된다. 먼저 task를 정의해야 한다.</p>
+<div class="table-wrap"><table><thead><tr><th>질문</th><th>예시</th></tr></thead><tbody><tr><td>무엇을 입력으로 받는가?</td><td>승객 정보, 최근 20일 종가, user/movie ID, prompt</td></tr><tr><td>무엇을 출력하는가?</td><td>생존 확률, 상승/하락, 평점, 이미지</td></tr><tr><td>정답 label이 있는가?</td><td>Titanic/주가/추천은 있음, Diffusion inference는 prompt 조건 생성</td></tr><tr><td>분류인가 회귀인가 생성인가?</td><td>classification/regression/generation</td></tr><tr><td>metric은 무엇인가?</td><td>accuracy, RMSE, latency, VRAM, subjective quality</td></tr></tbody></table></div>
+<p>Voice Interaction에서도 마찬가지다.</p>
+<ul><li>“사용자 발화를 intent로 분류”는 classification</li><li>“ASR confidence calibration”은 regression/calibration</li><li>“검색 결과 ranking”은 ranking</li><li>“대답 생성”은 generation</li><li>“대화 상태 추적”은 sequence/state tracking</li></ul>
+<h2 id="7-2-데이터-전처리는-모델-일부다">7.2 데이터 전처리는 모델 일부다</h2>
+<p>실습의 전처리는 notebook 앞부분에 있지만, 실무에서는 모델의 일부처럼 관리해야 한다.</p>
+<p>왜냐하면 training 때와 serving 때 전처리가 다르면 모델 품질이 급격히 깨지기 때문이다.</p>
+<p>예:</p>
+<ul><li>training에서는 <code>female → 1</code>, serving에서는 <code>female → 0</code>이면 disaster</li><li>training에서는 평균/표준편차를 train data 기준으로 썼는데, serving에서 매 요청마다 새로 계산하면 scale이 달라짐</li><li>training에서는 missing을 평균으로 채웠는데, serving에서는 null 그대로 들어가면 runtime error</li></ul>
+<p>Voice Assistant에서는 train-serving skew가 특히 위험하다.</p>
+<ul><li>ASR output normalization이 training과 serving에서 다름</li><li>punctuation/casing/locale 처리 차이</li><li>slot canonicalization 차이</li><li>app name alias 처리 차이</li><li>device state feature 누락</li></ul>
+<h2 id="7-3-모델-구조보다-input-output-shape가-먼저다">7.3 모델 구조보다 input/output shape가 먼저다</h2>
+<p>초보자가 가장 많이 막히는 부분은 architecture 이름이 아니라 tensor shape다.</p>
+<div class="table-wrap"><table><thead><tr><th>실습</th><th>입력 shape 개념</th><th>출력 shape 개념</th></tr></thead><tbody><tr><td>Titanic MLP</td><td><code>[batch, feature_dim]</code></td><td><code>[batch, 1]</code></td></tr><tr><td>Stock LSTM</td><td><code>[batch, seq_len, input_dim]</code></td><td><code>[batch]</code> 또는 <code>[batch, 1]</code></td></tr><tr><td>Recommendation</td><td>user/movie id + genre vector</td><td><code>[batch]</code> rating</td></tr><tr><td>Diffusion</td><td>prompt batch, latent tensor</td><td>image batch</td></tr></tbody></table></div>
+<p>실무에서도 shape mismatch는 흔한 장애 원인이다. 모델 교체 시 tokenizer output, max length, embedding dimension, batch dimension이 바뀌면 serving이 실패한다.</p>
+<h2 id="7-4-metric은-task에-맞게-골라야-한다">7.4 Metric은 task에 맞게 골라야 한다</h2>
+<ul><li>이진 분류: Accuracy, Precision, Recall, F1, ROC-AUC, PR-AUC</li><li>회귀: MSE, RMSE, MAE</li><li>추천: RMSE뿐 아니라 NDCG, Hit Rate, CTR, watch time</li><li>생성형 AI: 자동 metric만으로 부족. human evaluation, safety evaluation, latency, cost 필요</li><li>Voice 제품: task success rate, fallback rate, latency P50/P95/P99, barge-in success, ASR WER, NLU F1, user retry rate</li></ul>
+<p>Accuracy 하나만 보면 안 된다. 예를 들어 wake-up false accept 모델에서 accuracy가 높아도 false accept가 조금만 증가하면 사용자 경험은 크게 나빠진다.</p>
+<h2 id="7-5-offline-성능과-online-품질은-다르다">7.5 Offline 성능과 Online 품질은 다르다</h2>
+<p>실습에서는 notebook에서 test accuracy/RMSE를 본다. 하지만 실제 제품에서는 다음이 추가된다.</p>
+<ul><li>serving latency</li><li>memory usage</li><li>crash rate</li><li>fallback rate</li><li>user retry rate</li><li>domain별 품질 편차</li><li>locale별 품질 편차</li><li>privacy/security compliance</li><li>rollback 가능성</li></ul>
+<p>Voice Assistant 실무 관점에서는 offline metric이 좋아졌다는 보고만 듣고 release 판단을 하면 안 된다.</p>
+<hr>
+<h2 id="8-voice-assistant-실무-관점의-실습별-질문-목록">8. Voice Assistant 실무 관점의 실습별 질문 목록</h2>
+<h2 id="8-1-titanic-tabular-classification을-볼-때">8.1 Titanic/Tabular classification을 볼 때</h2>
+<ul><li>feature와 label 정의가 제품 문제를 정확히 반영하는가?</li><li>결측값 처리가 제품 정책과 맞는가?</li><li>category encoding이 train/serving에서 일관적인가?</li><li>특정 group/locale/device에서 bias가 생기지 않는가?</li><li>threshold를 어떻게 정할 것인가?</li><li>confidence가 낮을 때 fallback은 누가 담당하는가?</li></ul>
+<h2 id="8-2-rnn-lstm-sequence-model을-볼-때">8.2 RNN/LSTM/Sequence model을 볼 때</h2>
+<ul><li>시간 순서를 유지한 split인가?</li><li>미래 정보가 feature에 섞이지 않았는가?</li><li>context window 길이는 품질과 latency 사이에서 적절한가?</li><li>multi-turn context를 어디까지 기억할 것인가?</li><li>concept drift를 어떻게 감지할 것인가?</li><li>특정 release 이후 trend regression을 monitoring하는가?</li></ul>
+<h2 id="8-3-recommendation-embedding-model을-볼-때">8.3 Recommendation/Embedding model을 볼 때</h2>
+<ul><li>user data 사용에 privacy 문제가 없는가?</li><li>family/shared TV profile을 어떻게 처리할 것인가?</li><li>cold start 전략이 있는가?</li><li>추천 실패를 어떻게 feedback으로 수집할 것인가?</li><li>추천 이유를 설명할 수 있는가?</li><li>추천이 편향되거나 filter bubble을 만들지 않는가?</li></ul>
+<h2 id="8-4-diffusion-generative-model을-볼-때">8.4 Diffusion/Generative model을 볼 때</h2>
+<ul><li>inference latency가 product UX에 맞는가?</li><li>cloud cost가 감당 가능한가?</li><li>on-device 실행 가능성이 있는가?</li><li>memory 최적화가 품질 저하를 만들지 않는가?</li><li>prompt/template 변경이 안전성과 일관성을 해치지 않는가?</li><li>생성 실패/부적절 생성에 대한 policy와 fallback이 있는가?</li></ul>
+<hr>
+<h2 id="9-실습-후-스스로-확인할-체크리스트">9. 실습 후 스스로 확인할 체크리스트</h2>
+<h3 id="코드-수준">코드 수준</h3>
+<ul><li>[ ] Titanic CSV에서 feature/label을 설명할 수 있다.</li><li>[ ] 결측치가 왜 문제인지 설명할 수 있다.</li><li>[ ] one-hot encoding과 label encoding의 차이를 설명할 수 있다.</li><li>[ ] 표준화 공식과 의미를 설명할 수 있다.</li><li>[ ] PyTorch train loop 5단계를 순서대로 설명할 수 있다.</li><li>[ ] <code>BCEWithLogitsLoss</code>에서 sigmoid를 모델 마지막에 직접 넣지 않는 이유를 설명할 수 있다.</li><li>[ ] 시계열 split에서 random split이 위험한 이유를 설명할 수 있다.</li><li>[ ] sliding window가 만드는 입력/정답 구조를 설명할 수 있다.</li><li>[ ] embedding이 ID를 vector로 바꾸는 이유를 설명할 수 있다.</li><li>[ ] MSE와 RMSE의 차이를 설명할 수 있다.</li><li>[ ] Diffusion에서 FP16, scheduler, inference steps, CPU offload의 trade-off를 설명할 수 있다.</li></ul>
+<h3 id="제품-리더십-수준">제품/리더십 수준</h3>
+<ul><li>[ ] offline metric과 online product metric을 구분할 수 있다.</li><li>[ ] 모델 배포 전 train-serving skew 위험을 질문할 수 있다.</li><li>[ ] latency/VRAM/cost/privacy를 품질 지표와 함께 볼 수 있다.</li><li>[ ] 모델이 틀렸을 때 fallback owner를 정의할 수 있다.</li><li>[ ] data drift/concept drift monitoring 필요성을 설명할 수 있다.</li><li>[ ] on-device와 cloud inference의 장단점을 판단할 수 있다.</li></ul>
+<hr>
+<h2 id="10-용어-정리">10. 용어 정리</h2>
+<div class="table-wrap"><table><thead><tr><th>용어</th><th>뜻</th><th>실무 의미</th></tr></thead><tbody><tr><td>AI Task</td><td>AI가 해결할 구체 문제</td><td>intent classification, slot filling, response generation 등</td></tr><tr><td>Feature</td><td>모델 입력 변수</td><td>발화, context, device state, user profile</td></tr><tr><td>Label/Target</td><td>모델이 맞힐 정답</td><td>intent, slot, success/failure, rating</td></tr><tr><td>EDA = Exploratory Data Analysis</td><td>탐색적 데이터 분석</td><td>결측치, 분포, 이상치 확인</td></tr><tr><td>Missing value</td><td>결측치</td><td>null context, 누락 log, 비정상 input</td></tr><tr><td>Outlier</td><td>이상치</td><td>비정상 latency, 과도한 fare, out-of-distribution utterance</td></tr><tr><td>Encoding</td><td>문자열/category를 숫자로 변환</td><td>NLU category, device type, locale 처리</td></tr><tr><td>Standardization</td><td>평균 0, 표준편차 1로 scale 조정</td><td>학습 안정화</td></tr><tr><td>Tensor</td><td>모델 계산용 다차원 배열</td><td>PyTorch 모델 입력/출력 단위</td></tr><tr><td>Dataset/DataLoader</td><td>데이터를 batch로 공급하는 PyTorch 구조</td><td>학습 pipeline 기본 구조</td></tr><tr><td>MLP = Multi-Layer Perceptron</td><td>기본 feed-forward neural network</td><td>tabular classification baseline</td></tr><tr><td>RNN = Recurrent Neural Network</td><td>순서 데이터를 처리하는 신경망</td><td>dialogue sequence, time-series logs</td></tr><tr><td>LSTM = Long Short-Term Memory</td><td>장기 의존성을 다루는 RNN 계열 모델</td><td>multi-turn context modeling</td></tr><tr><td>GNN = Graph Neural Network</td><td>graph node/edge 정보를 학습하는 모델</td><td>user-item-content 관계 모델링</td></tr><tr><td>Embedding</td><td>ID/category를 dense vector로 표현</td><td>user/movie/app/intent representation</td></tr><tr><td>MSE = Mean Squared Error</td><td>제곱 오차 평균</td><td>회귀 loss</td></tr><tr><td>RMSE = Root Mean Squared Error</td><td>MSE의 제곱근</td><td>원래 단위로 해석 쉬운 회귀 metric</td></tr><tr><td>Diffusion model</td><td>noise를 제거하며 데이터를 생성하는 모델</td><td>image/audio/generative AI</td></tr><tr><td>VAE = Variational AutoEncoder</td><td>압축/복원 모델</td><td>latent 공간 활용으로 메모리 절감</td></tr><tr><td>UNet</td><td>diffusion denoising 핵심 network</td><td>반복 호출되어 latency 영향 큼</td></tr><tr><td>VRAM = Video Random Access Memory</td><td>GPU memory</td><td>batch size/model size 제한</td></tr><tr><td>FP16</td><td>16-bit floating point</td><td>속도/메모리 최적화, 품질 trade-off</td></tr><tr><td>Scheduler</td><td>diffusion step 전략</td><td>품질/속도 균형 조절</td></tr><tr><td>CPU offload</td><td>일부 모델을 CPU에 두고 필요 시 GPU로 이동</td><td>VRAM 절감, latency 증가 가능</td></tr></tbody></table></div>
+<hr>
+<h2 id="11-결론-이-실습의-진짜-학습-목표">11. 결론: 이 실습의 진짜 학습 목표</h2>
+<p>이번 실습의 핵심은 “빈칸을 맞히는 것”이 아니다. 진짜 목표는 다음이다.</p>
+<ol><li><strong>데이터 유형에 따라 task와 전처리가 달라진다.</strong></li><li><strong>모델은 숫자 tensor만 먹기 때문에 data pipeline이 모델 품질의 절반이다.</strong></li><li><strong>classification, regression, generation은 loss/metric/evaluation 방식이 다르다.</strong></li><li><strong>시간이 있는 데이터는 split과 leakage를 특히 조심해야 한다.</strong></li><li><strong>추천/개인화는 embedding과 privacy/cold-start 이슈를 함께 봐야 한다.</strong></li><li><strong>생성형 모델은 품질뿐 아니라 latency, VRAM, cost, safety가 제품화의 핵심이다.</strong></li><li><strong>Voice Interaction 제품에서는 ASR, NLU, Dialogue Manager, NLG, TTS, multimodal generation이 모두 데이터·모델·배포 품질 문제로 연결된다.</strong></li></ol>
+<p>Voice Assistant 실무 관점에서 이 실습을 마친 뒤에는 “모델이 뭔가요?”보다 한 단계 더 나아가 다음 질문을 할 수 있어야 한다.</p>
+<blockquote><p>이 모델의 입력 데이터는 어떻게 만들어지고, label은 믿을 수 있으며, offline metric은 제품 metric과 연결되고, 실제 device/cloud runtime에서 latency·memory·privacy·rollback까지 감당 가능한가?</p></blockquote>
+<p>이 질문을 할 수 있으면, 단순 AI 실습을 넘어서 실제 AI system 설계 관점으로 들어간 것이다.</p>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day03-aifoundation-01-aifoundation-01-data-basics-and-applications-notes-1mgc5n/index.html">Previous<br><strong>AIFoundation-01 - 데이터 기본 및 응용 강의 노트</strong></a><a class="nav-link" href="../day04-aifoundation-01-ai-specialist-day2-deep-neural-networks-study-notes-v2-3c8740/index.html">Next<br><strong>AI Specialist Day 2 - 심층 신경망 v2</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

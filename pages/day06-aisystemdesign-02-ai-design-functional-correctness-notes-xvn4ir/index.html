@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Design - Functional Correctness - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY06-AISystemDesign/02-AI_Design_Functional_Correctness_Notes.md</p>
+    <h1>AI Design - Functional Correctness</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:05:28 UTC</span>
+      <span>30 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day06-aisystemdesign.html">Day 6 — AI System Design</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#0-한-줄-핵심">0. 한 줄 핵심</a></li><li class="toc-item toc-l2"><a href="#1-전체-구조-functional-correctness-설계의-큰-그림">1. 전체 구조: Functional Correctness 설계의 큰 그림</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-관점으로-보면">Voice Interaction / Voice Assistant 관점으로 보면</a></li></ol></li><li class="toc-item toc-l2"><a href="#2-학습-데이터셋-구축-설계">2. 학습 데이터셋 구축 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#2-1-핵심-그림">2.1 핵심 그림</a></li></ol></li><li class="toc-item toc-l2"><a href="#3-td-1-도메인-기반-피처-설계">3. TD-1 도메인 기반 피처 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유">비유</a></li><li class="toc-item toc-l3"><a href="#개념">개념</a></li><li class="toc-item toc-l3"><a href="#왜-중요한가">왜 중요한가</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#4-td-2-변별력-임베딩-모델-구축">4. TD-2 변별력 임베딩 모델 구축</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-2">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-2">비유</a></li><li class="toc-item toc-l3"><a href="#개념-2">개념</a></li><li class="toc-item toc-l3"><a href="#핵심-설계-목표">핵심 설계 목표</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-2">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-2">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-2">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-td-3-바운더리-상황-증강">5. TD-3 바운더리 상황 증강</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-3">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-3">비유</a></li><li class="toc-item toc-l3"><a href="#개념-3">개념</a></li><li class="toc-item toc-l3"><a href="#중요-구분-marginal-vs-invalid">중요 구분: Marginal vs Invalid</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-3">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-3">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-3">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-td-4-바운더리-상황-샘플링">6. TD-4 바운더리 상황 샘플링</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-4">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-4">비유</a></li><li class="toc-item toc-l3"><a href="#개념-4">개념</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-4">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-4">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-4">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#7-td-1-vs-td-2-what-vs-how">7. TD-1 vs TD-2: What vs How</a></li><li class="toc-item toc-l2"><a href="#8-수치형-데이터-표현-표준화">8. 수치형 데이터 표현 표준화</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-5">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#8-1-unit-standardization">8.1 Unit Standardization</a></li><li class="toc-item toc-l3"><a href="#8-2-numerical-scaling-standardization">8.2 Numerical Scaling / Standardization</a></li><li class="toc-item toc-l3"><a href="#8-3-precision-standardization">8.3 Precision Standardization</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-관점">Voice Interaction / Voice Assistant 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#9-모델-학습-설계">9. 모델 학습 설계</a></li><li class="toc-item toc-l2"><a href="#10-mt-1-1-전이-학습">10. MT-1-1 전이 학습</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-6">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-5">비유</a></li><li class="toc-item toc-l3"><a href="#개념-5">개념</a></li><li class="toc-item toc-l3"><a href="#전이-학습-방법">전이 학습 방법</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-5">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-5">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-5">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#11-mt-1-2-nas">11. MT-1-2 NAS</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-7">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-6">비유</a></li><li class="toc-item toc-l3"><a href="#개념-6">개념</a></li><li class="toc-item toc-l3"><a href="#왜-중요한가-2">왜 중요한가</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-6">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#현실적-판단">현실적 판단</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-6">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#12-mt-2-1-커리큘럼-학습">12. MT-2-1 커리큘럼 학습</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-8">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-7">비유</a></li><li class="toc-item toc-l3"><a href="#개념-7">개념</a></li><li class="toc-item toc-l3"><a href="#왜-중요한가-3">왜 중요한가</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-7">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-6">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-7">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#13-mt-2-2-손실-함수-설계">13. MT-2-2 손실 함수 설계</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-9">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-8">비유</a></li><li class="toc-item toc-l3"><a href="#대표-기법">대표 기법</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-8">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-7">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-8">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#14-mt-3-1-앙상블">14. MT-3-1 앙상블</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-10">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-9">비유</a></li><li class="toc-item toc-l3"><a href="#세-가지-방식">세 가지 방식</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-9">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-8">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-9">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#15-mt-3-2-모델-가중치-평균">15. MT-3-2 모델 가중치 평균</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-11">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-10">비유</a></li><li class="toc-item toc-l3"><a href="#ensemble-vs-model-soup">Ensemble vs Model Soup</a></li><li class="toc-item toc-l3"><a href="#대표-방식">대표 방식</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-10">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-9">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-10">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#16-데이터-준비-설계">16. 데이터 준비 설계</a></li><li class="toc-item toc-l2"><a href="#17-id-1-입력-데이터-표준화">17. ID-1 입력 데이터 표준화</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-12">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#개념-8">개념</a></li><li class="toc-item toc-l3"><a href="#비정형-데이터-표준화">비정형 데이터 표준화</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-11">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-train-serving-skew">위험: Train-serving skew</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-11">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#18-id-2-피처-데이터-생성">18. ID-2 피처 데이터 생성</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-13">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-11">비유</a></li><li class="toc-item toc-l3"><a href="#예시">예시</a></li><li class="toc-item toc-l3"><a href="#주의점">주의점</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-12">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#19-id-3-맥락-데이터-합성">19. ID-3 맥락 데이터 합성</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-14">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-12">비유</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-12">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#주요-위험">주요 위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-13">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#20-데이터-준비-c-c-view-예시">20. 데이터 준비 C&amp;amp;C View 예시</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#20-1-데이터-준비-모듈-c-c">20.1 데이터 준비 모듈 C&amp;amp;C</a></li><li class="toc-item toc-l3"><a href="#20-2-component-책임">20.2 Component 책임</a></li><li class="toc-item toc-l3"><a href="#20-3-connector-설계-포인트">20.3 Connector 설계 포인트</a></li></ol></li><li class="toc-item toc-l2"><a href="#21-모델-서빙-설계">21. 모델 서빙 설계</a></li><li class="toc-item toc-l2"><a href="#22-ms-1-정확성-지향-추론-제어">22. MS-1 정확성 지향 추론 제어</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-15">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-13">비유</a></li><li class="toc-item toc-l3"><a href="#모델-유형별-제어">모델 유형별 제어</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-13">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-10">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-14">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#23-ms-2-추론-확신도-교정">23. MS-2 추론 확신도 교정</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-16">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-14">비유</a></li><li class="toc-item toc-l3"><a href="#개념-9">개념</a></li><li class="toc-item toc-l3"><a href="#대표-기법-2">대표 기법</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-14">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-11">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-15">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#24-모델-서빙-c-c-view-예시">24. 모델 서빙 C&amp;amp;C View 예시</a></li><li class="toc-item toc-l2"><a href="#25-출력-가드레일-설계">25. 출력 가드레일 설계</a></li><li class="toc-item toc-l2"><a href="#26-og-2-1-도메인-논리-기반-출력-보정">26. OG-2-1 도메인 논리 기반 출력 보정</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#한-줄-핵심-17">한 줄 핵심</a></li><li class="toc-item toc-l3"><a href="#비유-15">비유</a></li><li class="toc-item toc-l3"><a href="#도메인-논리-예">도메인 논리 예</a></li><li class="toc-item toc-l3"><a href="#voice-interaction-voice-assistant-예시-15">Voice Interaction / Voice Assistant 예시</a></li><li class="toc-item toc-l3"><a href="#위험-12">위험</a></li><li class="toc-item toc-l3"><a href="#voice-assistant-실무-관점-16">Voice Assistant 실무 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#27-데이터-준비-모델-서빙-출력-가드레일-통합-c-c-view">27. 데이터 준비 + 모델 서빙 + 출력 가드레일 통합 C&amp;amp;C View</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#component-table">Component table</a></li><li class="toc-item toc-l3"><a href="#connector-table">Connector table</a></li></ol></li><li class="toc-item toc-l2"><a href="#28-functional-correctness에서-자주-생기는-오해">28. Functional Correctness에서 자주 생기는 오해</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#오해-1-정확성은-모델-accuracy만-보면-된다">오해 1. “정확성은 모델 accuracy만 보면 된다”</a></li><li class="toc-item toc-l3"><a href="#오해-2-전처리는-그냥-부수-작업이다">오해 2. “전처리는 그냥 부수 작업이다”</a></li><li class="toc-item toc-l3"><a href="#오해-3-confidence가-높으면-맞다">오해 3. “confidence가 높으면 맞다”</a></li><li class="toc-item toc-l3"><a href="#오해-4-guardrail이-있으면-안전하다">오해 4. “guardrail이 있으면 안전하다”</a></li><li class="toc-item toc-l3"><a href="#오해-5-앙상블은-무조건-좋다">오해 5. “앙상블은 무조건 좋다”</a></li><li class="toc-item toc-l3"><a href="#오해-6-model-soup은-앙상블과-같다">오해 6. “Model Soup은 앙상블과 같다”</a></li></ol></li><li class="toc-item toc-l2"><a href="#29-voice-interaction-voice-assistant-tv-적용-요약">29. Voice Interaction / Voice Assistant / TV 적용 요약</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#29-1-command-or-not-판단">29.1 Command-or-not 판단</a></li><li class="toc-item toc-l3"><a href="#29-2-screen-aware-assistant">29.2 Screen-aware assistant</a></li><li class="toc-item toc-l3"><a href="#29-3-llm-based-tv-assistant">29.3 LLM-based TV assistant</a></li><li class="toc-item toc-l3"><a href="#데이터셋-구축">데이터셋 구축</a></li><li class="toc-item toc-l3"><a href="#모델-학습">모델 학습</a></li><li class="toc-item toc-l3"><a href="#데이터-준비">데이터 준비</a></li><li class="toc-item toc-l3"><a href="#모델-서빙">모델 서빙</a></li><li class="toc-item toc-l3"><a href="#출력-가드레일">출력 가드레일</a></li></ol></li><li class="toc-item toc-l2"><a href="#31-한-달-뒤에도-남길-teach-back-summary">31. 한 달 뒤에도 남길 Teach-back Summary</a></li><li class="toc-item toc-l2"><a href="#32-핵심-암기보다-중요한-판단-기준">32. 핵심 암기보다 중요한 판단 기준</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h2 id="0-한-줄-핵심">0. 한 줄 핵심</h2>
+<p><strong>기능 정확성(Functional Correctness) 설계는 “모델이 정답을 맞히게 하는 일”이 아니라, 데이터 수집부터 입력 전처리, 모델 학습, 서빙 제어, 출력 보정까지 전체 AI pipeline이 같은 세계관으로 움직이게 만드는 설계다.</strong></p>
+<p>쉽게 말하면, 모델 하나만 똑똑하게 만드는 것이 아니라 <strong>모델이 세상을 보는 눈, 배우는 교재, 시험 보는 환경, 답안 채점 기준, 답안 제출 전 검산 규칙</strong>을 모두 설계하는 것이다.</p>
+<hr>
+<h2 id="1-전체-구조-functional-correctness-설계의-큰-그림">1. 전체 구조: Functional Correctness 설계의 큰 그림</h2>
+<p>강의 자료는 기능 정확성 설계를 다음 관점으로 나눈다.</p>
+<div class="table-wrap"><table><thead><tr><th>관점</th><th>핵심 질문</th><th>쉬운 비유</th><th>설계 대상</th></tr></thead><tbody><tr><td>학습 데이터셋 구축</td><td>모델에게 어떤 세계를 보여줄 것인가?</td><td>좋은 교재 만들기</td><td>feature, embedding, augmentation, sampling</td></tr><tr><td>모델 학습</td><td>모델을 어떻게 훈련시킬 것인가?</td><td>공부 방법 정하기</td><td>transfer learning, NAS, curriculum, loss, ensemble, model soup</td></tr><tr><td>데이터 준비</td><td>운영 입력을 학습 때와 같은 형태로 맞추는가?</td><td>시험지를 교재와 같은 형식으로 맞추기</td><td>standardization, feature generation, context synthesis</td></tr><tr><td>입력 가드레일</td><td>입력 자체를 막을 것인가?</td><td>이 자료에서는 N/A</td><td>별도 강건성/안전성 주제에 가까움</td></tr><tr><td>모델 서빙</td><td>같은 모델에서 더 안정적인 답을 뽑을 수 있는가?</td><td>답안 선택 기준 조정</td><td>threshold, top-k, NMS, decoding, confidence calibration</td></tr><tr><td>출력 가드레일</td><td>최종 답이 현실적으로 말이 되는가?</td><td>답안 제출 전 검산</td><td>domain logic correction</td></tr><tr><td>모델 운영</td><td>시간이 지나도 정확성이 유지되는가?</td><td>성적 추적과 재교육</td><td>drift, confidence monitoring, retraining</td></tr></tbody></table></div>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Training Dataset Design&lt;br/&gt;교재 설계] --&gt; B[Model Training Design&lt;br/&gt;학습 방법]
+    B --&gt; C[Input Data Preparation&lt;br/&gt;운영 입력 정렬]
+    C --&gt; D[Model Serving Control&lt;br/&gt;추론 제어]
+    D --&gt; E[Output Guardrail&lt;br/&gt;현실성 검산]
+    E --&gt; F[Monitoring &amp; Operation&lt;br/&gt;운영 감시]
+    F --&gt; A"><div class="mermaid">flowchart LR
+    A[Training Dataset Design&lt;br/&gt;교재 설계] --&gt; B[Model Training Design&lt;br/&gt;학습 방법]
+    B --&gt; C[Input Data Preparation&lt;br/&gt;운영 입력 정렬]
+    C --&gt; D[Model Serving Control&lt;br/&gt;추론 제어]
+    D --&gt; E[Output Guardrail&lt;br/&gt;현실성 검산]
+    E --&gt; F[Monitoring &amp; Operation&lt;br/&gt;운영 감시]
+    F --&gt; A</div></div>
+<h3 id="voice-interaction-voice-assistant-관점으로-보면">Voice Interaction / Voice Assistant 관점으로 보면</h3>
+<p>Voice Interaction에서 기능 정확성은 단순히 <code>intent accuracy</code> 하나가 아니다.</p>
+<ul><li>ASR = Automatic Speech Recognition이 음성을 잘 텍스트로 바꾸는가?</li><li>NLU = Natural Language Understanding가 intent/slot을 정확히 잡는가?</li><li>Dialogue Manager가 현재 context를 제대로 반영하는가?</li><li>LLM = Large Language Model / NLG = Natural Language Generation가 적절한 응답을 생성하는가?</li><li>TTS = Text-to-Speech가 사용자에게 자연스럽게 전달하는가?</li><li>TV 화면/상태/context를 잘 결합하는가?</li><li>애매하면 확인 질문, fallback, 안전한 보류를 하는가?</li></ul>
+<p>즉, <strong>모델 accuracy보다 “제품 동작의 정답성”이 더 넓은 개념</strong>이다.</p>
+<hr>
+<h2 id="2-학습-데이터셋-구축-설계">2. 학습 데이터셋 구축 설계</h2>
+<h3 id="2-1-핵심-그림">2.1 핵심 그림</h3>
+<p>학습 데이터셋 구축은 모델에게 <strong>세상을 어떤 좌표계로 보여줄지</strong> 정하는 단계다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Raw Data&lt;br/&gt;원시 데이터] --&gt; B[TD-1 Domain-driven Feature Design&lt;br/&gt;무엇을 볼 것인가]
+    A --&gt; C[TD-2 Discriminative Embedding&lt;br/&gt;어떻게 표현할 것인가]
+    A --&gt; D[TD-3 Boundary Situation Augmentation&lt;br/&gt;희귀 상황을 변형해 늘리기]
+    A --&gt; E[TD-4 Boundary Situation Sampling&lt;br/&gt;경계 케이스를 직접 확보]
+    B --&gt; F[Training Dataset]
+    C --&gt; F
+    D --&gt; F
+    E --&gt; F"><div class="mermaid">flowchart TD
+    A[Raw Data&lt;br/&gt;원시 데이터] --&gt; B[TD-1 Domain-driven Feature Design&lt;br/&gt;무엇을 볼 것인가]
+    A --&gt; C[TD-2 Discriminative Embedding&lt;br/&gt;어떻게 표현할 것인가]
+    A --&gt; D[TD-3 Boundary Situation Augmentation&lt;br/&gt;희귀 상황을 변형해 늘리기]
+    A --&gt; E[TD-4 Boundary Situation Sampling&lt;br/&gt;경계 케이스를 직접 확보]
+    B --&gt; F[Training Dataset]
+    C --&gt; F
+    D --&gt; F
+    E --&gt; F</div></div>
+<hr>
+<h2 id="3-td-1-도메인-기반-피처-설계">3. TD-1 도메인 기반 피처 설계</h2>
+<p>Domain-driven Feature Design</p>
+<h3 id="한-줄-핵심">한 줄 핵심</h3>
+<p><strong>모델이 봐야 할 “중요한 단서”를 사람이 도메인 지식으로 골라주는 작업이다.</strong></p>
+<h3 id="비유">비유</h3>
+<p>탐정에게 사건 사진을 통째로 던져주고 “알아서 범인을 찾아”라고 하는 대신, “피해자의 마지막 통화 시간, CCTV 위치, 출입 기록, 카드 사용 내역을 우선 봐라”라고 수사 포인트를 지정하는 것이다.</p>
+<h3 id="개념">개념</h3>
+<p>도메인 기반 피처 설계는 결과 <code>y</code>에 영향을 주는 핵심 독립변수 <code>X</code>를 식별하고, 그 변수를 어떤 단위, 범위, 정밀도로 확보할지 정하는 작업이다.</p>
+<p>예를 들어 대출 심사에서 단순히 <code>연봉</code>만 넣는 것보다 <code>DTI = Debt-to-Income ratio</code>, 즉 소득 대비 부채 상환 비율을 넣는 것이 더 직접적인 판단 근거가 된다.</p>
+<h3 id="왜-중요한가">왜 중요한가</h3>
+<p>모델은 데이터에 숨어 있는 correlation을 잘 찾지만, 그것이 causality인지 spurious correlation인지는 스스로 안정적으로 구분하지 못한다.</p>
+<ul><li><strong>좋은 feature</strong>: 모델이 정답으로 가는 지름길</li><li><strong>나쁜 feature</strong>: 모델이 우연한 패턴을 진짜 원인으로 착각하게 만드는 미끼</li></ul>
+<h3 id="voice-interaction-voice-assistant-예시">Voice Interaction / Voice Assistant 예시</h3>
+<p>사용자가 “이거 틀어줘”라고 말했을 때 필요한 feature는 단순 transcript만이 아니다.</p>
+<div class="table-wrap"><table><thead><tr><th>판단 대상</th><th>필요한 feature 예</th></tr></thead><tbody><tr><td>command-or-not</td><td>발화 길이, wake-word proximity, prosody, 이전 대화 상태</td></tr><tr><td>intent classification</td><td>ASR text, device state, focused app, screen entity</td></tr><tr><td>slot filling</td><td>화면에 보이는 콘텐츠 제목, 최근 검색어, 사용자 선호</td></tr><tr><td>TV control</td><td>현재 input source, app foreground, playback state, region policy</td></tr></tbody></table></div>
+<p>“이거 틀어줘”는 TV 홈 화면에서 콘텐츠 포스터가 선택되어 있으면 play command일 수 있지만, 대화 맥락이 없으면 불완전한 발화다.</p>
+<h3 id="위험">위험</h3>
+<ul><li>사람이 정의한 feature 밖에 숨어 있는 latent variable을 놓칠 수 있다.</li><li>센서, 로그, context 수집 비용이 커질 수 있다.</li><li>training에서는 있던 feature가 serving에서는 안정적으로 못 들어올 수 있다.</li><li>privacy-sensitive feature를 넣으면 제품 설계 리스크가 커진다.</li></ul>
+<h3 id="voice-assistant-실무-관점">Voice Assistant 실무 관점</h3>
+<ul><li>이 feature가 실제 causality에 가까운가, 아니면 편한 proxy인가?</li><li>이 feature는 serving 시점에 항상 얻을 수 있는가?</li><li>수집 latency와 privacy cost는 감당 가능한가?</li><li>feature가 빠졌을 때 fallback mode는 있는가?</li><li>training pipeline과 serving pipeline에서 같은 계산을 하는가?</li></ul>
+<hr>
+<h2 id="4-td-2-변별력-임베딩-모델-구축">4. TD-2 변별력 임베딩 모델 구축</h2>
+<p>Discriminative Embedding Model</p>
+<h3 id="한-줄-핵심-2">한 줄 핵심</h3>
+<p><strong>비슷한 것은 가까이, 다른 것은 멀리 배치하는 AI 세계의 좌표계를 만드는 것이다.</strong></p>
+<h3 id="비유-2">비유</h3>
+<p>도서관에서 책을 아무렇게나 꽂으면 찾기 어렵다. 좋은 embedding은 비슷한 책끼리 같은 서가에 모으고, 다른 장르는 멀리 떨어뜨려 놓는 분류 체계다.</p>
+<h3 id="개념-2">개념</h3>
+<p>Embedding은 데이터의 의미를 vector로 바꾼 것이다. 변별력 임베딩은 같은 class는 embedding space에서 가깝게, 다른 class는 멀게 배치하도록 학습한다.</p>
+<p>강의 자료에서는 SupCon = Supervised Contrastive Learning 같은 지도 기반 대조 학습을 예로 든다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Raw Data&lt;br/&gt;image/text/audio] --&gt; B[Encoder]
+    B --&gt; C[Embedding Vector]
+    C --&gt; D{Embedding Space}
+    D --&gt; E[Same class close]
+    D --&gt; F[Different class far]"><div class="mermaid">flowchart LR
+    A[Raw Data&lt;br/&gt;image/text/audio] --&gt; B[Encoder]
+    B --&gt; C[Embedding Vector]
+    C --&gt; D{Embedding Space}
+    D --&gt; E[Same class close]
+    D --&gt; F[Different class far]</div></div>
+<h3 id="핵심-설계-목표">핵심 설계 목표</h3>
+<div class="table-wrap"><table><thead><tr><th>목표</th><th>의미</th></tr></thead><tbody><tr><td>클래스 간 변별력 극대화</td><td>다른 class는 멀리 떨어져야 한다</td></tr><tr><td>클래스 내 응집도 확보</td><td>같은 class는 환경 변화가 있어도 가까워야 한다</td></tr><tr><td>의미적 연속성 유지</td><td>정상 → 가벼운 이상 → 심각한 이상이 거리상 자연스럽게 이어져야 한다</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-2">Voice Interaction / Voice Assistant 예시</h3>
+<p>Embedding은 특히 다음에서 중요하다.</p>
+<ul><li>유사 발화 검색: “넷플릭스 켜줘”, “Netflix 실행해”, “넷플릭스 좀 틀어”</li><li>intent retrieval: 명령문과 후보 intent 간 semantic similarity</li><li>screen entity matching: ASR transcript와 화면 텍스트/콘텐츠 제목 매칭</li><li>personalization: 사용자의 반복 행동 pattern을 vector로 표현</li><li>fallback retrieval: LLM 호출 전에 유사 사례를 찾아 빠른 rule/action으로 처리</li></ul>
+<h3 id="위험-2">위험</h3>
+<ul><li>label이 틀리면 embedding space 전체가 왜곡된다.</li><li>batch 안에 positive/negative pair 구성이 나쁘면 구분력이 약하다.</li><li>너무 분리만 강조하면 semantic continuity가 깨질 수 있다.</li><li>domain shift가 있으면 embedding distance가 실제 의미 차이를 반영하지 못한다.</li></ul>
+<h3 id="voice-assistant-실무-관점-2">Voice Assistant 실무 관점</h3>
+<ul><li>embedding 품질을 어떻게 평가하는가? Recall@k, MRR, clustering purity?</li><li>negative pair가 충분히 어렵게 구성되어 있는가?</li><li>다국어/방언/ASR error에도 같은 intent가 가까운가?</li><li>TV 화면 entity와 voice query가 같은 embedding space에서 만나는가?</li><li>embedding model update 시 기존 index 재생성이 필요한가?</li></ul>
+<hr>
+<h2 id="5-td-3-바운더리-상황-증강">5. TD-3 바운더리 상황 증강</h2>
+<p>Boundary Situation Augmentation</p>
+<h3 id="한-줄-핵심-3">한 줄 핵심</h3>
+<p><strong>드물지만 정답이 명확한 상황을 안전하게 변형해서 학습량을 늘리는 것이다.</strong></p>
+<h3 id="비유-3">비유</h3>
+<p>운전 연습을 맑은 날 직선 도로에서만 하면 실제 도로에서 약하다. 비 오는 날, 밤, 살짝 가려진 보행자 같은 상황을 시뮬레이터로 만들어 연습시키는 것이다.</p>
+<h3 id="개념-3">개념</h3>
+<p>본질적 정보는 유지하고 표현형만 바꾼다.</p>
+<div class="table-wrap"><table><thead><tr><th>분야</th><th>증강 예</th><th>모델이 배우는 것</th></tr></thead><tbody><tr><td>이미지</td><td>회전, crop, 조명 변화</td><td>각도가 달라도 같은 객체</td></tr><tr><td>NLP = Natural Language Processing</td><td>synonym swap, back translation</td><td>표현이 달라도 같은 의미</td></tr><tr><td>시계열</td><td>jittering, scaling</td><td>절대값보다 pattern 흐름</td></tr></tbody></table></div>
+<h3 id="중요-구분-marginal-vs-invalid">중요 구분: Marginal vs Invalid</h3>
+<ul><li><strong>Marginal Data</strong>: 드물지만 운영 도메인 안에 있고 정답 논리가 성립하는 데이터</li><li><strong>Invalid Data</strong>: 도메인 정체성이 깨져서 더 이상 올바른 학습 예시가 아닌 데이터</li><li><strong>Unseen Data</strong>: 운영 도메인 밖이거나 학습 설계에서 다루지 않은 낯선 데이터</li></ul>
+<p>증강은 marginal을 common으로 끌어올리는 작업이지, invalid를 만들어내면 안 된다.</p>
+<h3 id="voice-interaction-voice-assistant-예시-3">Voice Interaction / Voice Assistant 예시</h3>
+<div class="table-wrap"><table><thead><tr><th>증강 대상</th><th>예</th></tr></thead><tbody><tr><td>ASR text</td><td>“유튜브 켜줘” → “유튭 켜”, “YouTube 실행해”</td></tr><tr><td>noisy speech</td><td>TV 소리, 가족 대화, 에어컨 소음 섞기</td></tr><tr><td>intent</td><td>같은 명령을 다양한 말투/길이로 표현</td></tr><tr><td>screen-aware</td><td>같은 명령을 여러 화면 상태와 조합</td></tr></tbody></table></div>
+<h3 id="위험-3">위험</h3>
+<ul><li>의미가 바뀐 paraphrase를 같은 label로 넣으면 label noise가 된다.</li><li>너무 synthetic한 데이터는 실제 사용자 분포와 다를 수 있다.</li><li>개인정보/저작권 있는 음성·화면 데이터를 무리하게 변형하면 compliance 문제가 생긴다.</li></ul>
+<h3 id="voice-assistant-실무-관점-3">Voice Assistant 실무 관점</h3>
+<ul><li>증강 후 label이 여전히 맞는가?</li><li>증강 강도 한계선은 누가 정의했는가?</li><li>synthetic data와 real data의 비율은 적절한가?</li><li>실제 field failure를 재현하는 증강인가, 그냥 보기 좋은 증강인가?</li></ul>
+<hr>
+<h2 id="6-td-4-바운더리-상황-샘플링">6. TD-4 바운더리 상황 샘플링</h2>
+<p>Boundary Situation Sampling / Hard Example Mining</p>
+<h3 id="한-줄-핵심-4">한 줄 핵심</h3>
+<p><strong>모델이 헷갈리는 결정 경계 근처의 실제 데이터를 의도적으로 더 모으는 것이다.</strong></p>
+<h3 id="비유-4">비유</h3>
+<p>시험에서 항상 맞히는 쉬운 문제만 더 풀게 하는 것은 의미가 작다. 80점에서 90점으로 올리려면 자주 틀리는 애매한 유형을 집중 훈련해야 한다.</p>
+<h3 id="개념-4">개념</h3>
+<p>Decision Boundary 근처의 edge case, corner case를 식별하고 데이터셋에 충분히 포함시키는 방식이다.</p>
+<p>예:</p>
+<ul><li>의료: 초기/경증 환자 영상</li><li>신용 평가: 승인/거절 cut-off 근처 고객</li><li>자율주행: 비/눈/가림으로 흐릿한 객체</li></ul>
+<h3 id="voice-interaction-voice-assistant-예시-4">Voice Interaction / Voice Assistant 예시</h3>
+<div class="table-wrap"><table><thead><tr><th>Boundary 상황</th><th>왜 어려운가</th></tr></thead><tbody><tr><td>“아니 그거 말고”</td><td>이전 context 없이는 intent 불명확</td></tr><tr><td>“켜줘”</td><td>화면 상태/대상 entity 없으면 slot 부족</td></tr><tr><td>가족 대화 중 TV가 wake-up</td><td>command-or-not boundary</td></tr><tr><td>“소리 좀”</td><td>volume up/down/mute ambiguity</td></tr><tr><td>ASR가 비슷한 앱명으로 오인</td><td>Netflix/Watcha/YouTube 등 entity confusion</td></tr></tbody></table></div>
+<h3 id="위험-4">위험</h3>
+<ul><li>boundary case를 과하게 oversampling하면 일반 상황 성능이 떨어진다.</li><li>false positive가 늘 수 있다.</li><li>“어려운 데이터” 정의가 운영 metric과 맞지 않으면 헛수고가 된다.</li></ul>
+<h3 id="voice-assistant-실무-관점-4">Voice Assistant 실무 관점</h3>
+<ul><li>최근 field failure 중 boundary case를 자동 수집하고 있는가?</li><li>false positive와 false negative 중 어떤 비용이 더 큰가?</li><li>edge case sampling 후 common case regression은 없는가?</li><li>sampling 기준이 product priority와 연결되어 있는가?</li></ul>
+<hr>
+<h2 id="7-td-1-vs-td-2-what-vs-how">7. TD-1 vs TD-2: What vs How</h2>
+<p>강의 자료의 중요한 구분이다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>TD-1 Domain-driven Feature Design</th><th>TD-2 Discriminative Embedding</th></tr></thead><tbody><tr><td>핵심 질문</td><td>무엇을 볼 것인가?</td><td>어떻게 보여줄 것인가?</td></tr><tr><td>역할</td><td>schema/interface 설계</td><td>representation/encoding 설계</td></tr><tr><td>주요 대상</td><td>독립변수, 단위, 범위, 물리적 의미</td><td>vector space, distance, similarity</td></tr><tr><td>강점</td><td>인과적 근거 확보</td><td>비정형/고차원 데이터 처리</td></tr><tr><td>위험</td><td>latent variable 누락</td><td>label/pair 오류 시 공간 왜곡</td></tr></tbody></table></div>
+<p>Voice Interaction으로 바꾸면:</p>
+<ul><li>TD-1: intent 판단에 <code>ASR text</code>, <code>screen entity</code>, <code>device state</code>, <code>dialogue history</code>를 넣자.</li><li>TD-2: 그 정보들을 모델이 비교·검색·분류하기 좋은 vector representation으로 바꾸자.</li></ul>
+<hr>
+<h2 id="8-수치형-데이터-표현-표준화">8. 수치형 데이터 표현 표준화</h2>
+<h3 id="한-줄-핵심-5">한 줄 핵심</h3>
+<p><strong>모델이 숫자의 단위와 크기를 의미로 착각하지 않게 맞추는 작업이다.</strong></p>
+<h3 id="8-1-unit-standardization">8.1 Unit Standardization</h3>
+<p>서로 다른 센서나 시스템의 단위를 하나로 통일한다.</p>
+<p>예:</p>
+<ul><li>1 km</li><li>1000 m</li><li>100000 cm</li></ul>
+<p>물리적으로 같은 값인데 모델에 다르게 들어가면 모델은 다른 의미로 오해할 수 있다.</p>
+<h3 id="8-2-numerical-scaling-standardization">8.2 Numerical Scaling / Standardization</h3>
+<p>feature마다 값 범위가 다르면 큰 숫자를 가진 feature가 더 중요한 것처럼 작동할 수 있다.</p>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>의미</th><th>적합한 경우</th></tr></thead><tbody><tr><td>Min-Max Scaling</td><td>값을 0~1 범위로 압축</td><td>센서 upper/lower bound가 명확</td></tr><tr><td>Z-score Standardization</td><td>평균 0, 표준편차 1</td><td>outlier 가능성, Gaussian-like 분포</td></tr></tbody></table></div>
+<h3 id="8-3-precision-standardization">8.3 Precision Standardization</h3>
+<p>데이터 타입을 정한다.</p>
+<div class="table-wrap"><table><thead><tr><th>타입</th><th>특징</th><th>사용 예</th></tr></thead><tbody><tr><td>float64</td><td>정확하지만 무겁다</td><td>연구/분석</td></tr><tr><td>float16 / bfloat16</td><td>빠르고 가볍다</td><td>GPU/NPU 추론</td></tr><tr><td>int8 quantization</td><td>매우 가볍다</td><td>mobile/on-device/embedded</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-관점">Voice Interaction / Voice Assistant 관점</h3>
+<p>음성/TV context에서도 표준화는 중요하다.</p>
+<ul><li>audio sample rate: 16kHz vs 48kHz</li><li>loudness normalization</li><li>ASR confidence score scale</li><li>screen coordinate normalization</li><li>timestamp alignment</li><li>language/locale code normalization</li></ul>
+<p>표준화가 어긋나면 모델 성능 문제가 아니라 <strong>interface contract 문제</strong>가 된다.</p>
+<hr>
+<h2 id="9-모델-학습-설계">9. 모델 학습 설계</h2>
+<p>강의 자료의 모델 학습 설계는 크게 세 묶음이다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TD
+    A[Model Training Design] --&gt; B[MT-1 Architecture &amp; Strategy]
+    A --&gt; C[MT-2 Training Logic]
+    A --&gt; D[MT-3 Integration &amp; Optimization]
+
+    B --&gt; B1[Transfer Learning]
+    B --&gt; B2[NAS]
+
+    C --&gt; C1[Curriculum Learning]
+    C --&gt; C2[Loss Function Engineering]
+
+    D --&gt; D1[Ensemble]
+    D --&gt; D2[Model Soups]"><div class="mermaid">flowchart TD
+    A[Model Training Design] --&gt; B[MT-1 Architecture &amp; Strategy]
+    A --&gt; C[MT-2 Training Logic]
+    A --&gt; D[MT-3 Integration &amp; Optimization]
+
+    B --&gt; B1[Transfer Learning]
+    B --&gt; B2[NAS]
+
+    C --&gt; C1[Curriculum Learning]
+    C --&gt; C2[Loss Function Engineering]
+
+    D --&gt; D1[Ensemble]
+    D --&gt; D2[Model Soups]</div></div>
+<hr>
+<h2 id="10-mt-1-1-전이-학습">10. MT-1-1 전이 학습</h2>
+<p>Transfer Learning</p>
+<h3 id="한-줄-핵심-6">한 줄 핵심</h3>
+<p><strong>이미 많이 배운 모델의 기본 감각을 가져와서 내 문제에 맞게 조금 고치는 것이다.</strong></p>
+<h3 id="비유-5">비유</h3>
+<p>신입을 처음부터 교육하는 대신, 경력자를 데려와 우리 회사 업무 방식만 교육하는 것이다.</p>
+<h3 id="개념-5">개념</h3>
+<p>Pre-trained Model이 ImageNet, Wikipedia, 대규모 speech corpus 등에서 배운 범용 지식을 새 task로 가져온다.</p>
+<p>낮은 layer는 보통 일반적인 특징을 배운다.</p>
+<ul><li>image: edge, texture, shape</li><li>speech: phoneme-like acoustic pattern</li><li>language: syntax, semantics, world knowledge</li></ul>
+<p>상위 layer나 head를 target domain에 맞게 조정한다.</p>
+<h3 id="전이-학습-방법">전이 학습 방법</h3>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>무엇을 학습하나</th><th>비용</th><th>적응력</th><th>실무 판단</th></tr></thead><tbody><tr><td>Feature Extraction / Head-only</td><td>backbone freeze, head만 학습</td><td>낮음</td><td>낮음</td><td>빠른 baseline</td></tr><tr><td>Partial Fine-tuning</td><td>일부 layer만 학습</td><td>중간</td><td>중간</td><td>domain이 조금 다를 때</td></tr><tr><td>Full Fine-tuning</td><td>전체 parameter 학습</td><td>높음</td><td>높음</td><td>domain 차이가 클 때</td></tr><tr><td>PEFT = Parameter-Efficient Fine-Tuning</td><td>LoRA/Adapter/Prompt 등 소수 parameter</td><td>낮음~중간</td><td>중간~높음</td><td>LLM 실무 기본 선택</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-5">Voice Interaction / Voice Assistant 예시</h3>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>현실적 선택</th></tr></thead><tbody><tr><td>intent classifier</td><td>pre-trained language encoder + classification head</td></tr><tr><td>domain-specific ASR</td><td>speech encoder partial fine-tuning</td></tr><tr><td>TV command LLM adaptation</td><td>LoRA/QLoRA, prompt tuning</td></tr><tr><td>embedding retrieval</td><td>contrastive fine-tuning</td></tr><tr><td>on-device small model</td><td>distillation + quantization + partial tuning</td></tr></tbody></table></div>
+<h3 id="위험-5">위험</h3>
+<ul><li>target domain data가 적고 noisy하면 overfitting된다.</li><li>base model의 bias가 그대로 옮겨온다.</li><li>tokenizer/model mismatch가 생기면 NLP/LLM 품질이 크게 깨진다.</li><li>full fine-tuning은 cost, governance, rollback 부담이 크다.</li></ul>
+<h3 id="voice-assistant-실무-관점-5">Voice Assistant 실무 관점</h3>
+<ul><li>from scratch가 아니라 transfer learning을 쓰는 이유가 명확한가?</li><li>base model license와 deployment 조건은 괜찮은가?</li><li>on-device target이면 model size, quantization 가능성은?</li><li>LoRA adapter를 제품 variant별로 관리할 것인가?</li><li>rollback 시 base model과 adapter version을 같이 관리하는가?</li></ul>
+<hr>
+<h2 id="11-mt-1-2-nas">11. MT-1-2 NAS</h2>
+<p>Neural Architecture Search</p>
+<h3 id="한-줄-핵심-7">한 줄 핵심</h3>
+<p><strong>모델 구조를 사람이 손으로 고르는 대신, 알고리즘이 정확도/속도/메모리 제약 안에서 찾아주는 것이다.</strong></p>
+<h3 id="비유-6">비유</h3>
+<p>건축가가 직접 설계도를 그리는 대신, “10ms 이하, 메모리 50MB 이하, 정확도 최대”라는 조건을 주고 수천 개 설계안을 자동 실험시키는 것이다.</p>
+<h3 id="개념-6">개념</h3>
+<p>NAS = Neural Architecture Search는 layer 종류, 개수, 연결 방식, channel 수 등을 search space 안에서 탐색해 최적 architecture를 찾는다.</p>
+<h3 id="왜-중요한가-2">왜 중요한가</h3>
+<p>특히 edge/on-device에서는 SOTA accuracy보다 다음 균형이 더 중요하다.</p>
+<ul><li>latency</li><li>memory</li><li>power</li><li>NPU compatibility</li><li>accuracy</li><li>thermal behavior</li></ul>
+<h3 id="voice-interaction-voice-assistant-예시-6">Voice Interaction / Voice Assistant 예시</h3>
+<ul><li>TV on-device wake-up detector</li><li>command-or-not lightweight classifier</li><li>small intent classifier</li><li>acoustic event detector</li><li>screen OCR/vision encoder 경량화</li></ul>
+<h3 id="현실적-판단">현실적 판단</h3>
+<p>NAS는 비용이 크다. 실무에서는 직접 NAS를 매번 돌리기보다 다음이 더 흔하다.</p>
+<ol><li>이미 NAS로 나온 architecture 사용: EfficientNet, MobileNetV3 계열 등</li><li>hardware-aware model zoo 탐색</li><li>pruning/quantization/distillation과 조합</li><li>정말 대량 배포되는 핵심 on-device model만 NAS 검토</li></ol>
+<h3 id="voice-assistant-실무-관점-6">Voice Assistant 실무 관점</h3>
+<ul><li>NAS를 직접 돌릴 만큼 배포 규모가 큰가?</li><li>target hardware의 실제 latency benchmark가 있는가?</li><li>accuracy뿐 아니라 P95/P99 latency도 봤는가?</li><li>NPU operator support 때문에 CPU fallback이 생기지 않는가?</li></ul>
+<hr>
+<h2 id="12-mt-2-1-커리큘럼-학습">12. MT-2-1 커리큘럼 학습</h2>
+<p>Curriculum Learning</p>
+<h3 id="한-줄-핵심-8">한 줄 핵심</h3>
+<p><strong>쉬운 문제부터 어려운 문제로 학습 순서를 설계하는 것이다.</strong></p>
+<h3 id="비유-7">비유</h3>
+<p>초등학생에게 미적분부터 가르치지 않는다. 숫자 → 사칙연산 → 방정식 → 함수 → 미적분 순으로 가르친다.</p>
+<h3 id="개념-7">개념</h3>
+<p>학습 데이터를 난이도 순서로 구성한다.</p>
+<ul><li>초기: 깨끗하고 쉬운 데이터</li><li>중기: 약간의 noise, variation</li><li>후기: edge case, ambiguity, degraded condition</li></ul>
+<h3 id="왜-중요한가-3">왜 중요한가</h3>
+<p>처음부터 너무 어려운 데이터를 넣으면 모델이 불안정한 방향으로 수렴할 수 있다. 쉬운 pattern을 먼저 잡은 뒤 어려운 상황을 넣으면 일반화가 좋아질 수 있다.</p>
+<h3 id="voice-interaction-voice-assistant-예시-7">Voice Interaction / Voice Assistant 예시</h3>
+<p>command understanding 학습 순서:</p>
+<ol><li>명확한 command
+<ul><li>“유튜브 실행해”</li><li>“볼륨 올려”</li></ul></li><li>paraphrase command
+<ul><li>“유튜브 좀 켜줄래”</li><li>“소리 좀 키워”</li></ul></li><li>context-dependent command
+<ul><li>“이거 틀어줘”</li><li>“그거 말고 두 번째”</li></ul></li><li>noisy / ambiguous / multi-turn
+<ul><li>TV 소리 섞임</li><li>가족 대화 중 wake-up</li><li>ASR error 포함</li></ul></li></ol>
+<h3 id="위험-6">위험</h3>
+<ul><li>난이도 기준을 잘못 잡으면 실제 어려운 문제와 다르게 학습된다.</li><li>쉬운 데이터에 너무 오래 머물면 hard case 적응이 늦다.</li><li>curriculum schedule 자체가 또 하나의 hyperparameter가 된다.</li></ul>
+<h3 id="voice-assistant-실무-관점-7">Voice Assistant 실무 관점</h3>
+<ul><li>난이도 정의가 product failure와 연결되어 있는가?</li><li>hard case 투입 시점이 너무 늦지 않은가?</li><li>curriculum 후 전체 distribution 평가를 했는가?</li><li>field data 기반으로 curriculum을 업데이트하는가?</li></ul>
+<hr>
+<h2 id="13-mt-2-2-손실-함수-설계">13. MT-2-2 손실 함수 설계</h2>
+<p>Loss Function Engineering</p>
+<h3 id="한-줄-핵심-9">한 줄 핵심</h3>
+<p><strong>모델에게 “무엇을 더 아프게 틀렸다고 볼 것인지”를 정하는 채점표 설계다.</strong></p>
+<h3 id="비유-8">비유</h3>
+<p>시험에서 모든 문제가 1점이면 쉬운 문제만 맞혀도 점수가 나온다. 하지만 안전-critical 문제를 틀리면 -10점을 주면 학생은 그 문제를 더 신경 쓴다.</p>
+<h3 id="대표-기법">대표 기법</h3>
+<div class="table-wrap"><table><thead><tr><th>Loss</th><th>핵심 목적</th><th>쉬운 설명</th></tr></thead><tbody><tr><td>Focal Loss</td><td>어려운 sample에 집중</td><td>쉬운 문제는 덜 보고, 자꾸 틀리는 문제를 더 봄</td></tr><tr><td>Class-balanced Loss</td><td>class imbalance 완화</td><td>희귀 class를 무시하지 않게 함</td></tr><tr><td>Label Smoothing</td><td>overconfidence 완화</td><td>100% 확신하지 않게 부드럽게 만듦</td></tr><tr><td>Contrastive Loss</td><td>embedding 분리</td><td>같은 것은 가깝게, 다른 것은 멀게</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-8">Voice Interaction / Voice Assistant 예시</h3>
+<div class="table-wrap"><table><thead><tr><th>문제</th><th>Loss 설계 방향</th></tr></thead><tbody><tr><td>command보다 non-command가 훨씬 많음</td><td>class-balanced loss</td></tr><tr><td>wake-up false positive가 치명적</td><td>false positive cost를 더 크게</td></tr><tr><td>ASR confidence가 애매한 발화</td><td>label smoothing</td></tr><tr><td>유사 intent confusion</td><td>contrastive / metric learning</td></tr></tbody></table></div>
+<h3 id="위험-7">위험</h3>
+<ul><li>business cost와 loss weight가 불일치하면 metric은 좋아져도 제품은 나빠진다.</li><li>false positive를 너무 줄이면 false negative가 증가한다.</li><li>loss를 복잡하게 만들면 debug가 어려워진다.</li></ul>
+<h3 id="voice-assistant-실무-관점-8">Voice Assistant 실무 관점</h3>
+<ul><li>어떤 오답이 더 비싼가? false accept인가 false reject인가?</li><li>offline loss 감소가 online metric 개선으로 이어지는가?</li><li>class imbalance는 sampling으로 풀지 loss로 풀지 결정했는가?</li><li>safety/fallback 정책과 loss 설계가 충돌하지 않는가?</li></ul>
+<hr>
+<h2 id="14-mt-3-1-앙상블">14. MT-3-1 앙상블</h2>
+<p>Ensemble</p>
+<h3 id="한-줄-핵심-10">한 줄 핵심</h3>
+<p><strong>여러 모델의 의견을 합쳐 단일 모델보다 안정적인 결론을 내는 것이다.</strong></p>
+<h3 id="비유-9">비유</h3>
+<p>한 명의 전문가에게만 맡기지 않고, 카메라 전문가, 레이더 전문가, 지도 전문가의 의견을 모아 판단하는 회의다.</p>
+<h3 id="세-가지-방식">세 가지 방식</h3>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>핵심 목표</th><th>설명</th></tr></thead><tbody><tr><td>Bagging</td><td>variance 감소</td><td>여러 모델을 병렬로 학습하고 평균/투표</td></tr><tr><td>Boosting</td><td>bias 감소</td><td>앞 모델의 오류를 뒤 모델이 보완</td></tr><tr><td>Stacking</td><td>정밀도 극대화</td><td>여러 모델 예측을 meta model이 다시 학습</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-9">Voice Interaction / Voice Assistant 예시</h3>
+<div class="table-wrap"><table><thead><tr><th>상황</th><th>Ensemble 방식</th></tr></thead><tbody><tr><td>intent classifier 여러 개 voting</td><td>Bagging</td></tr><tr><td>weak rule + ML + LLM fallback 순차 보완</td><td>Boosting-like cascade</td></tr><tr><td>ASR confidence + NLU score + screen match score를 meta ranker로 결합</td><td>Stacking</td></tr><tr><td>cloud LLM과 on-device classifier의 agreement check</td><td>Hybrid ensemble</td></tr></tbody></table></div>
+<h3 id="위험-8">위험</h3>
+<ul><li>inference cost와 latency가 모델 수만큼 늘어난다.</li><li>운영 complexity가 커진다.</li><li>서로 비슷한 모델만 묶으면 효과가 작다.</li><li>디버깅이 어려워진다. “누가 최종 결정을 망쳤는가?”가 불명확해진다.</li></ul>
+<h3 id="voice-assistant-실무-관점-9">Voice Assistant 실무 관점</h3>
+<ul><li>앙상블로 얻는 품질 이득이 latency/cost를 정당화하는가?</li><li>실시간 TV voice path에서 P95/P99 latency는 괜찮은가?</li><li>fallback owner와 final decision owner가 명확한가?</li><li>model diversity가 실제로 있는가?</li></ul>
+<hr>
+<h2 id="15-mt-3-2-모델-가중치-평균">15. MT-3-2 모델 가중치 평균</h2>
+<p>Model Soups / Weight Averaging</p>
+<h3 id="한-줄-핵심-11">한 줄 핵심</h3>
+<p><strong>여러 모델의 출력이 아니라 “가중치 자체”를 섞어 단일 모델 하나로 만드는 것이다.</strong></p>
+<h3 id="비유-10">비유</h3>
+<p>앙상블은 전문가 여러 명을 회의실에 부르는 것이다. Model Soup은 여러 전문가의 노하우를 한 명의 전문가에게 압축해 넣는 것이다.</p>
+<h3 id="ensemble-vs-model-soup">Ensemble vs Model Soup</h3>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>Ensemble</th><th>Model Soup</th></tr></thead><tbody><tr><td>결합 대상</td><td>output</td><td>weights</td></tr><tr><td>추론 비용</td><td>모델 수에 비례 증가</td><td>단일 모델 수준</td></tr><tr><td>장점</td><td>각 모델의 특성 유지</td><td>latency/memory 추가 부담 적음</td></tr><tr><td>단점</td><td>비싸고 느림</td><td>같은 architecture/compatible weights 필요</td></tr><tr><td>적합</td><td>cloud, batch, high accuracy</td><td>edge/on-device, 실시간 inference</td></tr></tbody></table></div>
+<h3 id="대표-방식">대표 방식</h3>
+<div class="table-wrap"><table><thead><tr><th>방식</th><th>설명</th></tr></thead><tbody><tr><td>SWA = Stochastic Weight Averaging</td><td>같은 training run 후반 checkpoint 평균</td></tr><tr><td>Uniform Soup</td><td>여러 fine-tuned model 단순 평균</td></tr><tr><td>Greedy Soup</td><td>validation 성능이 좋아지는 model만 선택 평균</td></tr><tr><td>Linear / Weighted Merge</td><td>특정 비율로 model merge</td></tr><tr><td>SLERP / TIES / DARE</td><td>LLM merge에서 간섭을 줄이려는 고급 병합</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-10">Voice Interaction / Voice Assistant 예시</h3>
+<ul><li>여러 hyperparameter로 fine-tuned한 intent classifier를 soup으로 통합</li><li>cloud에서는 ensemble, on-device에서는 soup 사용</li><li>지역/언어 variant 모델을 직접 ensemble하기 어렵다면 weight merge 검토</li></ul>
+<h3 id="위험-9">위험</h3>
+<ul><li>서로 다른 architecture는 평균 불가하다.</li><li>fine-tuning 출발점이 다르면 weight space가 잘 맞지 않을 수 있다.</li><li>validation에서는 좋아도 특정 domain regression이 생길 수 있다.</li><li>LLM merge는 “그럴듯해 보이는 성능”과 실제 제품 안정성이 다를 수 있다.</li></ul>
+<h3 id="voice-assistant-실무-관점-10">Voice Assistant 실무 관점</h3>
+<ul><li>soup 후보 모델들이 같은 base checkpoint에서 출발했는가?</li><li>greedy selection 기준 metric은 제품 metric과 연결되는가?</li><li>merge 후 calibration이 다시 필요한가?</li><li>on-device 배포에서 quantization 후 품질도 확인했는가?</li></ul>
+<hr>
+<h2 id="16-데이터-준비-설계">16. 데이터 준비 설계</h2>
+<p>데이터 준비는 <strong>학습 때의 입력 계약을 운영 환경에서 재현하는 단계</strong>다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Raw Runtime Input] --&gt; B[ID-1 Input Data Standardization]
+    B --&gt; C[ID-2 Feature Data Generation]
+    C --&gt; D[ID-3 Contextual Data Synthesis]
+    D --&gt; E[Model-ready Input Vector]"><div class="mermaid">flowchart LR
+    A[Raw Runtime Input] --&gt; B[ID-1 Input Data Standardization]
+    B --&gt; C[ID-2 Feature Data Generation]
+    C --&gt; D[ID-3 Contextual Data Synthesis]
+    D --&gt; E[Model-ready Input Vector]</div></div>
+<hr>
+<h2 id="17-id-1-입력-데이터-표준화">17. ID-1 입력 데이터 표준화</h2>
+<p>Input Data Standardization</p>
+<h3 id="한-줄-핵심-12">한 줄 핵심</h3>
+<p><strong>운영 입력을 학습 때 모델이 보던 형식, 단위, 범위, 품질로 맞추는 것이다.</strong></p>
+<h3 id="개념-8">개념</h3>
+<p>학습 때는 <code>m</code>, 운영 때는 <code>cm</code>가 들어오거나, 학습 때는 RGB였는데 운영 때는 BGR이 들어오면 모델은 틀릴 수 있다. 이건 모델이 멍청해서가 아니라 <strong>입력 계약이 깨진 것</strong>이다.</p>
+<h3 id="비정형-데이터-표준화">비정형 데이터 표준화</h3>
+<div class="table-wrap"><table><thead><tr><th>단계</th><th>예</th></tr></thead><tbody><tr><td>Format Standardization</td><td>파일 포맷, codec, channel 구조</td></tr><tr><td>Spatial/Temporal Standardization</td><td>image size, video FPS, audio sampling rate</td></tr><tr><td>Representation Standardization</td><td>RGB/BGR, coordinate system, mono/stereo</td></tr><tr><td>Value Normalization</td><td>pixel/audio/sensor value range</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-11">Voice Interaction / Voice Assistant 예시</h3>
+<ul><li>ASR model input audio sample rate 통일</li><li>streaming chunk length 통일</li><li>screen capture 해상도/좌표계 정규화</li><li>NLU input text normalization</li><li>locale/language code 정합성</li><li>confidence score scale 정합성</li></ul>
+<h3 id="위험-train-serving-skew">위험: Train-serving skew</h3>
+<p>training pipeline과 serving pipeline의 전처리가 다르면 offline accuracy는 높아도 실제 제품은 틀린다.</p>
+<h3 id="voice-assistant-실무-관점-11">Voice Assistant 실무 관점</h3>
+<ul><li>training preprocessing code와 serving preprocessing code가 같은가?</li><li>다르면 parity test가 있는가?</li><li>input schema versioning이 있는가?</li><li>missing/invalid input 처리 정책이 있는가?</li></ul>
+<hr>
+<h2 id="18-id-2-피처-데이터-생성">18. ID-2 피처 데이터 생성</h2>
+<p>Feature Data Generation</p>
+<h3 id="한-줄-핵심-13">한 줄 핵심</h3>
+<p><strong>학습 때 정의한 feature 계산식을 운영 중에도 실시간으로 똑같이 재현하는 것이다.</strong></p>
+<h3 id="비유-11">비유</h3>
+<p>레시피대로 요리를 배웠는데, 실제 식당에서 계량컵이 바뀌면 맛이 달라진다. 피처 생성은 그 계량 방식을 운영 환경에서도 유지하는 일이다.</p>
+<h3 id="예시">예시</h3>
+<div class="table-wrap"><table><thead><tr><th>원시 데이터</th><th>생성 feature</th></tr></thead><tbody><tr><td>속도 sequence</td><td>최근 5초 평균 속도</td></tr><tr><td>온도 sequence</td><td>설정 온도 대비 편차 적분값</td></tr><tr><td>음성 발화</td><td>발화 길이, pause, ASR confidence</td></tr><tr><td>TV 상태</td><td>foreground app, focused entity, playback state</td></tr><tr><td>사용자 이력</td><td>최근 실행 app, 선호 content category</td></tr><tr><td></td><td></td></tr></tbody></table></div>
+<h3 id="주의점">주의점</h3>
+<div class="table-wrap"><table><thead><tr><th>위험</th><th>설명</th></tr></thead><tbody><tr><td>Logic Parity</td><td>Python/Pandas training 계산과 C++/Kotlin serving 계산 차이</td></tr><tr><td>Temporal Consistency</td><td>최근 5초 평균이 실제로 같은 5초 window를 보는가</td></tr><tr><td>Computing Overhead</td><td>feature 계산이 inference latency를 잡아먹는가</td></tr></tbody></table></div>
+<h3 id="voice-assistant-실무-관점-12">Voice Assistant 실무 관점</h3>
+<ul><li>feature 계산이 deterministic한가?</li><li>serving side에서 missing timestamp를 어떻게 처리하는가?</li><li>feature generation latency budget이 있는가?</li><li>feature code 변경 시 model 재학습/재평가가 필요한가?</li></ul>
+<hr>
+<h2 id="19-id-3-맥락-데이터-합성">19. ID-3 맥락 데이터 합성</h2>
+<p>Contextual Data Synthesis</p>
+<h3 id="한-줄-핵심-14">한 줄 핵심</h3>
+<p><strong>현재 입력만으로 부족한 상황 정보를 외부 context와 결합해 모델 입력을 완성하는 것이다.</strong></p>
+<h3 id="비유-12">비유</h3>
+<p>“춥다”라는 말은 집 안, 차 안, 날씨 앱, 에어컨 화면에서 의미가 다르다. 맥락 데이터 합성은 이 “어디서, 어떤 상태에서 한 말인가”를 붙여주는 것이다.</p>
+<h3 id="voice-interaction-voice-assistant-예시-12">Voice Interaction / Voice Assistant 예시</h3>
+<div class="table-wrap"><table><thead><tr><th>사용자 발화</th><th>필요한 context</th></tr></thead><tbody><tr><td>“이거 틀어줘”</td><td>현재 screen focus, content metadata</td></tr><tr><td>“소리 좀 줄여”</td><td>current volume, mute state</td></tr><tr><td>“어제 보던 거”</td><td>watch history</td></tr><tr><td>“회의 모드로 해줘”</td><td>calendar, TV mode, connected devices</td></tr><tr><td>“밝게 해줘”</td><td>화면 밝기? 조명? 현재 app?</td></tr></tbody></table></div>
+<h3 id="주요-위험">주요 위험</h3>
+<div class="table-wrap"><table><thead><tr><th>위험</th><th>설명</th></tr></thead><tbody><tr><td>Lookup Latency</td><td>외부 DB/API 조회가 inference보다 느릴 수 있음</td></tr><tr><td>Temporal Join Issue</td><td>현재 입력과 5분 전 context를 결합하면 왜곡</td></tr><tr><td>Data Availability</td><td>통신 장애/권한 부족 시 context 누락</td></tr><tr><td>Privacy</td><td>사용자 이력/context는 민감할 수 있음</td></tr></tbody></table></div>
+<h3 id="voice-assistant-실무-관점-13">Voice Assistant 실무 관점</h3>
+<ul><li>context가 없을 때 degraded mode가 있는가?</li><li>cache TTL = Time To Live은 적절한가?</li><li>context freshness를 모델 입력에 포함할 것인가?</li><li>privacy boundary와 on-device/cloud boundary가 명확한가?</li></ul>
+<hr>
+<h2 id="20-데이터-준비-c-c-view-예시">20. 데이터 준비 C&amp;C View 예시</h2>
+<p>C&amp;C = Component-and-Connector view는 시스템을 <strong>component와 connector 중심으로 표현</strong>하는 architecture view다.</p>
+<h3 id="20-1-데이터-준비-모듈-c-c">20.1 데이터 준비 모듈 C&amp;C</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Runtime Input Adapter] --&gt; B[Input Standardizer&lt;br/&gt;ID-1]
+    B --&gt; C[Feature Generator&lt;br/&gt;ID-2]
+    C --&gt; D[Context Synthesizer&lt;br/&gt;ID-3]
+    E[Context Store / Cache] --&gt; D
+    F[Schema Registry] --&gt; B
+    F --&gt; C
+    D --&gt; G[Model Input Builder]
+    G --&gt; H[Inference Engine]
+    B --&gt; I[Data Quality Logger]
+    C --&gt; I
+    D --&gt; I"><div class="mermaid">flowchart LR
+    A[Runtime Input Adapter] --&gt; B[Input Standardizer&lt;br/&gt;ID-1]
+    B --&gt; C[Feature Generator&lt;br/&gt;ID-2]
+    C --&gt; D[Context Synthesizer&lt;br/&gt;ID-3]
+    E[Context Store / Cache] --&gt; D
+    F[Schema Registry] --&gt; B
+    F --&gt; C
+    D --&gt; G[Model Input Builder]
+    G --&gt; H[Inference Engine]
+    B --&gt; I[Data Quality Logger]
+    C --&gt; I
+    D --&gt; I</div></div>
+<h3 id="20-2-component-책임">20.2 Component 책임</h3>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>책임</th></tr></thead><tbody><tr><td>Runtime Input Adapter</td><td>센서, 음성, 화면, app state 등 runtime input 수집</td></tr><tr><td>Input Standardizer</td><td>단위, 범위, 포맷, shape, dtype 정렬</td></tr><tr><td>Feature Generator</td><td>학습 시 정의된 feature 계산 로직 재현</td></tr><tr><td>Context Synthesizer</td><td>외부 context, user/device state, history 결합</td></tr><tr><td>Context Store / Cache</td><td>latency를 줄이기 위한 context cache</td></tr><tr><td>Schema Registry</td><td>input schema/version/normalization rule 관리</td></tr><tr><td>Model Input Builder</td><td>model-ready tensor/vector 구성</td></tr><tr><td>Data Quality Logger</td><td>missing, stale, invalid input 감시</td></tr></tbody></table></div>
+<h3 id="20-3-connector-설계-포인트">20.3 Connector 설계 포인트</h3>
+<div class="table-wrap"><table><thead><tr><th>Connector</th><th>설계 포인트</th></tr></thead><tbody><tr><td>Adapter → Standardizer</td><td>raw input schema, timestamp 포함</td></tr><tr><td>Standardizer → Feature Generator</td><td>normalized value + metadata</td></tr><tr><td>Context Store → Synthesizer</td><td>freshness, TTL, fallback value</td></tr><tr><td>Builder → Inference Engine</td><td>tensor shape/dtype/version contract</td></tr><tr><td>Each module → Logger</td><td>quality metric, latency, error code</td></tr></tbody></table></div>
+<hr>
+<h2 id="21-모델-서빙-설계">21. 모델 서빙 설계</h2>
+<p>모델 서빙은 “학습된 모델을 그냥 호출”하는 것이 아니다. 모델의 raw output을 어떻게 해석하고 최종 decision으로 바꿀지 정하는 단계다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Model Raw Output&lt;br/&gt;logit/probability/score/sequence] --&gt; B[Confidence Calibration&lt;br/&gt;MS-2]
+    B --&gt; C[Inference Control&lt;br/&gt;MS-1]
+    C --&gt; D[Decision / Hold / Fallback]"><div class="mermaid">flowchart LR
+    A[Model Raw Output&lt;br/&gt;logit/probability/score/sequence] --&gt; B[Confidence Calibration&lt;br/&gt;MS-2]
+    B --&gt; C[Inference Control&lt;br/&gt;MS-1]
+    C --&gt; D[Decision / Hold / Fallback]</div></div>
+<hr>
+<h2 id="22-ms-1-정확성-지향-추론-제어">22. MS-1 정확성 지향 추론 제어</h2>
+<p>Accuracy-oriented Inference Control</p>
+<h3 id="한-줄-핵심-15">한 줄 핵심</h3>
+<p><strong>모델 output을 final decision으로 바꾸는 기준값과 decoding rule을 상황에 맞게 조정하는 것이다.</strong></p>
+<h3 id="비유-13">비유</h3>
+<p>시험 점수가 70점이면 합격인지 불합격인지는 시험 목적에 따라 다르다. 안전이 중요한 시험이면 90점 이상만 합격시킨다.</p>
+<h3 id="모델-유형별-제어">모델 유형별 제어</h3>
+<div class="table-wrap"><table><thead><tr><th>모델 유형</th><th>제어 대상</th><th>제어 파라미터</th><th>최종 결정</th></tr></thead><tbody><tr><td>Classification</td><td>class confidence</td><td>confidence threshold</td><td>threshold 이상만 채택</td></tr><tr><td>Classification</td><td>후보 class</td><td>top-k</td><td>상위 k개만 전달</td></tr><tr><td>Object Detection</td><td>object confidence</td><td>detection threshold</td><td>threshold 이상 box만 인정</td></tr><tr><td>Object Detection</td><td>중복 box</td><td>NMS IoU threshold</td><td>겹치는 box 제거</td></tr><tr><td>Regression</td><td>수치 예측값</td><td>output/physical bound</td><td>허용 범위 제한</td></tr><tr><td>Time-series/Control</td><td>연속 출력</td><td>smoothing window</td><td>흔들림 완화</td></tr><tr><td>Time-series/Control</td><td>변화율</td><td>rate limit</td><td>급격한 변화 제한</td></tr><tr><td>Generation</td><td>token distribution</td><td>temperature</td><td>생성 변동성 조절</td></tr><tr><td>Generation</td><td>후보 token</td><td>top-p/top-k</td><td>후보 범위 제한</td></tr><tr><td>Sequence Search</td><td>후보 path</td><td>beam width/search depth</td><td>탐색량 조절</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-13">Voice Interaction / Voice Assistant 예시</h3>
+<div class="table-wrap"><table><thead><tr><th>상황</th><th>추론 제어</th></tr></thead><tbody><tr><td>command-or-not</td><td>command confidence threshold</td></tr><tr><td>intent classification</td><td>top-k intent 후보를 dialogue manager에 전달</td></tr><tr><td>slot/entity matching</td><td>entity score threshold</td></tr><tr><td>LLM response generation</td><td>temperature 낮춤, top-p 제한</td></tr><tr><td>TV control command</td><td>low confidence면 확인 질문</td></tr><tr><td>screen-aware action</td><td>screen match score 낮으면 fallback</td></tr></tbody></table></div>
+<h3 id="위험-10">위험</h3>
+<ul><li>threshold를 높이면 false positive는 줄지만 false negative가 늘어난다.</li><li>threshold를 낮추면 사용자는 편하지만 오동작이 늘어난다.</li><li>generation model의 temperature가 높으면 창의성은 늘지만 정확성은 떨어질 수 있다.</li><li>smoothing/rate limit은 안정성을 높이지만 반응성을 낮출 수 있다.</li></ul>
+<h3 id="voice-assistant-실무-관점-14">Voice Assistant 실무 관점</h3>
+<ul><li>threshold는 offline validation 기준인가, online product metric 기준인가?</li><li>context-aware threshold가 필요한가? 예: noisy environment, child mode, payment flow</li><li>low confidence 시 fallback owner는 누구인가?</li><li>threshold 변경은 config rollout/rollback 가능한가?</li></ul>
+<hr>
+<h2 id="23-ms-2-추론-확신도-교정">23. MS-2 추론 확신도 교정</h2>
+<p>Inference Confidence Calibration</p>
+<h3 id="한-줄-핵심-16">한 줄 핵심</h3>
+<p><strong>모델이 말하는 “95% 확신”이 실제로 95% 맞는지 보정하는 것이다.</strong></p>
+<h3 id="비유-14">비유</h3>
+<p>어떤 사람은 “나 100% 확실해”라고 자주 말하지만 실제로는 70%만 맞는다. Calibration은 그 사람의 말버릇을 알고 “이 사람이 95%라고 말하면 실제로는 70% 정도”라고 해석하는 것이다.</p>
+<h3 id="개념-9">개념</h3>
+<p>모델의 confidence score/probability score를 검증 데이터에서 확인된 실제 정답률에 맞게 재매핑한다.</p>
+<p>예:</p>
+<ul><li>모델 output: 장애물 confidence 95%</li><li>폭우+야간 환경에서 과거 실제 정답률: 70%</li><li>calibrated confidence: 70%</li></ul>
+<h3 id="대표-기법-2">대표 기법</h3>
+<div class="table-wrap"><table><thead><tr><th>유형</th><th>기법</th><th>설명</th></tr></thead><tbody><tr><td>Logit-level</td><td>Temperature Scaling, Vector Scaling, Matrix Scaling</td><td>softmax 전 logit 조정</td></tr><tr><td>Probability-level</td><td>Platt Scaling, Isotonic Regression, Histogram Binning, Dirichlet Calibration</td><td>probability를 실제 정답률에 맞게 재매핑</td></tr><tr><td>Detection-specific</td><td>Detection Calibration</td><td>object detection confidence 보정</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-14">Voice Interaction / Voice Assistant 예시</h3>
+<p>ASR/NLU pipeline에서 다음이 중요하다.</p>
+<ul><li>ASR confidence 0.9가 실제 transcript correctness 90%인가?</li><li>intent confidence 0.8이 실제 intent accuracy 80%인가?</li><li>screen entity matching score가 실제 click/action success와 맞는가?</li><li>LLM self-confidence는 거의 calibration되어 있지 않으므로 그대로 믿으면 안 된다.</li></ul>
+<h3 id="위험-11">위험</h3>
+<ul><li>calibration data가 운영 환경을 대표하지 못하면 오히려 악화된다.</li><li>모델이 업데이트되면 calibration table도 다시 맞춰야 한다.</li><li>environment별 calibration을 너무 세분화하면 data sparsity가 생긴다.</li><li>calibration은 모델을 똑똑하게 만드는 것이 아니라 <strong>confidence 해석을 정직하게 만드는 것</strong>이다.</li></ul>
+<h3 id="voice-assistant-실무-관점-15">Voice Assistant 실무 관점</h3>
+<ul><li>reliability diagram / ECE = Expected Calibration Error를 보고 있는가?</li><li>calibration은 model version별로 관리되는가?</li><li>locale, noise, device, app별 calibration drift를 보는가?</li><li>calibration 후 threshold 정책도 같이 재검토했는가?</li></ul>
+<hr>
+<h2 id="24-모델-서빙-c-c-view-예시">24. 모델 서빙 C&amp;C View 예시</h2>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Inference Engine] --&gt; B[Raw Output Parser]
+    B --&gt; C[Confidence Calibrator&lt;br/&gt;MS-2]
+    C --&gt; D[Decision Policy Engine&lt;br/&gt;MS-1]
+    E[Policy Config Store] --&gt; D
+    F[Calibration Table / Reliability Curve] --&gt; C
+    D --&gt; G{Decision}
+    G --&gt;|Accept| H[Action Executor]
+    G --&gt;|Hold| I[Clarification / Recheck]
+    G --&gt;|Reject| J[Fallback Handler]
+    C --&gt; K[Serving Metrics Logger]
+    D --&gt; K"><div class="mermaid">flowchart LR
+    A[Inference Engine] --&gt; B[Raw Output Parser]
+    B --&gt; C[Confidence Calibrator&lt;br/&gt;MS-2]
+    C --&gt; D[Decision Policy Engine&lt;br/&gt;MS-1]
+    E[Policy Config Store] --&gt; D
+    F[Calibration Table / Reliability Curve] --&gt; C
+    D --&gt; G{Decision}
+    G --&gt;|Accept| H[Action Executor]
+    G --&gt;|Hold| I[Clarification / Recheck]
+    G --&gt;|Reject| J[Fallback Handler]
+    C --&gt; K[Serving Metrics Logger]
+    D --&gt; K</div></div>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>책임</th></tr></thead><tbody><tr><td>Raw Output Parser</td><td>logit, probability, box, sequence 등 model output 해석</td></tr><tr><td>Confidence Calibrator</td><td>confidence를 실제 정답률 기준으로 재매핑</td></tr><tr><td>Decision Policy Engine</td><td>threshold/top-k/top-p/beam/search policy 적용</td></tr><tr><td>Policy Config Store</td><td>runtime config와 rollout/rollback 관리</td></tr><tr><td>Calibration Table</td><td>environment/model version별 reliability curve 관리</td></tr><tr><td>Fallback Handler</td><td>보류/재확인/기본 동작 전환</td></tr><tr><td>Serving Metrics Logger</td><td>confidence distribution, accept/reject ratio, latency 기록</td></tr></tbody></table></div>
+<hr>
+<h2 id="25-출력-가드레일-설계">25. 출력 가드레일 설계</h2>
+<p>출력 가드레일은 모델이 내놓은 답이 현실 세계의 제약을 만족하는지 마지막으로 검사한다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Model Decision / Output] --&gt; B[Domain Logic Validator]
+    B --&gt; C{Valid?}
+    C --&gt;|Yes| D[Final Output]
+    C --&gt;|No| E[Correction / Rejection / Fallback]
+    E --&gt; D"><div class="mermaid">flowchart LR
+    A[Model Decision / Output] --&gt; B[Domain Logic Validator]
+    B --&gt; C{Valid?}
+    C --&gt;|Yes| D[Final Output]
+    C --&gt;|No| E[Correction / Rejection / Fallback]
+    E --&gt; D</div></div>
+<hr>
+<h2 id="26-og-2-1-도메인-논리-기반-출력-보정">26. OG-2-1 도메인 논리 기반 출력 보정</h2>
+<p>Domain Logic-based Output Correction</p>
+<h3 id="한-줄-핵심-17">한 줄 핵심</h3>
+<p><strong>모델 출력이 물리 법칙, 업무 규칙, 시계열 연속성, 사회적 규칙에 맞는지 검산하고 필요하면 수정하는 것이다.</strong></p>
+<h3 id="비유-15">비유</h3>
+<p>계산기가 “자동차가 0.1초 뒤 20m 앞에 있다”고 말하면, 모델 score가 높아도 물리적으로 말이 안 된다. 출력 가드레일은 “그 답은 현실에서 불가능하다”고 잡아내는 검산자다.</p>
+<h3 id="도메인-논리-예">도메인 논리 예</h3>
+<div class="table-wrap"><table><thead><tr><th>도메인</th><th>논리 제약</th></tr></thead><tbody><tr><td>자율주행</td><td>최대 가속도, 위치 연속성, 충돌 가능성</td></tr><tr><td>금융</td><td>잔액은 음수가 될 수 없음, 한도 초과 불가</td></tr><tr><td>의료</td><td>생리학적으로 불가능한 수치 제한</td></tr><tr><td>Voice/TV</td><td>앱이 설치되어 있지 않으면 실행 불가</td></tr><tr><td>Smart Home</td><td>꺼진 장치의 볼륨을 조절할 수 없음</td></tr><tr><td>LLM 응답</td><td>정책상 제공 불가한 정보 차단, unsupported claim 제한</td></tr></tbody></table></div>
+<h3 id="voice-interaction-voice-assistant-예시-15">Voice Interaction / Voice Assistant 예시</h3>
+<div class="table-wrap"><table><thead><tr><th>모델 출력</th><th>가드레일 검산</th></tr></thead><tbody><tr><td>“Netflix 실행”</td><td>앱 설치 여부, 지역 지원 여부 확인</td></tr><tr><td>“이 콘텐츠 재생”</td><td>권한/구독/연령 제한 확인</td></tr><tr><td>“볼륨 150으로 설정”</td><td>TV volume range 초과 보정</td></tr><tr><td>“채널 9999 이동”</td><td>유효 채널인지 확인</td></tr><tr><td>“결제 진행”</td><td>사용자 확인/인증 필요</td></tr><tr><td>LLM이 화면에 없는 버튼 언급</td><td>screen state와 불일치하면 차단</td></tr></tbody></table></div>
+<h3 id="위험-12">위험</h3>
+<ul><li>너무 엄격하면 모델이 잡아낸 유의미한 rare case까지 막는다.</li><li>도메인 규칙이 오래되면 오히려 정확한 출력을 틀렸다고 판단한다.</li><li>보정이 너무 많아지면 근본 모델 품질 문제가 숨겨진다.</li><li>사용자는 “왜 내 명령이 안 됐는지” 이해하지 못할 수 있다.</li></ul>
+<h3 id="voice-assistant-실무-관점-16">Voice Assistant 실무 관점</h3>
+<ul><li>correction, rejection, clarification 중 어떤 정책인가?</li><li>보정 전/후 값을 logging하는가?</li><li>guardrail이 모델 오류를 숨기고 있지는 않은가?</li><li>정책/도메인 규칙 변경 시 versioning과 rollback이 되는가?</li></ul>
+<hr>
+<h2 id="27-데이터-준비-모델-서빙-출력-가드레일-통합-c-c-view">27. 데이터 준비 + 모델 서빙 + 출력 가드레일 통합 C&amp;C View</h2>
+<p>강의 후반의 설계 문제에 답한다면 다음처럼 표현할 수 있다.</p>
+<div class="mermaid-block" data-mermaid-source="flowchart TB
+    A[Runtime Input Sources&lt;br/&gt;Voice/Screen/Device/Context] --&gt; B[Input Standardizer&lt;br/&gt;ID-1]
+    B --&gt; C[Feature Generator&lt;br/&gt;ID-2]
+    C --&gt; D[Context Synthesizer&lt;br/&gt;ID-3]
+    X[Context Store / Cache] --&gt; D
+    D --&gt; E[Model Input Builder]
+    E --&gt; F[Inference Engine]
+    F --&gt; G[Confidence Calibrator&lt;br/&gt;MS-2]
+    G --&gt; H[Inference Control Policy&lt;br/&gt;MS-1]
+    H --&gt; I[Domain Logic Output Correction&lt;br/&gt;OG-2-1]
+    I --&gt; J{Final Decision}
+    J --&gt;|Accept| K[Action / Response]
+    J --&gt;|Clarify| L[Clarification Question]
+    J --&gt;|Fallback| M[Safe Fallback]
+    B --&gt; N[Monitoring]
+    C --&gt; N
+    D --&gt; N
+    G --&gt; N
+    H --&gt; N
+    I --&gt; N"><div class="mermaid">flowchart TB
+    A[Runtime Input Sources&lt;br/&gt;Voice/Screen/Device/Context] --&gt; B[Input Standardizer&lt;br/&gt;ID-1]
+    B --&gt; C[Feature Generator&lt;br/&gt;ID-2]
+    C --&gt; D[Context Synthesizer&lt;br/&gt;ID-3]
+    X[Context Store / Cache] --&gt; D
+    D --&gt; E[Model Input Builder]
+    E --&gt; F[Inference Engine]
+    F --&gt; G[Confidence Calibrator&lt;br/&gt;MS-2]
+    G --&gt; H[Inference Control Policy&lt;br/&gt;MS-1]
+    H --&gt; I[Domain Logic Output Correction&lt;br/&gt;OG-2-1]
+    I --&gt; J{Final Decision}
+    J --&gt;|Accept| K[Action / Response]
+    J --&gt;|Clarify| L[Clarification Question]
+    J --&gt;|Fallback| M[Safe Fallback]
+    B --&gt; N[Monitoring]
+    C --&gt; N
+    D --&gt; N
+    G --&gt; N
+    H --&gt; N
+    I --&gt; N</div></div>
+<h3 id="component-table">Component table</h3>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>주요 책임</th><th>주요 실패</th></tr></thead><tbody><tr><td>Input Standardizer</td><td>단위/형식/shape/range 정렬</td><td>train-serving skew</td></tr><tr><td>Feature Generator</td><td>학습 때 feature logic 재현</td><td>logic parity 깨짐</td></tr><tr><td>Context Synthesizer</td><td>외부/사용자/device context 결합</td><td>stale context, lookup latency</td></tr><tr><td>Model Input Builder</td><td>tensor/vector contract 구성</td><td>dtype/shape mismatch</td></tr><tr><td>Inference Engine</td><td>model forward</td><td>latency, OOD input</td></tr><tr><td>Confidence Calibrator</td><td>confidence 재매핑</td><td>outdated calibration</td></tr><tr><td>Inference Control Policy</td><td>threshold/decoding/search 제어</td><td>FP/FN trade-off 실패</td></tr><tr><td>Domain Logic Correction</td><td>현실 제약 검산/보정</td><td>과도한 rule로 정답 차단</td></tr><tr><td>Monitoring</td><td>drift, latency, confidence, fallback ratio 감시</td><td>regression 감지 실패</td></tr></tbody></table></div>
+<h3 id="connector-table">Connector table</h3>
+<div class="table-wrap"><table><thead><tr><th>Connector</th><th>전달 데이터</th><th>확인할 contract</th></tr></thead><tbody><tr><td>Standardizer → Feature Generator</td><td>normalized raw values</td><td>unit, range, timestamp</td></tr><tr><td>Feature Generator → Context Synthesizer</td><td>computed features</td><td>feature version</td></tr><tr><td>Context Store → Synthesizer</td><td>context values</td><td>freshness, TTL, privacy scope</td></tr><tr><td>Input Builder → Inference Engine</td><td>model input tensor/vector</td><td>shape, dtype, tokenizer/model version</td></tr><tr><td>Inference Engine → Calibrator</td><td>raw score/logit/probability</td><td>model version</td></tr><tr><td>Calibrator → Policy</td><td>calibrated confidence</td><td>calibration version</td></tr><tr><td>Policy → Guardrail</td><td>candidate decision</td><td>threshold policy version</td></tr><tr><td>Guardrail → Action</td><td>final safe action</td><td>domain rule version</td></tr></tbody></table></div>
+<hr>
+<h2 id="28-functional-correctness에서-자주-생기는-오해">28. Functional Correctness에서 자주 생기는 오해</h2>
+<h3 id="오해-1-정확성은-모델-accuracy만-보면-된다">오해 1. “정확성은 모델 accuracy만 보면 된다”</h3>
+<p>틀렸다. 기능 정확성은 data, feature, context, serving, guardrail, monitoring 전체 문제다.</p>
+<h3 id="오해-2-전처리는-그냥-부수-작업이다">오해 2. “전처리는 그냥 부수 작업이다”</h3>
+<p>틀렸다. 전처리 불일치는 모델 품질 문제보다 더 자주 production 장애를 만든다.</p>
+<h3 id="오해-3-confidence가-높으면-맞다">오해 3. “confidence가 높으면 맞다”</h3>
+<p>틀렸다. 모델 confidence는 실제 정답률과 다를 수 있다. Calibration이 필요하다.</p>
+<h3 id="오해-4-guardrail이-있으면-안전하다">오해 4. “guardrail이 있으면 안전하다”</h3>
+<p>반만 맞다. guardrail이 너무 강하면 정답도 막고, 너무 약하면 hallucination이나 invalid output이 통과된다.</p>
+<h3 id="오해-5-앙상블은-무조건-좋다">오해 5. “앙상블은 무조건 좋다”</h3>
+<p>품질은 좋아질 수 있지만 latency, cost, debugging complexity가 증가한다. TV voice처럼 실시간성이 중요한 제품에서는 신중해야 한다.</p>
+<h3 id="오해-6-model-soup은-앙상블과-같다">오해 6. “Model Soup은 앙상블과 같다”</h3>
+<p>다르다. 앙상블은 output을 합치고, Model Soup은 weight를 합쳐 단일 모델로 만든다.</p>
+<hr>
+<h2 id="29-voice-interaction-voice-assistant-tv-적용-요약">29. Voice Interaction / Voice Assistant / TV 적용 요약</h2>
+<h3 id="29-1-command-or-not-판단">29.1 Command-or-not 판단</h3>
+<div class="table-wrap"><table><thead><tr><th>설계 관점</th><th>적용</th></tr></thead><tbody><tr><td>TD-1</td><td>발화 길이, wake-word, prosody, TV state, dialogue state feature 정의</td></tr><tr><td>TD-2</td><td>command/non-command embedding boundary 강화</td></tr><tr><td>TD-3</td><td>background speech/noise 증강</td></tr><tr><td>TD-4</td><td>혼잣말, 가족 대화, 애매한 command boundary sampling</td></tr><tr><td>Loss</td><td>false wake-up 비용을 크게 반영</td></tr><tr><td>Serving</td><td>confidence threshold, context-aware threshold</td></tr><tr><td>Guardrail</td><td>위험 action은 확인 질문</td></tr></tbody></table></div>
+<h3 id="29-2-screen-aware-assistant">29.2 Screen-aware assistant</h3>
+<div class="table-wrap"><table><thead><tr><th>설계 관점</th><th>적용</th></tr></thead><tbody><tr><td>TD-1</td><td>screen entity, focus, app state, content metadata feature</td></tr><tr><td>TD-2</td><td>voice query와 screen entity를 같은 semantic space에 매칭</td></tr><tr><td>Data Prep</td><td>screen capture/OCR/metadata timestamp 정렬</td></tr><tr><td>Context Synthesis</td><td>현재 화면과 과거 interaction 결합</td></tr><tr><td>Serving</td><td>entity match threshold</td></tr><tr><td>Guardrail</td><td>화면에 없는 action/버튼 hallucination 차단</td></tr></tbody></table></div>
+<h3 id="29-3-llm-based-tv-assistant">29.3 LLM-based TV assistant</h3>
+<div class="table-wrap"><table><thead><tr><th>설계 관점</th><th>적용</th></tr></thead><tbody><tr><td>Transfer Learning / PEFT</td><td>domain-specific assistant adaptation</td></tr><tr><td>Loss/Preference</td><td>unsupported action, hallucination cost 반영</td></tr><tr><td>Serving Control</td><td>low temperature, constrained decoding, tool schema</td></tr><tr><td>Calibration</td><td>LLM self-confidence는 별도 검증 필요</td></tr><tr><td>Output Guardrail</td><td>tool availability, policy, region, subscription 검증</td></tr><tr><td>Monitoring</td><td>hallucination rate, fallback ratio, user correction rate</td></tr></tbody></table></div>
+<hr>
+<p>$1Voice Assistant 실무 관점</p>
+<h3 id="데이터셋-구축">데이터셋 구축</h3>
+<ul><li>[ ] 모델이 봐야 할 core feature가 도메인 인과 관계와 연결되어 있는가?</li><li>[ ] embedding space 품질을 Recall@k, clustering, confusion pair로 보고 있는가?</li><li>[ ] edge case가 실제 field failure 기반인가?</li><li>[ ] augmentation이 label 의미를 깨지 않는가?</li></ul>
+<h3 id="모델-학습">모델 학습</h3>
+<ul><li>[ ] transfer learning 전략이 비용/품질/overfitting 기준으로 선택되었는가?</li><li>[ ] LLM은 full fine-tuning보다 PEFT가 적합한지 검토했는가?</li><li>[ ] NAS가 필요한 규모인가, 기존 경량 architecture로 충분한가?</li><li>[ ] loss function이 product risk와 일치하는가?</li><li>[ ] ensemble/model soup 선택 시 latency/cost를 같이 봤는가?</li></ul>
+<h3 id="데이터-준비">데이터 준비</h3>
+<ul><li>[ ] training-serving skew test가 있는가?</li><li>[ ] input schema/version 관리가 되는가?</li><li>[ ] feature generation logic parity가 검증되는가?</li><li>[ ] context freshness와 fallback이 정의되어 있는가?</li></ul>
+<h3 id="모델-서빙">모델 서빙</h3>
+<ul><li>[ ] threshold/top-k/top-p/temperature 등이 config로 관리되는가?</li><li>[ ] calibration data가 실제 운영 환경을 대표하는가?</li><li>[ ] low confidence 시 확인 질문/fallback owner가 명확한가?</li><li>[ ] P95/P99 latency와 inference cost가 모니터링되는가?</li></ul>
+<h3 id="출력-가드레일">출력 가드레일</h3>
+<ul><li>[ ] domain logic rule이 최신 제품 정책과 일치하는가?</li><li>[ ] correction/rejection/fallback 기준이 명확한가?</li><li>[ ] guardrail이 모델 문제를 숨기지 않도록 logging하는가?</li><li>[ ] rollback 가능한가?</li></ul>
+<hr>
+<h2 id="31-한-달-뒤에도-남길-teach-back-summary">31. 한 달 뒤에도 남길 Teach-back Summary</h2>
+<p>누가 “AI 기능 정확성 설계가 뭐야?”라고 물으면 이렇게 답하면 된다.</p>
+<blockquote><p>기능 정확성 설계는 모델 accuracy를 올리는 단일 기법이 아니라, AI 시스템이 정답을 맞히도록 전체 pipeline을 맞추는 설계다. 먼저 데이터셋 단계에서 모델이 무엇을 볼지 feature를 정하고, 비정형 데이터는 embedding space에서 잘 구분되게 만든다. 드문 edge case는 augmentation과 sampling으로 보강한다. 모델 학습 단계에서는 transfer learning, curriculum learning, loss 설계, ensemble, model soup 같은 방법으로 모델의 추론 능력과 일반화를 높인다. 운영 단계에서는 입력을 학습 때와 같은 단위/형식/분포로 맞추고, feature와 context를 정확히 합성해야 한다. 서빙 단계에서는 threshold, top-k, decoding parameter, confidence calibration으로 모델 output을 더 신뢰성 있게 해석한다. 마지막으로 출력 가드레일에서 물리 법칙, 업무 규칙, 제품 정책에 맞지 않는 답을 보정하거나 차단한다. Voice Interaction에서는 이것이 ASR, NLU, Dialogue, LLM, TTS, TV screen context, fallback까지 이어지는 end-to-end correctness 문제다.</p></blockquote>
+<hr>
+<h2 id="32-핵심-암기보다-중요한-판단-기준">32. 핵심 암기보다 중요한 판단 기준</h2>
+<p>이 강의에서 외워야 할 것은 기법 이름보다 다음 판단이다.</p>
+<ol><li><strong>모델이 틀렸다면 모델만 볼 것이 아니라 데이터/feature/context/serving/guardrail을 같이 봐야 한다.</strong></li><li><strong>offline accuracy가 높아도 train-serving skew가 있으면 production에서는 깨진다.</strong></li><li><strong>confidence는 정답률이 아니며 calibration 없이는 과신할 수 있다.</strong></li><li><strong>edge case는 운 좋게 해결되지 않는다. 의도적으로 수집/증강/샘플링해야 한다.</strong></li><li><strong>실시간 제품에서는 accuracy gain보다 latency/cost/fallback/rollback까지 같이 봐야 한다.</strong></li><li><strong>Voice Interaction에서는 “정답”이 모델 output이 아니라 사용자 context에서 안전하고 의도에 맞게 동작하는 것이다.</strong></li></ol>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day06-aisystemdesign-01-ai-system-design-overview-notes-apwlpc/index.html">Previous<br><strong>AI System Design Overview</strong></a><a class="nav-link" href="../day06-aisystemdesign-03-ai-robustness-design-notes-4254e7/index.html">Next<br><strong>AI Robustness Design Notes</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>

@@ -1,284 +1,2122 @@
 {
-  "generatedAt": "2026-05-19T12:19:30.243Z",
-  "sourceFolder": ".scratch/real-notes-public-safe",
-  "outputFolder": "html-exports/real-smoke-test",
+  "generatedAt": "2026-05-19T15:19:47.775Z",
+  "sourceFolder": ".",
+  "outputFolder": ".ysda-publisher/html-export",
   "summary": {
-    "exportedCount": 6,
+    "exportedCount": 33,
     "skippedCount": 0,
-    "blockedCount": 0
+    "blockedCount": 0,
+    "warningDiagnosticsCount": 15,
+    "secretPatternBlockCount": 0,
+    "genericSensitiveWarningCount": 15
   },
   "pages": [
     {
-      "title": "AI Specialist Day 2 - 심층 신경망 v2",
-      "slug": "ai-specialist-day2-deep-neural-networks-study-notes-v2-f24jir",
-      "url": "pages/ai-specialist-day2-deep-neural-networks-study-notes-v2-f24jir/",
-      "sourcePath": ".scratch/real-notes-public-safe/AI_Specialist_Day2_Deep_Neural_Networks_Study_Notes_v2.md",
+      "title": "AI Specialist Lecture Support Instructions v5 Compact",
+      "slug": "day00-common-ai-specialist-project-instructions-v5-compact-6h2riz",
+      "url": "pages/day00-common-ai-specialist-project-instructions-v5-compact-6h2riz/index.html",
+      "sourcePath": "DAY00-Common/ai_specialist_project_instructions_v5_compact.md",
       "tags": [],
       "categories": [
-        "Uncategorized"
+        "Day 0 — Common"
       ],
       "categorySlugs": [
-        "uncategorized"
+        "day00-common"
       ],
-      "categorySource": "fallback",
+      "categorySource": "category",
       "rawCategories": [
-        "Uncategorized"
+        "DAY00-Common"
       ],
       "visibility": "public-safe",
-      "updatedAt": "2026-05-18T13:17:29.921Z",
-      "summary": "이 노트는 강의 자료 2일차 강의  심층 신경망.pdf를 바탕으로 다시 정리한 버전이다. 목표는 수식 암기가 아니라, “아, 이게 그런 느낌이구나” 하고 머리에 남게 만드는 것이다. 공식은 최소화하고, 비유·그림식 설명·Voice Interaction 실무 연결을 우선한다. 0. 오늘 강의 전체를 한 장면으로 보면 오늘 강의는 사실 “AI 모델 동물원 구경”이다. 이 강의에서 외울 것은 모델",
-      "readingTimeMinutes": 27,
+      "updatedAt": "2026-05-19T14:05:28.853Z",
+      "summary": "This project supports AI Specialist training notes, lecture PDFs, screenshots, notebooks, lab code, terminology, AI systems, AI models, deep learning, multimodal AI, and deployment. Language Respond mainly in Korean. Kee",
+      "readingTimeMinutes": 5,
       "warnings": [],
       "diagnostics": []
     },
     {
-      "title": "AI Specialist Day3 On Device AI Teachable Notes",
-      "slug": "ai-specialist-day3-on-device-ai-teachable-notes-140l6o",
-      "url": "pages/ai-specialist-day3-on-device-ai-teachable-notes-140l6o/",
-      "sourcePath": ".scratch/real-notes-public-safe/AI_Specialist_Day3_On_Device_AI_Teachable_Notes.md",
+      "title": "AI 품질 - 기능 정확성(Functional Correctness) 분석 노트",
+      "slug": "day01-aiengineering-02-ai-quality-functional-correctness-analysis-1wxwar",
+      "url": "pages/day01-aiengineering-02-ai-quality-functional-correctness-analysis-1wxwar/index.html",
+      "sourcePath": "DAY01-AIEngineering/02-ai_quality_functional_correctness_analysis.md",
       "tags": [],
       "categories": [
-        "Uncategorized"
+        "Day 1 — AI Engineering"
       ],
       "categorySlugs": [
-        "uncategorized"
+        "day01-aiengineering"
       ],
-      "categorySource": "fallback",
+      "categorySource": "category",
       "rawCategories": [
-        "Uncategorized"
+        "DAY01-AIEngineering"
       ],
       "visibility": "public-safe",
-      "updatedAt": "2026-05-18T13:17:29.921Z",
-      "summary": "AI Specialist Day 3  Ondevice AI 설명형 학습 노트 Source: 3일차 강의  Ondevice AI.pdf Purpose: 강의 내용을 다른 사람에게 설명하기 좋게, 즉 “한 달 뒤에도 남는 이해” 중심으로 재구성한 Obsidian용 노트 0. 이 강의를 한 문장으로 설명하면 Ondevice AI는 거대한 cloud 두뇌에 모든 것을 묻는 방식에서 벗어나, TV·스",
-      "readingTimeMinutes": 34,
+      "updatedAt": "2026-05-19T14:28:55.888Z",
+      "summary": "1. 한 줄 요약 이번 자료의 핵심은 AI 시스템의 기능 정확성은 “모델이 맞췄는가”만 보는 것이 아니라, 사용자가 의도한 정답을 요구되는 정밀도로 안정적으로 제공하는지 평가하고 운영까지 관리하는 품질 속성이라는 점이다. Voice Interaction 제품 관점에서는 ASR, NLU, Dialogue Manager, LLM, TTS 각각의 정확성뿐 아니라, 전체 음성 경험이 사용자의 의도를",
+      "readingTimeMinutes": 14,
       "warnings": [],
       "diagnostics": []
     },
     {
-      "title": "AIFoundation-02 실습 분석 — CNN, RNN, Transformer Attention, Transformer Inference",
-      "slug": "aifoundation-02-practice-analysis-1ukg2v",
-      "url": "pages/aifoundation-02-practice-analysis-1ukg2v/",
-      "sourcePath": ".scratch/real-notes-public-safe/AIFoundation_02_Practice_Analysis.md",
+      "title": "03-강건성-ai_robustness_lecture_analysis",
+      "slug": "day01-aiengineering-03-강건성-ai-robustness-lecture-analysis-1r30up",
+      "url": "pages/day01-aiengineering-03-강건성-ai-robustness-lecture-analysis-1r30up/index.html",
+      "sourcePath": "DAY01-AIEngineering/03-강건성-ai_robustness_lecture_analysis.md",
       "tags": [],
       "categories": [
-        "Uncategorized"
+        "Day 1 — AI Engineering"
       ],
       "categorySlugs": [
-        "uncategorized"
+        "day01-aiengineering"
       ],
-      "categorySource": "fallback",
+      "categorySource": "category",
       "rawCategories": [
-        "Uncategorized"
+        "DAY01-AIEngineering"
       ],
       "visibility": "public-safe",
-      "updatedAt": "2026-05-18T13:17:29.921Z",
-      "summary": "기준 자료: [실습PPT] 2일차.pdf, day2.zip 내부 노트북/코드 핵심 파일: 01CNN.ipynb, 02RNNsentimentclassification.ipynb, 03TransformerAttention.ipynb, 04Transformerinference.ipynb, utilsCNN.py, utilsrnn.py, utilsinference.py 0. 전체 실습을 한 문장으로 ",
-      "readingTimeMinutes": 43,
+      "updatedAt": "2026-05-19T14:29:01.377Z",
+      "summary": "AI 품질 — 강건성(Robustness) 강의 분석 노트 1. 한 줄 요약 이번 자료의 핵심은 AI 시스템의 강건성(Robustness)은 정상 입력에서만 잘 맞히는 능력이 아니라, 비정상 입력·외부 간섭·환경 변화·추론 런타임 불안정 속에서도 기능 정확성(Functional Correctness)을 유지하거나 안전하게 실패 처리하는 능력이라는 점이다. Voice Interaction 제품",
+      "readingTimeMinutes": 18,
       "warnings": [],
       "diagnostics": []
     },
     {
-      "title": "1. shape 검증",
-      "slug": "aifoundation-03-on-device-ai-practice-analysis-io9siw",
-      "url": "pages/aifoundation-03-on-device-ai-practice-analysis-io9siw/",
-      "sourcePath": ".scratch/real-notes-public-safe/AIFoundation_03_On_Device_AI_Practice_Analysis.md",
+      "title": "AI 품질 - 프라이버시 강의 자료 분석",
+      "slug": "day01-aiengineering-04-ai-privacy-lecture-analysis-cbwpeq",
+      "url": "pages/day01-aiengineering-04-ai-privacy-lecture-analysis-cbwpeq/index.html",
+      "sourcePath": "DAY01-AIEngineering/04-ai_privacy_lecture_analysis.md",
       "tags": [],
       "categories": [
-        "Uncategorized"
+        "Day 1 — AI Engineering"
       ],
       "categorySlugs": [
-        "uncategorized"
+        "day01-aiengineering"
       ],
-      "categorySource": "fallback",
+      "categorySource": "category",
       "rawCategories": [
-        "Uncategorized"
+        "DAY01-AIEngineering"
       ],
       "visibility": "public-safe",
-      "updatedAt": "2026-05-18T13:17:29.921Z",
-      "summary": "0. 한 줄 핵심 이번 실습의 본질은 큰 모델을 작은 기기에서 돌리기 위한 네 가지 압축/경량화 도구상자를 직접 만지는 것이다. Quantization: 숫자를 덜 정밀하게 저장해서 모델을 가볍게 만든다. FP32 큰 자를 INT8 짧은 자로 바꾸는 느낌. Pruning: 덜 중요한 연결을 잘라낸다. 신경망의 얇은 전선을 정리하는 느낌. Knowledge Distillation: 큰 Teac",
-      "readingTimeMinutes": 17,
+      "updatedAt": "2026-05-19T14:29:05.389Z",
+      "summary": "1. 한 줄 요약 이 자료의 핵심은 AI 시스템에서 프라이버시는 단순히 개인정보를 암호화하거나 숨기는 문제가 아니라, 데이터 수집부터 학습, 추론, 운영, 삭제, 감사까지 전 생명주기에 걸쳐 “개인의 사생활과 권리 침해를 막는 시스템 품질 속성”으로 설계·평가·테스트해야 한다는 것이다. Voice Interaction 제품 관점에서는 ASR, NLU, Dialogue Manager, LLM,",
+      "readingTimeMinutes": 18,
+      "warnings": [
+        "Generic sensitive term found: 비공개. Review context before public sharing.",
+        "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+        "Generic sensitive term found: 비공개. Review context before public sharing.",
+        "Generic sensitive term found: PRIVATE. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "비공개",
+          "match": "비공개",
+          "message": "Generic sensitive term found: 비공개. Review context before public sharing."
+        },
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "PRIVATE",
+          "match": "private",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: 비공개. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "05-ai_fairness_lecture_analysis",
+      "slug": "day01-aiengineering-05-ai-fairness-lecture-analysis-1cbsk0",
+      "url": "pages/day01-aiengineering-05-ai-fairness-lecture-analysis-1cbsk0/index.html",
+      "sourcePath": "DAY01-AIEngineering/05-ai_fairness_lecture_analysis.md",
+      "tags": [],
+      "categories": [
+        "Day 1 — AI Engineering"
+      ],
+      "categorySlugs": [
+        "day01-aiengineering"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY01-AIEngineering"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:34:58.150Z",
+      "summary": "AI 품질: 공정성(Fairness) 강의 분석 노트 1. 한 줄 요약 이번 자료의 핵심은 AI 공정성은 단순히 모델의 전체 정확도를 높이는 문제가 아니라, 특정 개인·집단에게 결과, 오류, 기회, 위험이 불균형하게 배분되지 않도록 설계·평가·운영하는 품질 속성이라는 점이다. Voice Interaction 제품 관점에서는 ASR(Automatic Speech Recognition), NLU",
+      "readingTimeMinutes": 15,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "06-ai_quality_performance_efficiency_analysis",
+      "slug": "day02-aiengineering-06-ai-quality-performance-efficiency-analysis-wujama",
+      "url": "pages/day02-aiengineering-06-ai-quality-performance-efficiency-analysis-wujama/index.html",
+      "sourcePath": "DAY02-AIEngineering/06-ai_quality_performance_efficiency_analysis.md",
+      "tags": [],
+      "categories": [
+        "Day 2 — AI Engineering"
+      ],
+      "categorySlugs": [
+        "day02-aiengineering"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY02-AIEngineering"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:28:15.431Z",
+      "summary": "AI 품질: 수행 효율성(Performance Efficiency) 강의 분석 1. 한 줄 요약 수행 효율성(Performance Efficiency)은 AI 시스템이 정해진 조건에서 정해진 시간 안에, 필요한 처리량을 유지하면서, CPU·Memory·GPU·NPU·Network·Energy 같은 자원을 낭비하지 않고 기능을 수행하는 능력이다. Voice Interaction 제품 관점에서는",
+      "readingTimeMinutes": 14,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "7-AI-품질-기능적응성 강의 분석",
+      "slug": "day02-aiengineering-07-ai-quality-functional-adaptability-analysis-1hmpcv",
+      "url": "pages/day02-aiengineering-07-ai-quality-functional-adaptability-analysis-1hmpcv/index.html",
+      "sourcePath": "DAY02-AIEngineering/07-ai_quality_functional_adaptability_analysis.md",
+      "tags": [],
+      "categories": [
+        "Day 2 — AI Engineering"
+      ],
+      "categorySlugs": [
+        "day02-aiengineering"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY02-AIEngineering"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:28:20.284Z",
+      "summary": "1. 한 줄 요약 기능 적응성(Functional Adaptability)은 AI 시스템이 배포 후 운영 환경이 바뀌었을 때, 그 변화를 인식하고 스스로 판단·조정하여 목표 품질을 계속 유지하는 능력이다. 쉽게 말하면, 처음 배운 상황에서만 잘하는 AI가 아니라, 현장 조건이 바뀌어도 망가지지 않고 자기 동작 방식을 바꾸는 AI 품질 속성이다. 2. 기능 적응성의 핵심 개념 강의자료는 ISO",
+      "readingTimeMinutes": 15,
+      "warnings": [
+        "Generic sensitive term found: restricted. Review context before public sharing.",
+        "Generic sensitive term found: restricted. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "restricted",
+          "match": "restricted",
+          "message": "Generic sensitive term found: restricted. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: restricted. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "08-ai_controllability_lecture_notes",
+      "slug": "day02-aiengineering-08-ai-controllability-lecture-notes-typqp5",
+      "url": "pages/day02-aiengineering-08-ai-controllability-lecture-notes-typqp5/index.html",
+      "sourcePath": "DAY02-AIEngineering/08-ai_controllability_lecture_notes.md",
+      "tags": [],
+      "categories": [
+        "Day 2 — AI Engineering"
+      ],
+      "categorySlugs": [
+        "day02-aiengineering"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY02-AIEngineering"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:28:25.966Z",
+      "summary": "8AI 품질: 제어 가능성(Controllability) 강의 분석 노트 1. 한 줄 요약 제어 가능성(Controllability)은 AI 시스템이 스스로 처리하기 어렵거나 위험한 상황에서, 인간·운영자·상위 시스템·Application이 개입하여 목적 달성 또는 안전 상태 전환을 가능하게 하는 품질 속성이다. 음성 인터랙션 제품 관점에서는 “AI가 틀렸을 때 사용자가 바로잡을 수 있는가?",
+      "readingTimeMinutes": 16,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "09-ai_quality_explainability_analysis",
+      "slug": "day02-aiengineering-09-ai-quality-explainability-analysis-1hcc35",
+      "url": "pages/day02-aiengineering-09-ai-quality-explainability-analysis-1hcc35/index.html",
+      "sourcePath": "DAY02-AIEngineering/09-ai_quality_explainability_analysis.md",
+      "tags": [],
+      "categories": [
+        "Day 2 — AI Engineering"
+      ],
+      "categorySlugs": [
+        "day02-aiengineering"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY02-AIEngineering"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:28:32.356Z",
+      "summary": "9AI품질설명용이성.pdf 분석 노트 1. 한 줄 요약 설명 용이성(Explainability)은 AI 시스템이 어떤 결과를 냈는지뿐 아니라, 왜 그런 결과가 나왔고 그 판단이 타당한지를 사람이 납득할 수 있는 형태로 제시하는 능력이다. Voice Interaction 제품 관점에서는 “Voice Assistant가 왜 이렇게 이해했는가?”, “왜 이 명령을 실행하지 않았는가?”, “왜 이 ",
+      "readingTimeMinutes": 14,
+      "warnings": [
+        "Generic sensitive term found: internal. Review context before public sharing.",
+        "Generic sensitive term found: internal. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "internal",
+          "match": "internal",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "10-ai_quality_priority_tradeoff_analysis",
+      "slug": "day02-aiengineering-10-ai-quality-priority-tradeoff-analysis-rytm8z",
+      "url": "pages/day02-aiengineering-10-ai-quality-priority-tradeoff-analysis-rytm8z/index.html",
+      "sourcePath": "DAY02-AIEngineering/10-ai_quality_priority_tradeoff_analysis.md",
+      "tags": [],
+      "categories": [
+        "Day 2 — AI Engineering"
+      ],
+      "categorySlugs": [
+        "day02-aiengineering"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY02-AIEngineering"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:28:38.320Z",
+      "summary": "10AI품질우선순위 및 Tradeoff 분석 노트 1. 한 줄 요약 이 강의안의 핵심은 AI 시스템 품질은 하나의 절대 기준으로 최적화할 수 없고, 응용 분야와 위험 수준에 따라 QA 우선순위를 정한 뒤 품질 속성 간 Tradeoff를 명시적으로 설계해야 한다는 것이다. Voice Assistant 실무 관점에서는 “Voice Assistant/TV Voice/Conversational AI",
+      "readingTimeMinutes": 12,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "11-AI-품질-데이터품질 강의 분석 노트",
+      "slug": "day02-aiengineering-11-ai-data-quality-lecture-analysis-23g6cl",
+      "url": "pages/day02-aiengineering-11-ai-data-quality-lecture-analysis-23g6cl/index.html",
+      "sourcePath": "DAY02-AIEngineering/11-ai_data_quality_lecture_analysis.md",
+      "tags": [],
+      "categories": [
+        "Day 2 — AI Engineering"
+      ],
+      "categorySlugs": [
+        "day02-aiengineering"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY02-AIEngineering"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:28:47.426Z",
+      "summary": "1. 한 줄 요약 이 강의의 핵심은 AI 품질은 모델만으로 결정되지 않고, 학습·검증·운영에 쓰이는 데이터의 품질이 기능 정확성, 강건성, 공정성, 프라이버시, 설명 가능성, 수행 효율성을 좌우한다는 것이다. 특히 AI 시스템에서 데이터 품질은 단순히 “데이터가 깨끗한가?”의 문제가 아니라, 다음 세 가지를 결정한다. Intelligence: 모델이 얼마나 정확하게 예측하는가 Survival",
+      "readingTimeMinutes": 16,
       "warnings": [],
       "diagnostics": []
     },
     {
       "title": "AIFoundation-01 - 데이터 기본 및 응용 강의 노트",
-      "slug": "aifoundation-01-data-basics-and-applications-notes-jlza1s",
-      "url": "pages/aifoundation-01-data-basics-and-applications-notes-jlza1s/",
-      "sourcePath": ".scratch/real-notes-public-safe/AIFoundation-01_Data_Basics_and_Applications_Notes.md",
+      "slug": "day03-aifoundation-01-aifoundation-01-data-basics-and-applications-notes-1mgc5n",
+      "url": "pages/day03-aifoundation-01-aifoundation-01-data-basics-and-applications-notes-1mgc5n/index.html",
+      "sourcePath": "DAY03-AIFoundation/01-AIFoundation-01_Data_Basics_and_Applications_Notes.md",
       "tags": [],
       "categories": [
-        "Uncategorized"
+        "Day 3 — AI Foundation"
       ],
       "categorySlugs": [
-        "uncategorized"
+        "day03-aifoundation"
       ],
-      "categorySource": "fallback",
+      "categorySource": "category",
       "rawCategories": [
-        "Uncategorized"
+        "DAY03-AIFoundation"
       ],
       "visibility": "public-safe",
-      "updatedAt": "2026-05-18T13:17:29.917Z",
+      "updatedAt": "2026-05-19T14:28:00.393Z",
       "summary": "Source: 1일차 강의  데이터 기본 및 응용.pdf Lecturer: 이슬기, KAIST 전기및전자공학과 / AI시스템학과 Scope: 데이터 기초, 데이터 마이닝 파이프라인, 수집, 전처리, 후처리, Graphbased Recommendation Systems 1. 한 줄 요약 이 강의의 핵심은 AI 모델을 잘 만들기 전에, 데이터를 어떤 형태로 이해하고 수집·정제·표현·검증·활용할 ",
       "readingTimeMinutes": 22,
       "warnings": [],
       "diagnostics": []
     },
     {
-      "title": "AIFoundation 01 Data Practice Study Notes",
-      "slug": "aifoundation-01-data-practice-study-notes-lu9vce",
-      "url": "pages/aifoundation-01-data-practice-study-notes-lu9vce/",
-      "sourcePath": ".scratch/real-notes-public-safe/AIFoundation-01-Data-Practice-Study-Notes.md",
+      "title": "02-AIFoundation-01-Data-Practice-Study-Notes",
+      "slug": "day03-aifoundation-02-aifoundation-01-data-practice-study-notes-5i6gaj",
+      "url": "pages/day03-aifoundation-02-aifoundation-01-data-practice-study-notes-5i6gaj/index.html",
+      "sourcePath": "DAY03-AIFoundation/02-AIFoundation-01-Data-Practice-Study-Notes.md",
       "tags": [],
       "categories": [
-        "Uncategorized"
+        "Day 3 — AI Foundation"
       ],
       "categorySlugs": [
-        "uncategorized"
+        "day03-aifoundation"
       ],
-      "categorySource": "fallback",
+      "categorySource": "category",
       "rawCategories": [
-        "Uncategorized"
+        "DAY03-AIFoundation"
       ],
       "visibility": "public-safe",
-      "updatedAt": "2026-05-18T13:17:29.917Z",
+      "updatedAt": "2026-05-19T14:28:09.654Z",
       "summary": "AIFoundation01 데이터 실습: 무엇을 배우고 익혀야 하는가 기준 자료 [실습PPT] 1일차.pdf day1.zip 01titanicpreprocessingandMLP.ipynb 02RNNstockprediction.ipynb 03GNNforRecommendationSystem.ipynb 04efficientstablediffusion.ipynb titanic.csv SamsungS",
-      "readingTimeMinutes": 21,
+      "readingTimeMinutes": 22,
       "warnings": [
-        "Local image references must be bundled: Pasted image 20260513150142.png, Pasted image 20260513150226.png, Pasted image 20260513155316.png, Pasted image 20260513162714.png",
-        "Image asset not found: Pasted image 20260513150142.png",
-        "Image asset not found: Pasted image 20260513150226.png",
-        "Image asset not found: Pasted image 20260513155316.png",
-        "Image asset not found: Pasted image 20260513162714.png"
+        "Local image references must be bundled: Pasted image 20260513150142.png, Pasted image 20260513150226.png, Pasted image 20260513155316.png, Pasted image 20260513162714.png"
       ],
       "diagnostics": [
         {
           "type": "publish-warning",
           "severity": "info",
           "message": "Local image references must be bundled: Pasted image 20260513150142.png, Pasted image 20260513150226.png, Pasted image 20260513155316.png, Pasted image 20260513162714.png"
+        }
+      ]
+    },
+    {
+      "title": "AI Specialist Day 2 - 심층 신경망 v2",
+      "slug": "day04-aifoundation-01-ai-specialist-day2-deep-neural-networks-study-notes-v2-3c8740",
+      "url": "pages/day04-aifoundation-01-ai-specialist-day2-deep-neural-networks-study-notes-v2-3c8740/index.html",
+      "sourcePath": "DAY04-AIFoundation/01-AI_Specialist_Day2_Deep_Neural_Networks_Study_Notes_v2.md",
+      "tags": [],
+      "categories": [
+        "Day 4 — AI Foundation"
+      ],
+      "categorySlugs": [
+        "day04-aifoundation"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY04-AIFoundation"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:27:15.801Z",
+      "summary": "이 노트는 강의 자료 2일차 강의  심층 신경망.pdf를 바탕으로 다시 정리한 버전이다. 목표는 수식 암기가 아니라, “아, 이게 그런 느낌이구나” 하고 머리에 남게 만드는 것이다. 공식은 최소화하고, 비유·그림식 설명·Voice Interaction 실무 연결을 우선한다. 0. 오늘 강의 전체를 한 장면으로 보면 오늘 강의는 사실 “AI 모델 동물원 구경”이다. 이 강의에서 외울 것은 모델",
+      "readingTimeMinutes": 27,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AIFoundation-02 실습 노트북 빈칸 정답 & Code-flow 이유",
+      "slug": "day04-aifoundation-02-aifoundation-02-ipynb-fill-blank-answer-key-1gvref",
+      "url": "pages/day04-aifoundation-02-aifoundation-02-ipynb-fill-blank-answer-key-1gvref/index.html",
+      "sourcePath": "DAY04-AIFoundation/02-AIFoundation_02_ipynb_fill_blank_answer_key.md",
+      "tags": [],
+      "categories": [
+        "Day 4 — AI Foundation"
+      ],
+      "categorySlugs": [
+        "day04-aifoundation"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY04-AIFoundation"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.873Z",
+      "summary": "대상 파일: 01CNN.ipynb, 02RNNsentimentclassification.ipynb, 03TransformerAttention.ipynb, 04Transformerinference.ipynb 기준: 주석이 아니라 앞뒤 코드 흐름, tensor shape, model architecture, API contract 기준으로 정답을 복원했다. 전체 요약 | Notebook | 빈칸",
+      "readingTimeMinutes": 14,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AIFoundation-02 실습 분석 — CNN, RNN, Transformer Attention, Transformer Inference",
+      "slug": "day04-aifoundation-03-aifoundation-02-practice-analysis-1ey42x",
+      "url": "pages/day04-aifoundation-03-aifoundation-02-practice-analysis-1ey42x/index.html",
+      "sourcePath": "DAY04-AIFoundation/03-AIFoundation_02_Practice_Analysis.md",
+      "tags": [],
+      "categories": [
+        "Day 4 — AI Foundation"
+      ],
+      "categorySlugs": [
+        "day04-aifoundation"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY04-AIFoundation"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.874Z",
+      "summary": "기준 자료: [실습PPT] 2일차.pdf, day2.zip 내부 노트북/코드 핵심 파일: 01CNN.ipynb, 02RNNsentimentclassification.ipynb, 03TransformerAttention.ipynb, 04Transformerinference.ipynb, utilsCNN.py, utilsrnn.py, utilsinference.py 0. 전체 실습을 한 문장으로 ",
+      "readingTimeMinutes": 43,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "01-AI_Specialist_Day3_On_Device_AI_Study_Notes",
+      "slug": "day05-aifoundation-01-ai-specialist-day3-on-device-ai-study-notes-1nxlhs",
+      "url": "pages/day05-aifoundation-01-ai-specialist-day3-on-device-ai-study-notes-1nxlhs/index.html",
+      "sourcePath": "DAY05-AIFoundation/01-AI_Specialist_Day3_On_Device_AI_Study_Notes.md",
+      "tags": [],
+      "categories": [
+        "Day 5 — AI Foundation"
+      ],
+      "categorySlugs": [
+        "day05-aifoundation"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY05-AIFoundation"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:26:32.371Z",
+      "summary": "AI Specialist Day 3  Ondevice AI 상세 학습 노트 Source: 3일차 강의  Ondevice AI.pdf Lecture topic: Ondevice AI / Embedded AI / 모델 경량화 / Ondevice inference & training 0. 전체 핵심 요약 Oneline summary Ondevice AI는 AI inference 또는 trainin",
+      "readingTimeMinutes": 29,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "02-AI_Specialist_Day3_On_Device_AI_Teachable_Notes",
+      "slug": "day05-aifoundation-02-ai-specialist-day3-on-device-ai-teachable-notes-1agme2",
+      "url": "pages/day05-aifoundation-02-ai-specialist-day3-on-device-ai-teachable-notes-1agme2/index.html",
+      "sourcePath": "DAY05-AIFoundation/02-AI_Specialist_Day3_On_Device_AI_Teachable_Notes.md",
+      "tags": [],
+      "categories": [
+        "Day 5 — AI Foundation"
+      ],
+      "categorySlugs": [
+        "day05-aifoundation"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY05-AIFoundation"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:26:39.301Z",
+      "summary": "AI Specialist Day 3  Ondevice AI 설명형 학습 노트 Source: 3일차 강의  Ondevice AI.pdf Purpose: 강의 내용을 다른 사람에게 설명하기 좋게, 즉 “한 달 뒤에도 남는 이해” 중심으로 재구성한 Obsidian용 노트 0. 이 강의를 한 문장으로 설명하면 Ondevice AI는 거대한 cloud 두뇌에 모든 것을 묻는 방식에서 벗어나, TV·스",
+      "readingTimeMinutes": 34,
+      "warnings": [
+        "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+        "Generic sensitive term found: PRIVATE. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "PRIVATE",
+          "match": "private",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
         },
         {
-          "type": "unresolved-image-embed",
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "1. shape 검증",
+      "slug": "day05-aifoundation-03-aifoundation-03-on-device-ai-practice-analysis-22zi54",
+      "url": "pages/day05-aifoundation-03-aifoundation-03-on-device-ai-practice-analysis-22zi54/index.html",
+      "sourcePath": "DAY05-AIFoundation/03-AIFoundation_03_On_Device_AI_Practice_Analysis.md",
+      "tags": [],
+      "categories": [
+        "Day 5 — AI Foundation"
+      ],
+      "categorySlugs": [
+        "day05-aifoundation"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY05-AIFoundation"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.879Z",
+      "summary": "0. 한 줄 핵심 이번 실습의 본질은 큰 모델을 작은 기기에서 돌리기 위한 네 가지 압축/경량화 도구상자를 직접 만지는 것이다. Quantization: 숫자를 덜 정밀하게 저장해서 모델을 가볍게 만든다. FP32 큰 자를 INT8 짧은 자로 바꾸는 느낌. Pruning: 덜 중요한 연결을 잘라낸다. 신경망의 얇은 전선을 정리하는 느낌. Knowledge Distillation: 큰 Teac",
+      "readingTimeMinutes": 17,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AI System Design Overview",
+      "slug": "day06-aisystemdesign-01-ai-system-design-overview-notes-apwlpc",
+      "url": "pages/day06-aisystemdesign-01-ai-system-design-overview-notes-apwlpc/index.html",
+      "sourcePath": "DAY06-AISystemDesign/01-AI_System_Design_Overview_Notes.md",
+      "tags": [
+        "AI-System",
+        "QA",
+        "MLOps",
+        "Silent-Failure",
+        "Voice-Interaction",
+        "Voice Assistant"
+      ],
+      "categories": [
+        "Day 6 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day06-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY06-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.884Z",
+      "summary": "0. 한 줄 핵심 AI 시스템 설계는 “좋은 모델 하나”를 만드는 일이 아니라, 입력 전부터 출력 후 운영까지 전 구간에 QA(Quality Attribute)를 배치해서 Silent Failure를 줄이는 일이다. 쉽게 말하면 AI 시스템은 정답을 맞히는 엔진이 아니라, 틀릴 수밖에 있는 확률 엔진을 제품 환경에서 안전하게 굴러가게 만드는 운영 구조다. 1. 이 강의의 큰 그림 자료의 핵심",
+      "readingTimeMinutes": 24,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AI Design - Functional Correctness",
+      "slug": "day06-aisystemdesign-02-ai-design-functional-correctness-notes-xvn4ir",
+      "url": "pages/day06-aisystemdesign-02-ai-design-functional-correctness-notes-xvn4ir/index.html",
+      "sourcePath": "DAY06-AISystemDesign/02-AI_Design_Functional_Correctness_Notes.md",
+      "tags": [],
+      "categories": [
+        "Day 6 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day06-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY06-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.886Z",
+      "summary": "0. 한 줄 핵심 기능 정확성(Functional Correctness) 설계는 “모델이 정답을 맞히게 하는 일”이 아니라, 데이터 수집부터 입력 전처리, 모델 학습, 서빙 제어, 출력 보정까지 전체 AI pipeline이 같은 세계관으로 움직이게 만드는 설계다. 쉽게 말하면, 모델 하나만 똑똑하게 만드는 것이 아니라 모델이 세상을 보는 눈, 배우는 교재, 시험 보는 환경, 답안 채점 기준,",
+      "readingTimeMinutes": 30,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AI Robustness Design Notes",
+      "slug": "day06-aisystemdesign-03-ai-robustness-design-notes-4254e7",
+      "url": "pages/day06-aisystemdesign-03-ai-robustness-design-notes-4254e7/index.html",
+      "sourcePath": "DAY06-AISystemDesign/03-AI_Robustness_design_notes.md",
+      "tags": [],
+      "categories": [
+        "Day 6 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day06-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY06-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.887Z",
+      "summary": "출처: 3AI설계강건성.pdf 목적: AI Specialist 강의의 강건성(Robustness) 설계 내용을 실무자가 한 달 뒤에도 설명할 수 있도록 재구성한 학습 노트. 1. 한 줄 핵심 강건성(Robustness)은 AI가 정상 입력에서만 잘 맞히는 것이 아니라, 입력이 더럽고, 부족하고, 낯설고, 공격적이고, 시스템 자원이 부족할 때도 “틀릴 때 안전하게 틀리는” 능력이다. 정확성(A",
+      "readingTimeMinutes": 28,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AI Privacy Design Notes",
+      "slug": "day06-aisystemdesign-04-ai-privacy-design-notes-12lrdt",
+      "url": "pages/day06-aisystemdesign-04-ai-privacy-design-notes-12lrdt/index.html",
+      "sourcePath": "DAY06-AISystemDesign/04-AI_Privacy_Design_Notes.md",
+      "tags": [],
+      "categories": [
+        "Day 6 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day06-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY06-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.888Z",
+      "summary": "0. 한 줄 핵심 AI Privacy 설계는 개인정보를 안 쓰는 것이 아니라, 데이터가 들어오고, 학습되고, 추론되고, 응답으로 나가기까지 어느 지점에서 어떤 수준으로 흐릿하게 만들거나 막을지 정하는 architecture discipline이다. 가장 쉬운 그림은 이것이다. 1. 이 강의의 큰 구조 PDF는 프라이버시 설계를 다음 관점으로 나눈다. | 관점 | 핵심 목표 | 직관적 역할 |",
+      "readingTimeMinutes": 22,
+      "warnings": [
+        "Generic sensitive term found: CONFIDENTIAL. Review context before public sharing.",
+        "Generic sensitive term found: restricted. Review context before public sharing.",
+        "Generic sensitive term found: CONFIDENTIAL. Review context before public sharing.",
+        "Generic sensitive term found: restricted. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
           "severity": "warning",
-          "target": "Pasted image 20260513150142.png",
-          "message": "Image asset not found: Pasted image 20260513150142.png"
+          "term": "CONFIDENTIAL",
+          "match": "Confidential",
+          "message": "Generic sensitive term found: CONFIDENTIAL. Review context before public sharing."
         },
         {
-          "type": "unresolved-image-embed",
+          "type": "generic-sensitive-term",
           "severity": "warning",
-          "target": "Pasted image 20260513150226.png",
-          "message": "Image asset not found: Pasted image 20260513150226.png"
+          "term": "restricted",
+          "match": "Restricted",
+          "message": "Generic sensitive term found: restricted. Review context before public sharing."
         },
         {
-          "type": "unresolved-image-embed",
-          "severity": "warning",
-          "target": "Pasted image 20260513155316.png",
-          "message": "Image asset not found: Pasted image 20260513155316.png"
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: CONFIDENTIAL. Review context before public sharing."
         },
         {
-          "type": "unresolved-image-embed",
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: restricted. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "AI Fairness Design Notes",
+      "slug": "day06-aisystemdesign-05-ai-fairness-design-notes-1he54e",
+      "url": "pages/day06-aisystemdesign-05-ai-fairness-design-notes-1he54e/index.html",
+      "sourcePath": "DAY06-AISystemDesign/05-AI_Fairness_Design_Notes.md",
+      "tags": [
+        "AI-Specialist",
+        "AI-System-Design",
+        "Fairness",
+        "Guardrail",
+        "Voice-Interaction"
+      ],
+      "categories": [
+        "Day 6 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day06-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY06-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.889Z",
+      "summary": "1. 한 줄 핵심 공정성(Fairness) 설계는 “모델이 평균적으로 잘 맞는가?”가 아니라, “어떤 사람이나 집단에게 계속 불리하게 작동하지 않는가?”를 데이터, 학습, 추론, 출력, 운영 전 구간에서 관리하는 설계다. 직관적으로 말하면 AI 시스템은 자동 심사관이다. 정확성은 “심사관이 정답을 많이 맞히는가”이고, 공정성은 “심사관이 특정 집단이나 유사한 개인에게 일관되게 불리한 판정을 ",
+      "readingTimeMinutes": 16,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AISystemDesign-06 Performance Efficiency Design",
+      "slug": "day07-aisystemdesign-06-aisystemdesign-06-performance-efficiency-notes-8bljh8",
+      "url": "pages/day07-aisystemdesign-06-aisystemdesign-06-performance-efficiency-notes-8bljh8/index.html",
+      "sourcePath": "DAY07-AISystemDesign/06-AISystemDesign_06_Performance_Efficiency_Notes.md",
+      "tags": [
+        "ai-specialist",
+        "ai-system-design",
+        "performance-efficiency",
+        "model-serving",
+        "model-compression",
+        "voice-service"
+      ],
+      "categories": [
+        "Day 7 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day07-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY07-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.890Z",
+      "summary": "1. 한 줄 핵심 수행 효율성 설계는 “AI가 얼마나 똑똑한가”보다 “그 지능을 얼마나 빠르고, 싸고, 안정적으로 돌릴 수 있는가”를 설계하는 영역이다. 쉬운 비유로 말하면: 정확성 설계가 “실력 좋은 의사 만들기”라면, 수행 효율성 설계는 “그 의사가 병원에서 환자를 밀리지 않게 빠르게 진료하도록 동선, 장비, 인력, 예약 시스템을 설계하는 것”이다. 2. 전체 지도: 어디를 최적화하는가?",
+      "readingTimeMinutes": 26,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AISystemDesign-07 AI 설계 — 시스템 운영 상세 학습 노트",
+      "slug": "day07-aisystemdesign-07-aisystemdesign-07-ai-system-operation-notes-1oxt2h",
+      "url": "pages/day07-aisystemdesign-07-aisystemdesign-07-ai-system-operation-notes-1oxt2h/index.html",
+      "sourcePath": "DAY07-AISystemDesign/07-AISystemDesign_07_AI_System_Operation_Notes.md",
+      "tags": [],
+      "categories": [
+        "Day 7 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day07-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY07-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.891Z",
+      "summary": "0. 한 줄 핵심 AI 시스템 운영 설계는 “모델을 배포한 뒤에도 계속 망가지지 않게 감시하고, 위험 징후가 보이면 즉시 조치하고, 필요하면 모델 자체를 교체/재학습하는 운영 체계”다. 배포는 끝이 아니라 시작이다. Software는 배포 후 bug fix 중심이지만, AI는 배포 후에도 세상, 사용자, 데이터, 비용, 법적 리스크, 사회적 기준이 계속 바뀐다. 그래서 AI 운영은 단순 서버",
+      "readingTimeMinutes": 26,
+      "warnings": [
+        "Generic sensitive term found: internal. Review context before public sharing.",
+        "Generic sensitive term found: internal. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
           "severity": "warning",
-          "target": "Pasted image 20260513162714.png",
-          "message": "Image asset not found: Pasted image 20260513162714.png"
+          "term": "internal",
+          "match": "Internal",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "AISystemDesign 08 - Functional Adaptability Design",
+      "slug": "day07-aisystemdesign-08-aisystemdesign-08-functional-adaptability-notes-vgu6tg",
+      "url": "pages/day07-aisystemdesign-08-aisystemdesign-08-functional-adaptability-notes-vgu6tg/index.html",
+      "sourcePath": "DAY07-AISystemDesign/08-AISystemDesign_08_Functional_Adaptability_Notes.md",
+      "tags": [
+        "ai-system-design",
+        "functional-adaptability",
+        "drift",
+        "monitoring",
+        "model-update",
+        "voice-assistant"
+      ],
+      "categories": [
+        "Day 7 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day07-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY07-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.892Z",
+      "summary": "0. 한 줄 핵심 Functional Adaptability = AI System이 “세상이 바뀌었을 때” 미리 정한 방식으로 바꾸거나, 운영 중 발견한 변화에 맞춰 스스로 갱신/안전 전환할 수 있게 설계하는 능력이다. 쉽게 말하면: Robustness는 “흔들려도 버티는 능력”이고, Functional Adaptability는 “상황이 바뀌면 운전 모드를 바꾸는 능력”이다. 1. 전체 그림",
+      "readingTimeMinutes": 26,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AISystemDesign-09 AI 설계 제어가능성",
+      "slug": "day07-aisystemdesign-09-aisystemdesign-09-ai-controllability-notes-1ipwag",
+      "url": "pages/day07-aisystemdesign-09-aisystemdesign-09-ai-controllability-notes-1ipwag/index.html",
+      "sourcePath": "DAY07-AISystemDesign/09-AISystemDesign_09_AI_Controllability_Notes.md",
+      "tags": [
+        "ai-system-design",
+        "controllability",
+        "ai-quality",
+        "voice-service",
+        "qa-scenario"
+      ],
+      "categories": [
+        "Day 7 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day07-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY07-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.893Z",
+      "summary": "1. 한 줄 핵심 제어가능성(Controllability)은 AI가 틀리거나 위험하거나 멈췄을 때, 인간 또는 상위 시스템이 관찰하고 개입해서 다시 신뢰 가능한 상태로 돌려놓을 수 있는 능력이다. 쉽게 말하면, AI 시스템에 브레이크, 핸들, 비상 정지 버튼, 수동 조종 모드, 복구 버튼을 달아두는 설계다. AI가 항상 맞는다고 믿는 설계는 위험하다. 제어가능성은 “AI가 틀릴 수 있다”는 ",
+      "readingTimeMinutes": 16,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "AISystemDesign-10 — AI 설계: 설명용이성(Explainability) 학습 노트",
+      "slug": "day07-aisystemdesign-10-aisystemdesign-10-explainability-design-notes-18k51u",
+      "url": "pages/day07-aisystemdesign-10-aisystemdesign-10-explainability-design-notes-18k51u/index.html",
+      "sourcePath": "DAY07-AISystemDesign/10-AISystemDesign_10_Explainability_Design_Notes.md",
+      "tags": [],
+      "categories": [
+        "Day 7 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day07-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY07-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.894Z",
+      "summary": "기준 자료: 10AI설계설명용이성.pdf 목적: XAI = Explainable AI 기법을 “외워야 할 목록”이 아니라, AI system 설계에서 어떤 설명을 누구에게, 언제, 어떤 비용으로 제공할지 결정하는 구조로 이해한다. 1. 한 줄 핵심 설명용이성은 모델을 착하게 만드는 기술이 아니라, 모델의 판단을 감사·디버깅·고객 응대·규제 대응이 가능한 언어로 바꾸는 “설명 서비스 계층”이다",
+      "readingTimeMinutes": 19,
+      "warnings": [
+        "Generic sensitive term found: internal. Review context before public sharing.",
+        "Generic sensitive term found: internal. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "internal",
+          "match": "internal",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "AI System Design Patterns - Lecture Notes",
+      "slug": "day07-aisystemdesign-11-ai-system-design-patterns-lecture-notes-ogbjzj",
+      "url": "pages/day07-aisystemdesign-11-ai-system-design-patterns-lecture-notes-ogbjzj/index.html",
+      "sourcePath": "DAY07-AISystemDesign/11-ai_system_design_patterns_lecture_notes.md",
+      "tags": [],
+      "categories": [
+        "AI Specialist"
+      ],
+      "categorySlugs": [
+        "ai-specialist"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "AI Specialist"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.895Z",
+      "summary": "AI 시스템 디자인 패턴  큰 그림 한 줄 핵심 AI Design Pattern은 “모델을 어떻게 만들까?”보다 한 단계 위에서, 여러 ML = Machine Learning 모델과 데이터, feature, serving, monitoring을 어떤 구조로 엮어 운영 가능한 AI System으로 만들 것인가에 대한 반복 가능한 설계 답안이다. 기억용 비유 AI 모델 하나는 “요리사”다. 하지",
+      "readingTimeMinutes": 27,
+      "warnings": [],
+      "diagnostics": []
+    },
+    {
+      "title": "Agentic AI System Architecture — Study Notes",
+      "slug": "day07-aisystemdesign-12-agentic-ai-system-architecture-notes-1rsehr",
+      "url": "pages/day07-aisystemdesign-12-agentic-ai-system-architecture-notes-1rsehr/index.html",
+      "sourcePath": "DAY07-AISystemDesign/12-agentic_ai_system_architecture_notes.md",
+      "tags": [],
+      "categories": [
+        "Day 7 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day07-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY07-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.896Z",
+      "summary": "Source: 12AI설계AI아키텍처에이전트 시스템.pdf 목적: 강의 슬라이드를 단순 요약이 아니라, 한 달 뒤에도 설명 가능한 수준으로 재구성한 학습 노트. 관점: AI system architect / Voice Assistant engineering leader. 1. 한 줄 핵심 Agentic AI는 “답변을 잘 쓰는 LLM”이 아니라, 목표를 이해하고, 계획을 세우고, 도구를 쓰고",
+      "readingTimeMinutes": 32,
+      "warnings": [
+        "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+        "Generic sensitive term found: PRIVATE. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "PRIVATE",
+          "match": "private",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "AI Architecture - RAG Study Notes",
+      "slug": "day07-aisystemdesign-12-ai-architecture-rag-study-notes-f96hoj",
+      "url": "pages/day07-aisystemdesign-12-ai-architecture-rag-study-notes-f96hoj/index.html",
+      "sourcePath": "DAY07-AISystemDesign/12-ai_architecture_rag_study_notes.md",
+      "tags": [],
+      "categories": [
+        "Day 7 — AI System Design"
+      ],
+      "categorySlugs": [
+        "day07-aisystemdesign"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "DAY07-AISystemDesign"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.897Z",
+      "summary": "AI Architecture  RAG Study Notes Oneline Essence RAG = RetrievalAugmented Generation은 LLM = Large Language Model이 “기억만 믿고 말하는 방식”에서 벗어나, 외부 문서를 찾아보고 근거를 붙여 답하는 openbook architecture다. 쉽게 말하면: LLM 혼자 답하게 두면 말 잘하는 학생이고, RA",
+      "readingTimeMinutes": 18,
+      "warnings": [
+        "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+        "Generic sensitive term found: internal. Review context before public sharing.",
+        "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+        "Generic sensitive term found: internal. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "PRIVATE",
+          "match": "private",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        },
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "internal",
+          "match": "internal",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        }
+      ]
+    },
+    {
+      "title": "AISpecialist",
+      "slug": "readme-8qb2pe",
+      "url": "pages/readme-8qb2pe/index.html",
+      "sourcePath": "README.md",
+      "tags": [],
+      "categories": [
+        "Notes"
+      ],
+      "categorySlugs": [
+        "notes"
+      ],
+      "categorySource": "category",
+      "rawCategories": [
+        "notes"
+      ],
+      "visibility": "public-safe",
+      "updatedAt": "2026-05-19T14:05:28.851Z",
+      "summary": "Private study repository for AI Specialist training materials, lecture notes, practice analyses, and Obsidianbased learning notes. Repository status: Private Primary purpose: Personal study, review, and practical enginee",
+      "readingTimeMinutes": 5,
+      "warnings": [
+        "Generic sensitive term found: DO NOT PUBLISH. Review context before public sharing.",
+        "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+        "Generic sensitive term found: internal. Review context before public sharing.",
+        "Generic sensitive term found: DO NOT PUBLISH. Review context before public sharing.",
+        "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+        "Generic sensitive term found: internal. Review context before public sharing."
+      ],
+      "diagnostics": [
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "DO NOT PUBLISH",
+          "match": "Do not publish",
+          "message": "Generic sensitive term found: DO NOT PUBLISH. Review context before public sharing."
+        },
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "PRIVATE",
+          "match": "Private",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        },
+        {
+          "type": "generic-sensitive-term",
+          "severity": "warning",
+          "term": "internal",
+          "match": "internal",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: DO NOT PUBLISH. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+        },
+        {
+          "type": "publish-warning",
+          "severity": "info",
+          "message": "Generic sensitive term found: internal. Review context before public sharing."
         }
       ]
     }
   ],
   "categories": [
     {
-      "title": "Uncategorized",
-      "slug": "uncategorized",
-      "url": "categories/uncategorized.html",
+      "title": "AI Specialist",
+      "slug": "ai-specialist",
+      "url": "categories/ai-specialist.html",
+      "pageCount": 1,
+      "pages": [
+        {
+          "title": "AI System Design Patterns - Lecture Notes",
+          "slug": "day07-aisystemdesign-11-ai-system-design-patterns-lecture-notes-ogbjzj",
+          "url": "pages/day07-aisystemdesign-11-ai-system-design-patterns-lecture-notes-ogbjzj/index.html",
+          "sourcePath": "DAY07-AISystemDesign/11-ai_system_design_patterns_lecture_notes.md",
+          "summary": "AI 시스템 디자인 패턴  큰 그림 한 줄 핵심 AI Design Pattern은 “모델을 어떻게 만들까?”보다 한 단계 위에서, 여러 ML = Machine Learning 모델과 데이터, feature, serving, monitoring을 어떤 구조로 엮어 운영 가능한 AI System으로 만들 것인가에 대한 반복 가능한 설계 답안이다. 기억용 비유 AI 모델 하나는 “요리사”다. 하지",
+          "tags": [],
+          "categories": [
+            "AI Specialist"
+          ],
+          "categorySlugs": [
+            "ai-specialist"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "AI Specialist"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.895Z",
+          "readingTimeMinutes": 27,
+          "diagnostics": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "title": "Day 0 — Common",
+      "slug": "day00-common",
+      "url": "categories/day00-common.html",
+      "pageCount": 1,
+      "pages": [
+        {
+          "title": "AI Specialist Lecture Support Instructions v5 Compact",
+          "slug": "day00-common-ai-specialist-project-instructions-v5-compact-6h2riz",
+          "url": "pages/day00-common-ai-specialist-project-instructions-v5-compact-6h2riz/index.html",
+          "sourcePath": "DAY00-Common/ai_specialist_project_instructions_v5_compact.md",
+          "summary": "This project supports AI Specialist training notes, lecture PDFs, screenshots, notebooks, lab code, terminology, AI systems, AI models, deep learning, multimodal AI, and deployment. Language Respond mainly in Korean. Kee",
+          "tags": [],
+          "categories": [
+            "Day 0 — Common"
+          ],
+          "categorySlugs": [
+            "day00-common"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY00-Common"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.853Z",
+          "readingTimeMinutes": 5,
+          "diagnostics": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "title": "Day 1 — AI Engineering",
+      "slug": "day01-aiengineering",
+      "url": "categories/day01-aiengineering.html",
+      "pageCount": 4,
+      "pages": [
+        {
+          "title": "AI 품질 - 기능 정확성(Functional Correctness) 분석 노트",
+          "slug": "day01-aiengineering-02-ai-quality-functional-correctness-analysis-1wxwar",
+          "url": "pages/day01-aiengineering-02-ai-quality-functional-correctness-analysis-1wxwar/index.html",
+          "sourcePath": "DAY01-AIEngineering/02-ai_quality_functional_correctness_analysis.md",
+          "summary": "1. 한 줄 요약 이번 자료의 핵심은 AI 시스템의 기능 정확성은 “모델이 맞췄는가”만 보는 것이 아니라, 사용자가 의도한 정답을 요구되는 정밀도로 안정적으로 제공하는지 평가하고 운영까지 관리하는 품질 속성이라는 점이다. Voice Interaction 제품 관점에서는 ASR, NLU, Dialogue Manager, LLM, TTS 각각의 정확성뿐 아니라, 전체 음성 경험이 사용자의 의도를",
+          "tags": [],
+          "categories": [
+            "Day 1 — AI Engineering"
+          ],
+          "categorySlugs": [
+            "day01-aiengineering"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY01-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:28:55.888Z",
+          "readingTimeMinutes": 14,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "03-강건성-ai_robustness_lecture_analysis",
+          "slug": "day01-aiengineering-03-강건성-ai-robustness-lecture-analysis-1r30up",
+          "url": "pages/day01-aiengineering-03-강건성-ai-robustness-lecture-analysis-1r30up/index.html",
+          "sourcePath": "DAY01-AIEngineering/03-강건성-ai_robustness_lecture_analysis.md",
+          "summary": "AI 품질 — 강건성(Robustness) 강의 분석 노트 1. 한 줄 요약 이번 자료의 핵심은 AI 시스템의 강건성(Robustness)은 정상 입력에서만 잘 맞히는 능력이 아니라, 비정상 입력·외부 간섭·환경 변화·추론 런타임 불안정 속에서도 기능 정확성(Functional Correctness)을 유지하거나 안전하게 실패 처리하는 능력이라는 점이다. Voice Interaction 제품",
+          "tags": [],
+          "categories": [
+            "Day 1 — AI Engineering"
+          ],
+          "categorySlugs": [
+            "day01-aiengineering"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY01-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:29:01.377Z",
+          "readingTimeMinutes": 18,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AI 품질 - 프라이버시 강의 자료 분석",
+          "slug": "day01-aiengineering-04-ai-privacy-lecture-analysis-cbwpeq",
+          "url": "pages/day01-aiengineering-04-ai-privacy-lecture-analysis-cbwpeq/index.html",
+          "sourcePath": "DAY01-AIEngineering/04-ai_privacy_lecture_analysis.md",
+          "summary": "1. 한 줄 요약 이 자료의 핵심은 AI 시스템에서 프라이버시는 단순히 개인정보를 암호화하거나 숨기는 문제가 아니라, 데이터 수집부터 학습, 추론, 운영, 삭제, 감사까지 전 생명주기에 걸쳐 “개인의 사생활과 권리 침해를 막는 시스템 품질 속성”으로 설계·평가·테스트해야 한다는 것이다. Voice Interaction 제품 관점에서는 ASR, NLU, Dialogue Manager, LLM,",
+          "tags": [],
+          "categories": [
+            "Day 1 — AI Engineering"
+          ],
+          "categorySlugs": [
+            "day01-aiengineering"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY01-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:29:05.389Z",
+          "readingTimeMinutes": 18,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "비공개",
+              "match": "비공개",
+              "message": "Generic sensitive term found: 비공개. Review context before public sharing."
+            },
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "PRIVATE",
+              "match": "private",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: 비공개. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: 비공개. Review context before public sharing.",
+            "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+            "Generic sensitive term found: 비공개. Review context before public sharing.",
+            "Generic sensitive term found: PRIVATE. Review context before public sharing."
+          ]
+        },
+        {
+          "title": "05-ai_fairness_lecture_analysis",
+          "slug": "day01-aiengineering-05-ai-fairness-lecture-analysis-1cbsk0",
+          "url": "pages/day01-aiengineering-05-ai-fairness-lecture-analysis-1cbsk0/index.html",
+          "sourcePath": "DAY01-AIEngineering/05-ai_fairness_lecture_analysis.md",
+          "summary": "AI 품질: 공정성(Fairness) 강의 분석 노트 1. 한 줄 요약 이번 자료의 핵심은 AI 공정성은 단순히 모델의 전체 정확도를 높이는 문제가 아니라, 특정 개인·집단에게 결과, 오류, 기회, 위험이 불균형하게 배분되지 않도록 설계·평가·운영하는 품질 속성이라는 점이다. Voice Interaction 제품 관점에서는 ASR(Automatic Speech Recognition), NLU",
+          "tags": [],
+          "categories": [
+            "Day 1 — AI Engineering"
+          ],
+          "categorySlugs": [
+            "day01-aiengineering"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY01-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:34:58.150Z",
+          "readingTimeMinutes": 15,
+          "diagnostics": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "title": "Day 2 — AI Engineering",
+      "slug": "day02-aiengineering",
+      "url": "categories/day02-aiengineering.html",
       "pageCount": 6,
       "pages": [
         {
-          "title": "AI Specialist Day 2 - 심층 신경망 v2",
-          "slug": "ai-specialist-day2-deep-neural-networks-study-notes-v2-f24jir",
-          "url": "pages/ai-specialist-day2-deep-neural-networks-study-notes-v2-f24jir/",
-          "summary": "이 노트는 강의 자료 2일차 강의  심층 신경망.pdf를 바탕으로 다시 정리한 버전이다. 목표는 수식 암기가 아니라, “아, 이게 그런 느낌이구나” 하고 머리에 남게 만드는 것이다. 공식은 최소화하고, 비유·그림식 설명·Voice Interaction 실무 연결을 우선한다. 0. 오늘 강의 전체를 한 장면으로 보면 오늘 강의는 사실 “AI 모델 동물원 구경”이다. 이 강의에서 외울 것은 모델",
+          "title": "06-ai_quality_performance_efficiency_analysis",
+          "slug": "day02-aiengineering-06-ai-quality-performance-efficiency-analysis-wujama",
+          "url": "pages/day02-aiengineering-06-ai-quality-performance-efficiency-analysis-wujama/index.html",
+          "sourcePath": "DAY02-AIEngineering/06-ai_quality_performance_efficiency_analysis.md",
+          "summary": "AI 품질: 수행 효율성(Performance Efficiency) 강의 분석 1. 한 줄 요약 수행 효율성(Performance Efficiency)은 AI 시스템이 정해진 조건에서 정해진 시간 안에, 필요한 처리량을 유지하면서, CPU·Memory·GPU·NPU·Network·Energy 같은 자원을 낭비하지 않고 기능을 수행하는 능력이다. Voice Interaction 제품 관점에서는",
           "tags": [],
           "categories": [
-            "Uncategorized"
+            "Day 2 — AI Engineering"
           ],
           "categorySlugs": [
-            "uncategorized"
+            "day02-aiengineering"
           ],
-          "updatedAt": "2026-05-18T13:17:29.921Z",
-          "readingTimeMinutes": 27
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY02-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:28:15.431Z",
+          "readingTimeMinutes": 14,
+          "diagnostics": [],
+          "warnings": []
         },
         {
-          "title": "AI Specialist Day3 On Device AI Teachable Notes",
-          "slug": "ai-specialist-day3-on-device-ai-teachable-notes-140l6o",
-          "url": "pages/ai-specialist-day3-on-device-ai-teachable-notes-140l6o/",
-          "summary": "AI Specialist Day 3  Ondevice AI 설명형 학습 노트 Source: 3일차 강의  Ondevice AI.pdf Purpose: 강의 내용을 다른 사람에게 설명하기 좋게, 즉 “한 달 뒤에도 남는 이해” 중심으로 재구성한 Obsidian용 노트 0. 이 강의를 한 문장으로 설명하면 Ondevice AI는 거대한 cloud 두뇌에 모든 것을 묻는 방식에서 벗어나, TV·스",
+          "title": "7-AI-품질-기능적응성 강의 분석",
+          "slug": "day02-aiengineering-07-ai-quality-functional-adaptability-analysis-1hmpcv",
+          "url": "pages/day02-aiengineering-07-ai-quality-functional-adaptability-analysis-1hmpcv/index.html",
+          "sourcePath": "DAY02-AIEngineering/07-ai_quality_functional_adaptability_analysis.md",
+          "summary": "1. 한 줄 요약 기능 적응성(Functional Adaptability)은 AI 시스템이 배포 후 운영 환경이 바뀌었을 때, 그 변화를 인식하고 스스로 판단·조정하여 목표 품질을 계속 유지하는 능력이다. 쉽게 말하면, 처음 배운 상황에서만 잘하는 AI가 아니라, 현장 조건이 바뀌어도 망가지지 않고 자기 동작 방식을 바꾸는 AI 품질 속성이다. 2. 기능 적응성의 핵심 개념 강의자료는 ISO",
           "tags": [],
           "categories": [
-            "Uncategorized"
+            "Day 2 — AI Engineering"
           ],
           "categorySlugs": [
-            "uncategorized"
+            "day02-aiengineering"
           ],
-          "updatedAt": "2026-05-18T13:17:29.921Z",
-          "readingTimeMinutes": 34
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY02-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:28:20.284Z",
+          "readingTimeMinutes": 15,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "restricted",
+              "match": "restricted",
+              "message": "Generic sensitive term found: restricted. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: restricted. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: restricted. Review context before public sharing.",
+            "Generic sensitive term found: restricted. Review context before public sharing."
+          ]
         },
         {
-          "title": "AIFoundation-02 실습 분석 — CNN, RNN, Transformer Attention, Transformer Inference",
-          "slug": "aifoundation-02-practice-analysis-1ukg2v",
-          "url": "pages/aifoundation-02-practice-analysis-1ukg2v/",
-          "summary": "기준 자료: [실습PPT] 2일차.pdf, day2.zip 내부 노트북/코드 핵심 파일: 01CNN.ipynb, 02RNNsentimentclassification.ipynb, 03TransformerAttention.ipynb, 04Transformerinference.ipynb, utilsCNN.py, utilsrnn.py, utilsinference.py 0. 전체 실습을 한 문장으로 ",
+          "title": "08-ai_controllability_lecture_notes",
+          "slug": "day02-aiengineering-08-ai-controllability-lecture-notes-typqp5",
+          "url": "pages/day02-aiengineering-08-ai-controllability-lecture-notes-typqp5/index.html",
+          "sourcePath": "DAY02-AIEngineering/08-ai_controllability_lecture_notes.md",
+          "summary": "8AI 품질: 제어 가능성(Controllability) 강의 분석 노트 1. 한 줄 요약 제어 가능성(Controllability)은 AI 시스템이 스스로 처리하기 어렵거나 위험한 상황에서, 인간·운영자·상위 시스템·Application이 개입하여 목적 달성 또는 안전 상태 전환을 가능하게 하는 품질 속성이다. 음성 인터랙션 제품 관점에서는 “AI가 틀렸을 때 사용자가 바로잡을 수 있는가?",
           "tags": [],
           "categories": [
-            "Uncategorized"
+            "Day 2 — AI Engineering"
           ],
           "categorySlugs": [
-            "uncategorized"
+            "day02-aiengineering"
           ],
-          "updatedAt": "2026-05-18T13:17:29.921Z",
-          "readingTimeMinutes": 43
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY02-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:28:25.966Z",
+          "readingTimeMinutes": 16,
+          "diagnostics": [],
+          "warnings": []
         },
         {
-          "title": "1. shape 검증",
-          "slug": "aifoundation-03-on-device-ai-practice-analysis-io9siw",
-          "url": "pages/aifoundation-03-on-device-ai-practice-analysis-io9siw/",
-          "summary": "0. 한 줄 핵심 이번 실습의 본질은 큰 모델을 작은 기기에서 돌리기 위한 네 가지 압축/경량화 도구상자를 직접 만지는 것이다. Quantization: 숫자를 덜 정밀하게 저장해서 모델을 가볍게 만든다. FP32 큰 자를 INT8 짧은 자로 바꾸는 느낌. Pruning: 덜 중요한 연결을 잘라낸다. 신경망의 얇은 전선을 정리하는 느낌. Knowledge Distillation: 큰 Teac",
+          "title": "09-ai_quality_explainability_analysis",
+          "slug": "day02-aiengineering-09-ai-quality-explainability-analysis-1hcc35",
+          "url": "pages/day02-aiengineering-09-ai-quality-explainability-analysis-1hcc35/index.html",
+          "sourcePath": "DAY02-AIEngineering/09-ai_quality_explainability_analysis.md",
+          "summary": "9AI품질설명용이성.pdf 분석 노트 1. 한 줄 요약 설명 용이성(Explainability)은 AI 시스템이 어떤 결과를 냈는지뿐 아니라, 왜 그런 결과가 나왔고 그 판단이 타당한지를 사람이 납득할 수 있는 형태로 제시하는 능력이다. Voice Interaction 제품 관점에서는 “Voice Assistant가 왜 이렇게 이해했는가?”, “왜 이 명령을 실행하지 않았는가?”, “왜 이 ",
           "tags": [],
           "categories": [
-            "Uncategorized"
+            "Day 2 — AI Engineering"
           ],
           "categorySlugs": [
-            "uncategorized"
+            "day02-aiengineering"
           ],
-          "updatedAt": "2026-05-18T13:17:29.921Z",
-          "readingTimeMinutes": 17
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY02-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:28:32.356Z",
+          "readingTimeMinutes": 14,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "internal",
+              "match": "internal",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: internal. Review context before public sharing.",
+            "Generic sensitive term found: internal. Review context before public sharing."
+          ]
         },
+        {
+          "title": "10-ai_quality_priority_tradeoff_analysis",
+          "slug": "day02-aiengineering-10-ai-quality-priority-tradeoff-analysis-rytm8z",
+          "url": "pages/day02-aiengineering-10-ai-quality-priority-tradeoff-analysis-rytm8z/index.html",
+          "sourcePath": "DAY02-AIEngineering/10-ai_quality_priority_tradeoff_analysis.md",
+          "summary": "10AI품질우선순위 및 Tradeoff 분석 노트 1. 한 줄 요약 이 강의안의 핵심은 AI 시스템 품질은 하나의 절대 기준으로 최적화할 수 없고, 응용 분야와 위험 수준에 따라 QA 우선순위를 정한 뒤 품질 속성 간 Tradeoff를 명시적으로 설계해야 한다는 것이다. Voice Assistant 실무 관점에서는 “Voice Assistant/TV Voice/Conversational AI",
+          "tags": [],
+          "categories": [
+            "Day 2 — AI Engineering"
+          ],
+          "categorySlugs": [
+            "day02-aiengineering"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY02-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:28:38.320Z",
+          "readingTimeMinutes": 12,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "11-AI-품질-데이터품질 강의 분석 노트",
+          "slug": "day02-aiengineering-11-ai-data-quality-lecture-analysis-23g6cl",
+          "url": "pages/day02-aiengineering-11-ai-data-quality-lecture-analysis-23g6cl/index.html",
+          "sourcePath": "DAY02-AIEngineering/11-ai_data_quality_lecture_analysis.md",
+          "summary": "1. 한 줄 요약 이 강의의 핵심은 AI 품질은 모델만으로 결정되지 않고, 학습·검증·운영에 쓰이는 데이터의 품질이 기능 정확성, 강건성, 공정성, 프라이버시, 설명 가능성, 수행 효율성을 좌우한다는 것이다. 특히 AI 시스템에서 데이터 품질은 단순히 “데이터가 깨끗한가?”의 문제가 아니라, 다음 세 가지를 결정한다. Intelligence: 모델이 얼마나 정확하게 예측하는가 Survival",
+          "tags": [],
+          "categories": [
+            "Day 2 — AI Engineering"
+          ],
+          "categorySlugs": [
+            "day02-aiengineering"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY02-AIEngineering"
+          ],
+          "updatedAt": "2026-05-19T14:28:47.426Z",
+          "readingTimeMinutes": 16,
+          "diagnostics": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "title": "Day 3 — AI Foundation",
+      "slug": "day03-aifoundation",
+      "url": "categories/day03-aifoundation.html",
+      "pageCount": 2,
+      "pages": [
         {
           "title": "AIFoundation-01 - 데이터 기본 및 응용 강의 노트",
-          "slug": "aifoundation-01-data-basics-and-applications-notes-jlza1s",
-          "url": "pages/aifoundation-01-data-basics-and-applications-notes-jlza1s/",
+          "slug": "day03-aifoundation-01-aifoundation-01-data-basics-and-applications-notes-1mgc5n",
+          "url": "pages/day03-aifoundation-01-aifoundation-01-data-basics-and-applications-notes-1mgc5n/index.html",
+          "sourcePath": "DAY03-AIFoundation/01-AIFoundation-01_Data_Basics_and_Applications_Notes.md",
           "summary": "Source: 1일차 강의  데이터 기본 및 응용.pdf Lecturer: 이슬기, KAIST 전기및전자공학과 / AI시스템학과 Scope: 데이터 기초, 데이터 마이닝 파이프라인, 수집, 전처리, 후처리, Graphbased Recommendation Systems 1. 한 줄 요약 이 강의의 핵심은 AI 모델을 잘 만들기 전에, 데이터를 어떤 형태로 이해하고 수집·정제·표현·검증·활용할 ",
           "tags": [],
           "categories": [
-            "Uncategorized"
+            "Day 3 — AI Foundation"
           ],
           "categorySlugs": [
-            "uncategorized"
+            "day03-aifoundation"
           ],
-          "updatedAt": "2026-05-18T13:17:29.917Z",
-          "readingTimeMinutes": 22
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY03-AIFoundation"
+          ],
+          "updatedAt": "2026-05-19T14:28:00.393Z",
+          "readingTimeMinutes": 22,
+          "diagnostics": [],
+          "warnings": []
         },
         {
-          "title": "AIFoundation 01 Data Practice Study Notes",
-          "slug": "aifoundation-01-data-practice-study-notes-lu9vce",
-          "url": "pages/aifoundation-01-data-practice-study-notes-lu9vce/",
+          "title": "02-AIFoundation-01-Data-Practice-Study-Notes",
+          "slug": "day03-aifoundation-02-aifoundation-01-data-practice-study-notes-5i6gaj",
+          "url": "pages/day03-aifoundation-02-aifoundation-01-data-practice-study-notes-5i6gaj/index.html",
+          "sourcePath": "DAY03-AIFoundation/02-AIFoundation-01-Data-Practice-Study-Notes.md",
           "summary": "AIFoundation01 데이터 실습: 무엇을 배우고 익혀야 하는가 기준 자료 [실습PPT] 1일차.pdf day1.zip 01titanicpreprocessingandMLP.ipynb 02RNNstockprediction.ipynb 03GNNforRecommendationSystem.ipynb 04efficientstablediffusion.ipynb titanic.csv SamsungS",
           "tags": [],
           "categories": [
-            "Uncategorized"
+            "Day 3 — AI Foundation"
           ],
           "categorySlugs": [
-            "uncategorized"
+            "day03-aifoundation"
           ],
-          "updatedAt": "2026-05-18T13:17:29.917Z",
-          "readingTimeMinutes": 21
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY03-AIFoundation"
+          ],
+          "updatedAt": "2026-05-19T14:28:09.654Z",
+          "readingTimeMinutes": 22,
+          "diagnostics": [
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Local image references must be bundled: Pasted image 20260513150142.png, Pasted image 20260513150226.png, Pasted image 20260513155316.png, Pasted image 20260513162714.png"
+            }
+          ],
+          "warnings": [
+            "Local image references must be bundled: Pasted image 20260513150142.png, Pasted image 20260513150226.png, Pasted image 20260513155316.png, Pasted image 20260513162714.png"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Day 4 — AI Foundation",
+      "slug": "day04-aifoundation",
+      "url": "categories/day04-aifoundation.html",
+      "pageCount": 3,
+      "pages": [
+        {
+          "title": "AI Specialist Day 2 - 심층 신경망 v2",
+          "slug": "day04-aifoundation-01-ai-specialist-day2-deep-neural-networks-study-notes-v2-3c8740",
+          "url": "pages/day04-aifoundation-01-ai-specialist-day2-deep-neural-networks-study-notes-v2-3c8740/index.html",
+          "sourcePath": "DAY04-AIFoundation/01-AI_Specialist_Day2_Deep_Neural_Networks_Study_Notes_v2.md",
+          "summary": "이 노트는 강의 자료 2일차 강의  심층 신경망.pdf를 바탕으로 다시 정리한 버전이다. 목표는 수식 암기가 아니라, “아, 이게 그런 느낌이구나” 하고 머리에 남게 만드는 것이다. 공식은 최소화하고, 비유·그림식 설명·Voice Interaction 실무 연결을 우선한다. 0. 오늘 강의 전체를 한 장면으로 보면 오늘 강의는 사실 “AI 모델 동물원 구경”이다. 이 강의에서 외울 것은 모델",
+          "tags": [],
+          "categories": [
+            "Day 4 — AI Foundation"
+          ],
+          "categorySlugs": [
+            "day04-aifoundation"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY04-AIFoundation"
+          ],
+          "updatedAt": "2026-05-19T14:27:15.801Z",
+          "readingTimeMinutes": 27,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AIFoundation-02 실습 노트북 빈칸 정답 & Code-flow 이유",
+          "slug": "day04-aifoundation-02-aifoundation-02-ipynb-fill-blank-answer-key-1gvref",
+          "url": "pages/day04-aifoundation-02-aifoundation-02-ipynb-fill-blank-answer-key-1gvref/index.html",
+          "sourcePath": "DAY04-AIFoundation/02-AIFoundation_02_ipynb_fill_blank_answer_key.md",
+          "summary": "대상 파일: 01CNN.ipynb, 02RNNsentimentclassification.ipynb, 03TransformerAttention.ipynb, 04Transformerinference.ipynb 기준: 주석이 아니라 앞뒤 코드 흐름, tensor shape, model architecture, API contract 기준으로 정답을 복원했다. 전체 요약 | Notebook | 빈칸",
+          "tags": [],
+          "categories": [
+            "Day 4 — AI Foundation"
+          ],
+          "categorySlugs": [
+            "day04-aifoundation"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY04-AIFoundation"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.873Z",
+          "readingTimeMinutes": 14,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AIFoundation-02 실습 분석 — CNN, RNN, Transformer Attention, Transformer Inference",
+          "slug": "day04-aifoundation-03-aifoundation-02-practice-analysis-1ey42x",
+          "url": "pages/day04-aifoundation-03-aifoundation-02-practice-analysis-1ey42x/index.html",
+          "sourcePath": "DAY04-AIFoundation/03-AIFoundation_02_Practice_Analysis.md",
+          "summary": "기준 자료: [실습PPT] 2일차.pdf, day2.zip 내부 노트북/코드 핵심 파일: 01CNN.ipynb, 02RNNsentimentclassification.ipynb, 03TransformerAttention.ipynb, 04Transformerinference.ipynb, utilsCNN.py, utilsrnn.py, utilsinference.py 0. 전체 실습을 한 문장으로 ",
+          "tags": [],
+          "categories": [
+            "Day 4 — AI Foundation"
+          ],
+          "categorySlugs": [
+            "day04-aifoundation"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY04-AIFoundation"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.874Z",
+          "readingTimeMinutes": 43,
+          "diagnostics": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "title": "Day 5 — AI Foundation",
+      "slug": "day05-aifoundation",
+      "url": "categories/day05-aifoundation.html",
+      "pageCount": 3,
+      "pages": [
+        {
+          "title": "01-AI_Specialist_Day3_On_Device_AI_Study_Notes",
+          "slug": "day05-aifoundation-01-ai-specialist-day3-on-device-ai-study-notes-1nxlhs",
+          "url": "pages/day05-aifoundation-01-ai-specialist-day3-on-device-ai-study-notes-1nxlhs/index.html",
+          "sourcePath": "DAY05-AIFoundation/01-AI_Specialist_Day3_On_Device_AI_Study_Notes.md",
+          "summary": "AI Specialist Day 3  Ondevice AI 상세 학습 노트 Source: 3일차 강의  Ondevice AI.pdf Lecture topic: Ondevice AI / Embedded AI / 모델 경량화 / Ondevice inference & training 0. 전체 핵심 요약 Oneline summary Ondevice AI는 AI inference 또는 trainin",
+          "tags": [],
+          "categories": [
+            "Day 5 — AI Foundation"
+          ],
+          "categorySlugs": [
+            "day05-aifoundation"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY05-AIFoundation"
+          ],
+          "updatedAt": "2026-05-19T14:26:32.371Z",
+          "readingTimeMinutes": 29,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "02-AI_Specialist_Day3_On_Device_AI_Teachable_Notes",
+          "slug": "day05-aifoundation-02-ai-specialist-day3-on-device-ai-teachable-notes-1agme2",
+          "url": "pages/day05-aifoundation-02-ai-specialist-day3-on-device-ai-teachable-notes-1agme2/index.html",
+          "sourcePath": "DAY05-AIFoundation/02-AI_Specialist_Day3_On_Device_AI_Teachable_Notes.md",
+          "summary": "AI Specialist Day 3  Ondevice AI 설명형 학습 노트 Source: 3일차 강의  Ondevice AI.pdf Purpose: 강의 내용을 다른 사람에게 설명하기 좋게, 즉 “한 달 뒤에도 남는 이해” 중심으로 재구성한 Obsidian용 노트 0. 이 강의를 한 문장으로 설명하면 Ondevice AI는 거대한 cloud 두뇌에 모든 것을 묻는 방식에서 벗어나, TV·스",
+          "tags": [],
+          "categories": [
+            "Day 5 — AI Foundation"
+          ],
+          "categorySlugs": [
+            "day05-aifoundation"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY05-AIFoundation"
+          ],
+          "updatedAt": "2026-05-19T14:26:39.301Z",
+          "readingTimeMinutes": 34,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "PRIVATE",
+              "match": "private",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+            "Generic sensitive term found: PRIVATE. Review context before public sharing."
+          ]
+        },
+        {
+          "title": "1. shape 검증",
+          "slug": "day05-aifoundation-03-aifoundation-03-on-device-ai-practice-analysis-22zi54",
+          "url": "pages/day05-aifoundation-03-aifoundation-03-on-device-ai-practice-analysis-22zi54/index.html",
+          "sourcePath": "DAY05-AIFoundation/03-AIFoundation_03_On_Device_AI_Practice_Analysis.md",
+          "summary": "0. 한 줄 핵심 이번 실습의 본질은 큰 모델을 작은 기기에서 돌리기 위한 네 가지 압축/경량화 도구상자를 직접 만지는 것이다. Quantization: 숫자를 덜 정밀하게 저장해서 모델을 가볍게 만든다. FP32 큰 자를 INT8 짧은 자로 바꾸는 느낌. Pruning: 덜 중요한 연결을 잘라낸다. 신경망의 얇은 전선을 정리하는 느낌. Knowledge Distillation: 큰 Teac",
+          "tags": [],
+          "categories": [
+            "Day 5 — AI Foundation"
+          ],
+          "categorySlugs": [
+            "day05-aifoundation"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY05-AIFoundation"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.879Z",
+          "readingTimeMinutes": 17,
+          "diagnostics": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "title": "Day 6 — AI System Design",
+      "slug": "day06-aisystemdesign",
+      "url": "categories/day06-aisystemdesign.html",
+      "pageCount": 5,
+      "pages": [
+        {
+          "title": "AI System Design Overview",
+          "slug": "day06-aisystemdesign-01-ai-system-design-overview-notes-apwlpc",
+          "url": "pages/day06-aisystemdesign-01-ai-system-design-overview-notes-apwlpc/index.html",
+          "sourcePath": "DAY06-AISystemDesign/01-AI_System_Design_Overview_Notes.md",
+          "summary": "0. 한 줄 핵심 AI 시스템 설계는 “좋은 모델 하나”를 만드는 일이 아니라, 입력 전부터 출력 후 운영까지 전 구간에 QA(Quality Attribute)를 배치해서 Silent Failure를 줄이는 일이다. 쉽게 말하면 AI 시스템은 정답을 맞히는 엔진이 아니라, 틀릴 수밖에 있는 확률 엔진을 제품 환경에서 안전하게 굴러가게 만드는 운영 구조다. 1. 이 강의의 큰 그림 자료의 핵심",
+          "tags": [
+            "AI-System",
+            "QA",
+            "MLOps",
+            "Silent-Failure",
+            "Voice-Interaction",
+            "Voice Assistant"
+          ],
+          "categories": [
+            "Day 6 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day06-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY06-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.884Z",
+          "readingTimeMinutes": 24,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AI Design - Functional Correctness",
+          "slug": "day06-aisystemdesign-02-ai-design-functional-correctness-notes-xvn4ir",
+          "url": "pages/day06-aisystemdesign-02-ai-design-functional-correctness-notes-xvn4ir/index.html",
+          "sourcePath": "DAY06-AISystemDesign/02-AI_Design_Functional_Correctness_Notes.md",
+          "summary": "0. 한 줄 핵심 기능 정확성(Functional Correctness) 설계는 “모델이 정답을 맞히게 하는 일”이 아니라, 데이터 수집부터 입력 전처리, 모델 학습, 서빙 제어, 출력 보정까지 전체 AI pipeline이 같은 세계관으로 움직이게 만드는 설계다. 쉽게 말하면, 모델 하나만 똑똑하게 만드는 것이 아니라 모델이 세상을 보는 눈, 배우는 교재, 시험 보는 환경, 답안 채점 기준,",
+          "tags": [],
+          "categories": [
+            "Day 6 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day06-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY06-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.886Z",
+          "readingTimeMinutes": 30,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AI Robustness Design Notes",
+          "slug": "day06-aisystemdesign-03-ai-robustness-design-notes-4254e7",
+          "url": "pages/day06-aisystemdesign-03-ai-robustness-design-notes-4254e7/index.html",
+          "sourcePath": "DAY06-AISystemDesign/03-AI_Robustness_design_notes.md",
+          "summary": "출처: 3AI설계강건성.pdf 목적: AI Specialist 강의의 강건성(Robustness) 설계 내용을 실무자가 한 달 뒤에도 설명할 수 있도록 재구성한 학습 노트. 1. 한 줄 핵심 강건성(Robustness)은 AI가 정상 입력에서만 잘 맞히는 것이 아니라, 입력이 더럽고, 부족하고, 낯설고, 공격적이고, 시스템 자원이 부족할 때도 “틀릴 때 안전하게 틀리는” 능력이다. 정확성(A",
+          "tags": [],
+          "categories": [
+            "Day 6 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day06-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY06-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.887Z",
+          "readingTimeMinutes": 28,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AI Privacy Design Notes",
+          "slug": "day06-aisystemdesign-04-ai-privacy-design-notes-12lrdt",
+          "url": "pages/day06-aisystemdesign-04-ai-privacy-design-notes-12lrdt/index.html",
+          "sourcePath": "DAY06-AISystemDesign/04-AI_Privacy_Design_Notes.md",
+          "summary": "0. 한 줄 핵심 AI Privacy 설계는 개인정보를 안 쓰는 것이 아니라, 데이터가 들어오고, 학습되고, 추론되고, 응답으로 나가기까지 어느 지점에서 어떤 수준으로 흐릿하게 만들거나 막을지 정하는 architecture discipline이다. 가장 쉬운 그림은 이것이다. 1. 이 강의의 큰 구조 PDF는 프라이버시 설계를 다음 관점으로 나눈다. | 관점 | 핵심 목표 | 직관적 역할 |",
+          "tags": [],
+          "categories": [
+            "Day 6 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day06-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY06-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.888Z",
+          "readingTimeMinutes": 22,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "CONFIDENTIAL",
+              "match": "Confidential",
+              "message": "Generic sensitive term found: CONFIDENTIAL. Review context before public sharing."
+            },
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "restricted",
+              "match": "Restricted",
+              "message": "Generic sensitive term found: restricted. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: CONFIDENTIAL. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: restricted. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: CONFIDENTIAL. Review context before public sharing.",
+            "Generic sensitive term found: restricted. Review context before public sharing.",
+            "Generic sensitive term found: CONFIDENTIAL. Review context before public sharing.",
+            "Generic sensitive term found: restricted. Review context before public sharing."
+          ]
+        },
+        {
+          "title": "AI Fairness Design Notes",
+          "slug": "day06-aisystemdesign-05-ai-fairness-design-notes-1he54e",
+          "url": "pages/day06-aisystemdesign-05-ai-fairness-design-notes-1he54e/index.html",
+          "sourcePath": "DAY06-AISystemDesign/05-AI_Fairness_Design_Notes.md",
+          "summary": "1. 한 줄 핵심 공정성(Fairness) 설계는 “모델이 평균적으로 잘 맞는가?”가 아니라, “어떤 사람이나 집단에게 계속 불리하게 작동하지 않는가?”를 데이터, 학습, 추론, 출력, 운영 전 구간에서 관리하는 설계다. 직관적으로 말하면 AI 시스템은 자동 심사관이다. 정확성은 “심사관이 정답을 많이 맞히는가”이고, 공정성은 “심사관이 특정 집단이나 유사한 개인에게 일관되게 불리한 판정을 ",
+          "tags": [
+            "AI-Specialist",
+            "AI-System-Design",
+            "Fairness",
+            "Guardrail",
+            "Voice-Interaction"
+          ],
+          "categories": [
+            "Day 6 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day06-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY06-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.889Z",
+          "readingTimeMinutes": 16,
+          "diagnostics": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "title": "Day 7 — AI System Design",
+      "slug": "day07-aisystemdesign",
+      "url": "categories/day07-aisystemdesign.html",
+      "pageCount": 7,
+      "pages": [
+        {
+          "title": "AISystemDesign-06 Performance Efficiency Design",
+          "slug": "day07-aisystemdesign-06-aisystemdesign-06-performance-efficiency-notes-8bljh8",
+          "url": "pages/day07-aisystemdesign-06-aisystemdesign-06-performance-efficiency-notes-8bljh8/index.html",
+          "sourcePath": "DAY07-AISystemDesign/06-AISystemDesign_06_Performance_Efficiency_Notes.md",
+          "summary": "1. 한 줄 핵심 수행 효율성 설계는 “AI가 얼마나 똑똑한가”보다 “그 지능을 얼마나 빠르고, 싸고, 안정적으로 돌릴 수 있는가”를 설계하는 영역이다. 쉬운 비유로 말하면: 정확성 설계가 “실력 좋은 의사 만들기”라면, 수행 효율성 설계는 “그 의사가 병원에서 환자를 밀리지 않게 빠르게 진료하도록 동선, 장비, 인력, 예약 시스템을 설계하는 것”이다. 2. 전체 지도: 어디를 최적화하는가?",
+          "tags": [
+            "ai-specialist",
+            "ai-system-design",
+            "performance-efficiency",
+            "model-serving",
+            "model-compression",
+            "voice-service"
+          ],
+          "categories": [
+            "Day 7 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day07-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY07-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.890Z",
+          "readingTimeMinutes": 26,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AISystemDesign-07 AI 설계 — 시스템 운영 상세 학습 노트",
+          "slug": "day07-aisystemdesign-07-aisystemdesign-07-ai-system-operation-notes-1oxt2h",
+          "url": "pages/day07-aisystemdesign-07-aisystemdesign-07-ai-system-operation-notes-1oxt2h/index.html",
+          "sourcePath": "DAY07-AISystemDesign/07-AISystemDesign_07_AI_System_Operation_Notes.md",
+          "summary": "0. 한 줄 핵심 AI 시스템 운영 설계는 “모델을 배포한 뒤에도 계속 망가지지 않게 감시하고, 위험 징후가 보이면 즉시 조치하고, 필요하면 모델 자체를 교체/재학습하는 운영 체계”다. 배포는 끝이 아니라 시작이다. Software는 배포 후 bug fix 중심이지만, AI는 배포 후에도 세상, 사용자, 데이터, 비용, 법적 리스크, 사회적 기준이 계속 바뀐다. 그래서 AI 운영은 단순 서버",
+          "tags": [],
+          "categories": [
+            "Day 7 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day07-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY07-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.891Z",
+          "readingTimeMinutes": 26,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "internal",
+              "match": "Internal",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: internal. Review context before public sharing.",
+            "Generic sensitive term found: internal. Review context before public sharing."
+          ]
+        },
+        {
+          "title": "AISystemDesign 08 - Functional Adaptability Design",
+          "slug": "day07-aisystemdesign-08-aisystemdesign-08-functional-adaptability-notes-vgu6tg",
+          "url": "pages/day07-aisystemdesign-08-aisystemdesign-08-functional-adaptability-notes-vgu6tg/index.html",
+          "sourcePath": "DAY07-AISystemDesign/08-AISystemDesign_08_Functional_Adaptability_Notes.md",
+          "summary": "0. 한 줄 핵심 Functional Adaptability = AI System이 “세상이 바뀌었을 때” 미리 정한 방식으로 바꾸거나, 운영 중 발견한 변화에 맞춰 스스로 갱신/안전 전환할 수 있게 설계하는 능력이다. 쉽게 말하면: Robustness는 “흔들려도 버티는 능력”이고, Functional Adaptability는 “상황이 바뀌면 운전 모드를 바꾸는 능력”이다. 1. 전체 그림",
+          "tags": [
+            "ai-system-design",
+            "functional-adaptability",
+            "drift",
+            "monitoring",
+            "model-update",
+            "voice-assistant"
+          ],
+          "categories": [
+            "Day 7 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day07-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY07-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.892Z",
+          "readingTimeMinutes": 26,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AISystemDesign-09 AI 설계 제어가능성",
+          "slug": "day07-aisystemdesign-09-aisystemdesign-09-ai-controllability-notes-1ipwag",
+          "url": "pages/day07-aisystemdesign-09-aisystemdesign-09-ai-controllability-notes-1ipwag/index.html",
+          "sourcePath": "DAY07-AISystemDesign/09-AISystemDesign_09_AI_Controllability_Notes.md",
+          "summary": "1. 한 줄 핵심 제어가능성(Controllability)은 AI가 틀리거나 위험하거나 멈췄을 때, 인간 또는 상위 시스템이 관찰하고 개입해서 다시 신뢰 가능한 상태로 돌려놓을 수 있는 능력이다. 쉽게 말하면, AI 시스템에 브레이크, 핸들, 비상 정지 버튼, 수동 조종 모드, 복구 버튼을 달아두는 설계다. AI가 항상 맞는다고 믿는 설계는 위험하다. 제어가능성은 “AI가 틀릴 수 있다”는 ",
+          "tags": [
+            "ai-system-design",
+            "controllability",
+            "ai-quality",
+            "voice-service",
+            "qa-scenario"
+          ],
+          "categories": [
+            "Day 7 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day07-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY07-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.893Z",
+          "readingTimeMinutes": 16,
+          "diagnostics": [],
+          "warnings": []
+        },
+        {
+          "title": "AISystemDesign-10 — AI 설계: 설명용이성(Explainability) 학습 노트",
+          "slug": "day07-aisystemdesign-10-aisystemdesign-10-explainability-design-notes-18k51u",
+          "url": "pages/day07-aisystemdesign-10-aisystemdesign-10-explainability-design-notes-18k51u/index.html",
+          "sourcePath": "DAY07-AISystemDesign/10-AISystemDesign_10_Explainability_Design_Notes.md",
+          "summary": "기준 자료: 10AI설계설명용이성.pdf 목적: XAI = Explainable AI 기법을 “외워야 할 목록”이 아니라, AI system 설계에서 어떤 설명을 누구에게, 언제, 어떤 비용으로 제공할지 결정하는 구조로 이해한다. 1. 한 줄 핵심 설명용이성은 모델을 착하게 만드는 기술이 아니라, 모델의 판단을 감사·디버깅·고객 응대·규제 대응이 가능한 언어로 바꾸는 “설명 서비스 계층”이다",
+          "tags": [],
+          "categories": [
+            "Day 7 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day07-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY07-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.894Z",
+          "readingTimeMinutes": 19,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "internal",
+              "match": "internal",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: internal. Review context before public sharing.",
+            "Generic sensitive term found: internal. Review context before public sharing."
+          ]
+        },
+        {
+          "title": "Agentic AI System Architecture — Study Notes",
+          "slug": "day07-aisystemdesign-12-agentic-ai-system-architecture-notes-1rsehr",
+          "url": "pages/day07-aisystemdesign-12-agentic-ai-system-architecture-notes-1rsehr/index.html",
+          "sourcePath": "DAY07-AISystemDesign/12-agentic_ai_system_architecture_notes.md",
+          "summary": "Source: 12AI설계AI아키텍처에이전트 시스템.pdf 목적: 강의 슬라이드를 단순 요약이 아니라, 한 달 뒤에도 설명 가능한 수준으로 재구성한 학습 노트. 관점: AI system architect / Voice Assistant engineering leader. 1. 한 줄 핵심 Agentic AI는 “답변을 잘 쓰는 LLM”이 아니라, 목표를 이해하고, 계획을 세우고, 도구를 쓰고",
+          "tags": [],
+          "categories": [
+            "Day 7 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day07-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY07-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.896Z",
+          "readingTimeMinutes": 32,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "PRIVATE",
+              "match": "private",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+            "Generic sensitive term found: PRIVATE. Review context before public sharing."
+          ]
+        },
+        {
+          "title": "AI Architecture - RAG Study Notes",
+          "slug": "day07-aisystemdesign-12-ai-architecture-rag-study-notes-f96hoj",
+          "url": "pages/day07-aisystemdesign-12-ai-architecture-rag-study-notes-f96hoj/index.html",
+          "sourcePath": "DAY07-AISystemDesign/12-ai_architecture_rag_study_notes.md",
+          "summary": "AI Architecture  RAG Study Notes Oneline Essence RAG = RetrievalAugmented Generation은 LLM = Large Language Model이 “기억만 믿고 말하는 방식”에서 벗어나, 외부 문서를 찾아보고 근거를 붙여 답하는 openbook architecture다. 쉽게 말하면: LLM 혼자 답하게 두면 말 잘하는 학생이고, RA",
+          "tags": [],
+          "categories": [
+            "Day 7 — AI System Design"
+          ],
+          "categorySlugs": [
+            "day07-aisystemdesign"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "DAY07-AISystemDesign"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.897Z",
+          "readingTimeMinutes": 18,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "PRIVATE",
+              "match": "private",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            },
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "internal",
+              "match": "internal",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+            "Generic sensitive term found: internal. Review context before public sharing.",
+            "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+            "Generic sensitive term found: internal. Review context before public sharing."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Notes",
+      "slug": "notes",
+      "url": "categories/notes.html",
+      "pageCount": 1,
+      "pages": [
+        {
+          "title": "AISpecialist",
+          "slug": "readme-8qb2pe",
+          "url": "pages/readme-8qb2pe/index.html",
+          "sourcePath": "README.md",
+          "summary": "Private study repository for AI Specialist training materials, lecture notes, practice analyses, and Obsidianbased learning notes. Repository status: Private Primary purpose: Personal study, review, and practical enginee",
+          "tags": [],
+          "categories": [
+            "Notes"
+          ],
+          "categorySlugs": [
+            "notes"
+          ],
+          "categorySource": "category",
+          "rawCategories": [
+            "notes"
+          ],
+          "updatedAt": "2026-05-19T14:05:28.851Z",
+          "readingTimeMinutes": 5,
+          "diagnostics": [
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "DO NOT PUBLISH",
+              "match": "Do not publish",
+              "message": "Generic sensitive term found: DO NOT PUBLISH. Review context before public sharing."
+            },
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "PRIVATE",
+              "match": "Private",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            },
+            {
+              "type": "generic-sensitive-term",
+              "severity": "warning",
+              "term": "internal",
+              "match": "internal",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: DO NOT PUBLISH. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: PRIVATE. Review context before public sharing."
+            },
+            {
+              "type": "publish-warning",
+              "severity": "info",
+              "message": "Generic sensitive term found: internal. Review context before public sharing."
+            }
+          ],
+          "warnings": [
+            "Generic sensitive term found: DO NOT PUBLISH. Review context before public sharing.",
+            "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+            "Generic sensitive term found: internal. Review context before public sharing.",
+            "Generic sensitive term found: DO NOT PUBLISH. Review context before public sharing.",
+            "Generic sensitive term found: PRIVATE. Review context before public sharing.",
+            "Generic sensitive term found: internal. Review context before public sharing."
+          ]
         }
       ]
     }

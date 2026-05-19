@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIFoundation-02 실습 노트북 빈칸 정답 &amp; Code-flow 이유 - YSDA Publisher</title>
+<script>(function(){try{var saved=localStorage.getItem('ysda-publisher-theme');if(saved==='light'||saved==='dark'){document.documentElement.setAttribute('data-theme',saved);}}catch(error){}}());</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101418;--surface:#171d23;--surface-alt:#202831;--text:#e7edf5;--muted:#9ba8b8;--border:#303a46;--accent:#48c7b8;--accent-strong:#8ee5dc;--code-bg:#080b10;--code-text:#f5f7fb;--shadow:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fb;--surface:#ffffff;--surface-alt:#eef3f8;--text:#182230;--muted:#5e6b7c;--border:#d8e0ea;--accent:#0f766e;--accent-strong:#0b5f59;--code-bg:#111827;--code-text:#f9fafb;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.site-header{align-items:center;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--border);display:flex;gap:18px;justify-content:space-between;padding:13px 22px;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{color:var(--text);font-weight:800}.top-nav{align-items:center;display:flex;flex-wrap:wrap;gap:8px}.top-nav a,.theme-toggle{border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface);font:inherit;font-size:14px;padding:7px 10px}.theme-toggle{cursor:pointer}.top-nav a:hover,.theme-toggle:hover{border-color:var(--accent);text-decoration:none}
+.index-layout,.page-layout{max-width:1160px;margin:0 auto;padding:36px 22px 64px}.index-hero,.page-hero{border-bottom:1px solid var(--border);padding:10px 0 28px}.index-hero.compact{padding-bottom:20px}.eyebrow,.source,.card-meta{color:var(--muted);font-size:13px}.index-hero h1,.page-hero h1{color:var(--text);font-size:clamp(32px,6vw,58px);letter-spacing:0;line-height:1.06;margin:8px 0 14px;overflow-wrap:anywhere}.page-hero h1{font-size:clamp(30px,5vw,50px)}.index-hero p{line-height:1.65;max-width:760px}.summary,.meta,.tools,.tags,.category-labels{display:flex;flex-wrap:wrap;gap:8px 10px}.summary span,.meta span,.tags span,.category-labels span,.category-labels a,.tools a{background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:6px 9px}.category-labels a,.tools a{color:var(--accent)}.tools{align-items:center;margin:22px 0}.tools input{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;min-width:min(340px,100%);padding:10px 12px}
+.section{margin-top:30px}.section-heading{align-items:center;display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.section-heading h2,.section h2,.safety-summary h2{font-size:22px;margin:0}.secondary-section{margin-top:38px}.grid,.category-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.study-section{border-top:1px solid var(--border);padding:22px 0}.study-section:first-child{border-top:0;padding-top:0}.study-section-header{align-items:flex-start;display:flex;gap:16px;justify-content:space-between;margin-bottom:12px}.study-section-header h3{font-size:20px;margin:0}.study-section-header p,.section-more,.muted-line{color:var(--muted);line-height:1.5;margin:5px 0 0}.study-section-header a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;white-space:nowrap}.page-card,.category-card,.safety-summary{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);color:var(--text);display:block;overflow-wrap:anywhere;padding:18px}.page-card:hover,.category-card:hover{border-color:var(--accent);text-decoration:none}.page-card strong,.category-card strong{color:var(--text);display:block;font-size:18px;margin:0 0 8px}.category-card strong{margin-top:8px}.page-card p,.safety-summary p{color:var(--muted);line-height:1.55}.page-card .category-labels{margin:8px 0 10px}.page-card .category-labels span{font-size:12px;padding:4px 7px}.safety-summary{margin-top:30px}
+.article-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 260px;margin-top:24px}.article-main{min-width:0}.sidebar{grid-column:2;grid-row:1;min-width:0}.article-main{grid-column:1;grid-row:1}.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;position:sticky;top:78px}.toc-title{color:var(--text);font-weight:700;margin-bottom:10px}.toc-list{margin:0;padding-left:20px}.toc-list .toc-list{margin-top:4px;padding-left:18px}.toc-item{line-height:1.45;margin:6px 0}.toc a{color:var(--accent)}
+.content{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:17px;overflow-wrap:anywhere;padding:30px}.content h1,.content h2,.content h3{color:var(--text);line-height:1.25;scroll-margin-top:90px}.content h2{border-top:1px solid var(--border);margin-top:38px;padding-top:18px}.content p,.content li{line-height:1.78}.content pre{background:var(--code-bg);border-radius:8px;color:var(--code-text);max-width:100%;overflow:auto;padding:16px;tab-size:2}.content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.content :not(pre)>code{background:var(--surface-alt);border-radius:4px;color:var(--text);overflow-wrap:anywhere;padding:2px 5px}.table-wrap{display:block;margin:22px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.content table,.table-wrap table{border-collapse:collapse;min-width:100%;width:max-content}.content th,.content td,.table-wrap th,.table-wrap td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.content img{border-radius:6px;height:auto;max-width:100%}.content blockquote{border-left:4px solid var(--muted);color:var(--muted);margin:18px 0;padding:2px 0 2px 16px}.content hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.mermaid-block{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;color:#111827;margin:28px 0;overflow-x:auto;padding:18px;text-align:center}.mermaid-interactive{cursor:zoom-in}.mermaid-interactive:hover{border-color:var(--accent)}.mermaid-actions{display:flex;justify-content:flex-end;margin:-6px 0 10px}.mermaid-expand,.mermaid-zoom-controls button{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;font:inherit;font-size:13px;padding:7px 10px}.mermaid-expand{background:#ffffff;color:#111827}.mermaid-expand:hover,.mermaid-zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}.mermaid{display:inline-block;min-width:min-content}.mermaid svg{background:#f8fafc;color:#111827;height:auto;max-width:100%}.mermaid-render-error{background:var(--surface-alt);color:var(--text);text-align:left}.mermaid-error{color:#dc2626;font-weight:700;margin-bottom:10px}.content .mermaid-source{background:var(--code-bg);color:var(--code-text);margin:0;white-space:pre-wrap}.mermaid-modal{align-items:center;background:rgba(0,0,0,.62);display:flex;inset:0;padding:22px;position:fixed;z-index:100}.mermaid-modal[hidden]{display:none}.mermaid-modal-open{overflow:hidden}.mermaid-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:94vh;width:min(1280px,96vw)}.mermaid-modal-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;gap:14px;justify-content:space-between;padding:12px 14px}.mermaid-modal-toolbar h2{font-size:18px;margin:0}.mermaid-zoom-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.mermaid-modal-scroll{background:#f8fafc;border-radius:0 0 8px 8px;height:min(82vh,860px);overflow:auto;padding:18px}.mermaid-modal-canvas{min-height:100%;min-width:min-content;position:relative;text-align:left}.mermaid-modal-canvas .mermaid{display:inline-block}.mermaid-modal-canvas svg{height:auto;max-width:none}
+.callout{background:var(--surface-alt);border-left:4px solid var(--accent);border-radius:6px;margin:18px 0;padding:12px 16px}.callout-title{font-weight:700}.callout-warning,.callout-caution{border-color:#d97706}.callout-important{border-color:#8b5cf6}.callout-tip{border-color:#16a34a}.callout-info{border-color:#2563eb}.missing-link,.missing-asset{background:var(--surface-alt);border:1px dashed var(--muted);border-radius:6px;color:var(--muted);display:inline-block;padding:1px 6px}.missing-asset{margin:8px 0;padding:8px 10px}
+.page-nav{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:22px}.nav-link{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);display:block;padding:14px}.nav-link:hover{border-color:var(--accent);text-decoration:none}footer{color:var(--muted);padding:26px;text-align:center}
+@media(max-width:860px){.article-grid{display:block}.sidebar{margin-bottom:18px}.toc{max-height:44vh;position:static}.site-header{align-items:flex-start;flex-direction:column}.top-nav{width:100%}.top-nav a,.theme-toggle{font-size:13px}.index-layout,.page-layout{padding:26px 14px 54px}.content{padding:18px}.grid,.category-grid{grid-template-columns:1fr}.study-section-header{display:block}.study-section-header a{display:inline-block;margin-top:10px}.page-nav{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.index-hero h1,.page-hero h1{font-size:clamp(30px,11vw,44px)}.mermaid-modal{padding:8px}.mermaid-modal-toolbar{align-items:flex-start;flex-direction:column}.mermaid-modal-panel{max-height:96vh;width:100%}.mermaid-modal-scroll{height:72vh;padding:12px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">YSDA Publisher</a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../../index.html">Home</a>
+    <a href="../../categories/index.html">Categories</a>
+    <a href="../../safety-report.html">Safety</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">Theme</button>
+  </nav>
+</header>
+
+<main class="page-layout">
+  <section class="page-hero">
+    <p class="eyebrow">DAY04-AIFoundation/02-AIFoundation_02_ipynb_fill_blank_answer_key.md</p>
+    <h1>AIFoundation-02 실습 노트북 빈칸 정답 &amp; Code-flow 이유</h1>
+    <div class="meta">
+      <span>Generated 2026-05-19 15:19:47 UTC</span>
+      <span>Updated 2026-05-19 14:05:28 UTC</span>
+      <span>14 min read</span>
+      <span>public-safe</span>
+    </div>
+    <div class="category-labels"><a href="../../categories/day04-aifoundation.html">Day 4 — AI Foundation</a></div>
+    
+  </section>
+  <div class="article-grid">
+    <aside class="sidebar"><nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol class="toc-list"><li class="toc-item toc-l2"><a href="#전체-요약">전체 요약</a></li><li class="toc-item toc-l2"><a href="#1-01cnn-ipynb-cnn-빈칸-정답">1. 01_CNN.ipynb — CNN 빈칸 정답</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#1-1-전체-flow">1.1 전체 flow</a></li><li class="toc-item toc-l3"><a href="#1-2-cell-13-warmupcnn-forwardwithfeaturemaps">1.2 Cell 13 WarmupCNN.forward_with_feature_maps</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-코드">정답 코드</a></li><li class="toc-item toc-l4"><a href="#code-flow-이유">Code-flow 이유</a></li><li class="toc-item toc-l4"><a href="#shape-검산">Shape 검산</a></li></ol></li><li class="toc-item toc-l3"><a href="#1-3-cell-15-simplevgg-init">1.3 Cell 15 SimpleVGG.__init__</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-코드-2">정답 코드</a></li><li class="toc-item toc-l4"><a href="#code-flow-이유-2">Code-flow 이유</a></li><li class="toc-item toc-l4"><a href="#shape-검산-2">Shape 검산</a></li></ol></li><li class="toc-item toc-l3"><a href="#1-4-cell-15-simplevgg-forwardwithfeaturemaps">1.4 Cell 15 SimpleVGG.forward_with_feature_maps</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-코드-3">정답 코드</a></li><li class="toc-item toc-l4"><a href="#code-flow-이유-3">Code-flow 이유</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#2-02rnnsentimentclassification-ipynb-rnn-lstm-빈칸-정답">2. 02_RNN_sentiment_classification.ipynb — RNN/LSTM 빈칸 정답</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#2-1-전체-flow">2.1 전체 flow</a></li><li class="toc-item toc-l3"><a href="#2-2-cell-13-예시-문장-tokenization">2.2 Cell 13 — 예시 문장 tokenization</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답">정답</a></li><li class="toc-item toc-l4"><a href="#이유">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#2-3-cell-15-vocabulary-생성">2.3 Cell 15 — Vocabulary 생성</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-2">정답</a></li><li class="toc-item toc-l4"><a href="#code-flow-이유-4">Code-flow 이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#2-4-cell-17-train-test-encoding">2.4 Cell 17 — Train/Test encoding</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-3">정답</a></li><li class="toc-item toc-l4"><a href="#이유-2">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#2-5-cell-20-dataset-dataloader">2.5 Cell 20 — Dataset / DataLoader</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-4">정답</a></li><li class="toc-item toc-l4"><a href="#이유-3">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#2-6-cell-23-lstmclassifier">2.6 Cell 23 — LSTMClassifier</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-코드-4">정답 코드</a></li><li class="toc-item toc-l4"><a href="#code-flow-이유-5">Code-flow 이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#2-7-cell-25-모델-초기화">2.7 Cell 25 — 모델 초기화</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-5">정답</a></li><li class="toc-item toc-l4"><a href="#이유-4">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#2-8-cell-30-학습-평가-loop">2.8 Cell 30 — 학습/평가 loop</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-6">정답</a></li><li class="toc-item toc-l4"><a href="#이유-5">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#2-9-cell-33-문장-추론-함수">2.9 Cell 33 — 문장 추론 함수</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-7">정답</a></li><li class="toc-item toc-l4"><a href="#이유-6">이유</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#3-03transformerattention-ipynb-attention-빈칸-정답">3. 03_Transformer_Attention.ipynb — Attention 빈칸 정답</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#3-1-전체-flow">3.1 전체 flow</a></li><li class="toc-item toc-l3"><a href="#3-2-cell-7-문장-tokenization">3.2 Cell 7 — 문장 tokenization</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-8">정답</a></li><li class="toc-item toc-l4"><a href="#이유-7">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#3-3-cell-13-q-k-v-생성">3.3 Cell 13 — Q/K/V 생성</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-9">정답</a></li><li class="toc-item toc-l4"><a href="#이유-8">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#3-4-cell-17-good-token의-query-선택">3.4 Cell 17 — good token의 Query 선택</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-10">정답</a></li><li class="toc-item toc-l4"><a href="#이유-9">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#3-5-cell-19-score-계산">3.5 Cell 19 — Score 계산</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-11">정답</a></li><li class="toc-item toc-l4"><a href="#이유-10">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#3-6-cell-21-softmax-weight">3.6 Cell 21 — Softmax weight</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-12">정답</a></li><li class="toc-item toc-l4"><a href="#이유-11">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#3-7-cell-23-context-vector">3.7 Cell 23 — Context vector</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-13">정답</a></li><li class="toc-item toc-l4"><a href="#이유-12">이유</a></li></ol></li><li class="toc-item toc-l3"><a href="#3-8-cell-28-전체-self-attention">3.8 Cell 28 — 전체 Self-Attention</a><ol class="toc-list"><li class="toc-item toc-l4"><a href="#정답-14">정답</a></li><li class="toc-item toc-l4"><a href="#이유-13">이유</a></li></ol></li></ol></li><li class="toc-item toc-l2"><a href="#4-04transformerinference-ipynb-빈칸-없음-확인할-포인트">4. 04_Transformer_inference.ipynb — 빈칸 없음, 확인할 포인트</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#4-1-nlp-sentiment-inference">4.1 NLP sentiment inference</a></li><li class="toc-item toc-l3"><a href="#4-2-vision-transformer-inference">4.2 Vision Transformer inference</a></li><li class="toc-item toc-l3"><a href="#4-3-코드상-참고할-만한-작은-수정-포인트">4.3 코드상 참고할 만한 작은 수정 포인트</a></li></ol></li><li class="toc-item toc-l2"><a href="#5-전체-실습에서-기억할-핵심">5. 전체 실습에서 기억할 핵심</a><ol class="toc-list"><li class="toc-item toc-l3"><a href="#5-1-cnn">5.1 CNN</a></li><li class="toc-item toc-l3"><a href="#5-2-rnn-lstm">5.2 RNN/LSTM</a></li><li class="toc-item toc-l3"><a href="#5-3-transformer-attention">5.3 Transformer Attention</a></li><li class="toc-item toc-l3"><a href="#5-4-voice-interaction-voice-assistant-tv-관점">5.4 Voice Interaction / Voice Assistant / TV 관점</a></li></ol></li><li class="toc-item toc-l2"><a href="#6-빠른-검증-체크리스트">6. 빠른 검증 체크리스트</a></li></ol>
+  </nav></aside>
+    <div class="article-main">
+      <article class="content">
+<h1 id="aifoundation-02-실습-노트북-빈칸-정답-code-flow-이유">AIFoundation-02 실습 노트북 빈칸 정답 &amp; Code-flow 이유</h1>
+<blockquote><p>대상 파일: <code>01_CNN.ipynb</code>, <code>02_RNN_sentiment_classification.ipynb</code>, <code>03_Transformer_Attention.ipynb</code>, <code>04_Transformer_inference.ipynb</code> 기준: 주석이 아니라 <strong>앞뒤 코드 흐름, tensor shape, model architecture, API contract</strong> 기준으로 정답을 복원했다.</p></blockquote>
+<hr>
+<h2 id="전체-요약">전체 요약</h2>
+<div class="table-wrap"><table><thead><tr><th>Notebook</th><th>빈칸 여부</th><th>핵심 학습</th></tr></thead><tbody><tr><td><code>01_CNN.ipynb</code></td><td>있음</td><td>CNN layer 순서, feature map shape, SimpleVGG 구조</td></tr><tr><td><code>02_RNN_sentiment_classification.ipynb</code></td><td>있음</td><td>tokenization → vocabulary → encoding → Dataset/DataLoader → LSTM → BCE loss</td></tr><tr><td><code>03_Transformer_Attention.ipynb</code></td><td>있음</td><td>Q/K/V 생성, score, softmax weight, context vector, 전체 self-attention</td></tr><tr><td><code>04_Transformer_inference.ipynb</code></td><td>명시적 <code>?</code> 빈칸 없음</td><td>Hugging Face pretrained model inference, NLP/Vision transformer 실행과 attention map 관찰</td></tr></tbody></table></div>
+<hr>
+<h2 id="1-01cnn-ipynb-cnn-빈칸-정답">1. <code>01_CNN.ipynb</code> — CNN 빈칸 정답</h2>
+<h3 id="1-1-전체-flow">1.1 전체 flow</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Input Image&lt;br/&gt;B,1,28,28] --&gt; B[Conv/ReLU]
+    B --&gt; C[Pooling]
+    C --&gt; D[Flatten]
+    D --&gt; E[Linear Classifier]
+    E --&gt; F[Logits&lt;br/&gt;B,10]"><div class="mermaid">flowchart LR
+    A[Input Image&lt;br/&gt;B,1,28,28] --&gt; B[Conv/ReLU]
+    B --&gt; C[Pooling]
+    C --&gt; D[Flatten]
+    D --&gt; E[Linear Classifier]
+    E --&gt; F[Logits&lt;br/&gt;B,10]</div></div>
+<p>CNN은 이미지를 한 번에 “라벨”로 바로 맞히는 것이 아니라, 먼저 <strong>작은 필터로 단서(feature)를 찾고</strong>, feature map을 압축한 뒤, 마지막 classifier가 label score를 만든다.</p>
+<hr>
+<h3 id="1-2-cell-13-warmupcnn-forwardwithfeaturemaps">1.2 Cell 13 <code>WarmupCNN.forward_with_feature_maps</code></h3>
+<h4 id="정답-코드">정답 코드</h4>
+<pre><code class="language-python">conv_out = self.conv(x)
+relu_out = self.relu(conv_out)
+pool_out = self.pool(relu_out)
+flat_out = self.flatten(pool_out)
+logits = self.fc(flat_out)</code></pre>
+<h4 id="code-flow-이유">Code-flow 이유</h4>
+<div class="table-wrap"><table><thead><tr><th>Blank</th><th>Answer</th><th>왜 맞는가</th><th>틀리면 깨지는 것</th><th>Verify</th></tr></thead><tbody><tr><td><code>self.?(?)</code></td><td><code>self.conv(x)</code></td><td>입력 <code>x</code>는 <code>[B,1,28,28]</code>. 첫 단계는 <code>Conv2d(1→8)</code>이어야 feature map 생성</td><td><code>relu</code>나 <code>pool</code>을 먼저 적용하면 convolution feature가 없음</td><td><code>After Conv: [B,8,28,28]</code></td></tr><tr><td><code>self.?(?)</code></td><td><code>self.relu(conv_out)</code></td><td>ReLU는 convolution 결과의 비선형 변환</td><td><code>x</code>에 직접 ReLU를 걸면 conv feature가 빠짐</td><td>shape 유지 <code>[B,8,28,28]</code></td></tr><tr><td><code>self.?(?)</code></td><td><code>self.pool(relu_out)</code></td><td>pooling은 feature map 크기를 절반으로 압축</td><td>flatten 전에 pooling을 빼면 fc 입력 크기 불일치</td><td><code>[B,8,14,14]</code></td></tr><tr><td><code>self.?(?)</code></td><td><code>self.flatten(pool_out)</code></td><td>Linear는 2D <code>[B,features]</code> 입력 필요</td><td>4D tensor를 Linear에 넣어 shape mismatch</td><td><code>[B,1568]</code></td></tr><tr><td><code>self.?(?)</code></td><td><code>self.fc(flat_out)</code></td><td>최종 10개 class logit 출력</td><td>classifier 없이 loss 계산 불가</td><td><code>[B,10]</code></td></tr></tbody></table></div>
+<h4 id="shape-검산">Shape 검산</h4>
+<pre><code class="language-text">[B, 1, 28, 28]
+→ conv:    [B, 8, 28, 28]
+→ relu:    [B, 8, 28, 28]
+→ pool:    [B, 8, 14, 14]
+→ flatten: [B, 1568]
+→ fc:      [B, 10]</code></pre>
+<hr>
+<h3 id="1-3-cell-15-simplevgg-init">1.3 Cell 15 <code>SimpleVGG.__init__</code></h3>
+<h4 id="정답-코드-2">정답 코드</h4>
+<pre><code class="language-python">self.conv1 = nn.Conv2d(in_channels=1, out_channels=32, kernel_size=3, stride=1, padding=1)
+self.relu1 = nn.ReLU()
+
+self.conv2 = nn.Conv2d(in_channels=32, out_channels=32, kernel_size=3, stride=1, padding=1)
+self.relu2 = nn.ReLU()
+self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2, padding=0)
+
+self.conv3 = nn.Conv2d(in_channels=32, out_channels=64, kernel_size=3, stride=1, padding=1)
+self.relu3 = nn.ReLU()
+
+self.conv4 = nn.Conv2d(in_channels=64, out_channels=64, kernel_size=3, stride=1, padding=1)
+self.relu4 = nn.ReLU()
+self.pool2 = nn.MaxPool2d(kernel_size=2, stride=2, padding=0)
+
+self.flatten = nn.Flatten()
+self.fc1 = nn.Linear(64 * 7 * 7, 128)
+self.relu_fc = nn.ReLU()
+self.dropout = nn.Dropout(0.3)
+self.fc2 = nn.Linear(128, num_classes)</code></pre>
+<h4 id="code-flow-이유-2">Code-flow 이유</h4>
+<div class="table-wrap"><table><thead><tr><th>Blank</th><th>Answer</th><th>왜 맞는가</th><th>틀리면 깨지는 것</th><th>Verify</th></tr></thead><tbody><tr><td><code>padding=?</code> in <code>conv1</code></td><td><code>1</code></td><td><code>3x3</code>, stride 1에서 28x28 유지하려면 padding 1</td><td>padding 0이면 26x26이 되어 뒤 shape 계산이 달라짐</td><td>conv1 <code>[B,32,28,28]</code></td></tr><tr><td><code>nn.?</code> in <code>conv2</code></td><td><code>nn.Conv2d</code></td><td>convolution layer 정의</td><td><code>Linear</code> 등은 4D image tensor 처리 불가</td><td>model print</td></tr><tr><td><code>in_channels=?</code> in <code>conv2</code></td><td><code>32</code></td><td>conv1이 32채널 출력</td><td>1이나 64면 channel mismatch</td><td>forward one batch</td></tr><tr><td><code>pool1 kernel_size=?</code></td><td><code>2</code></td><td>28→14로 절반 downsampling</td><td>3이면 13 근처로 바뀜</td><td>pool1 <code>[B,32,14,14]</code></td></tr><tr><td><code>?.?</code> in <code>conv3</code></td><td><code>nn.Conv2d</code></td><td>두 번째 convolution block 시작</td><td>layer type 오류</td><td>model print</td></tr><tr><td><code>out_channels=?</code> in <code>conv3</code></td><td><code>64</code></td><td>block2에서 더 많은 feature channel 확보</td><td>fc 입력 channel이 달라짐</td><td>conv3 <code>[B,64,14,14]</code></td></tr><tr><td><code>kernel_size=?</code> in <code>conv3</code></td><td><code>3</code></td><td>VGG-style small kernel</td><td>shape/ receptive field 변경</td><td>shape 유지</td></tr><tr><td><code>?.?</code> in <code>conv4</code></td><td><code>nn.Conv2d</code></td><td>conv layer</td><td>API 오류</td><td>model print</td></tr><tr><td><code>stride=?</code> in <code>conv4</code></td><td><code>1</code></td><td>14x14 유지 후 pool2에서 7x7로 줄여야 함</td><td>stride 2면 너무 빨리 줄어 fc 입력 불일치</td><td>conv4 <code>[B,64,14,14]</code></td></tr><tr><td><code>?.?</code> in <code>pool2</code></td><td><code>nn.MaxPool2d</code></td><td>pooling layer</td><td>conv로 쓰면 downsampling 목적 깨짐</td><td>pool2 <code>[B,64,7,7]</code></td></tr><tr><td><code>stride=?</code> in <code>pool2</code></td><td><code>2</code></td><td>14→7</td><td>stride 1이면 13x13</td><td>pool2 <code>[B,64,7,7]</code></td></tr><tr><td><code>nn.Linear(?,128)</code></td><td><code>64 * 7 * 7</code></td><td>pool2 결과 flatten 크기</td><td>가장 흔한 runtime error: <code>mat1 and mat2 shapes cannot be multiplied</code></td><td>flatten <code>[B,3136]</code></td></tr></tbody></table></div>
+<h4 id="shape-검산-2">Shape 검산</h4>
+<pre><code class="language-text">[B, 1, 28, 28]
+→ conv1: [B, 32, 28, 28]
+→ conv2: [B, 32, 28, 28]
+→ pool1: [B, 32, 14, 14]
+→ conv3: [B, 64, 14, 14]
+→ conv4: [B, 64, 14, 14]
+→ pool2: [B, 64, 7, 7]
+→ flatten: [B, 3136]
+→ fc1: [B, 128]
+→ fc2: [B, 10]</code></pre>
+<hr>
+<h3 id="1-4-cell-15-simplevgg-forwardwithfeaturemaps">1.4 Cell 15 <code>SimpleVGG.forward_with_feature_maps</code></h3>
+<h4 id="정답-코드-3">정답 코드</h4>
+<pre><code class="language-python">x = self.conv3(pooled1)
+fmap3 = self.relu3(x)
+
+x = self.conv4(fmap3)
+fmap4 = self.relu4(x)
+
+pooled2 = self.pool2(fmap4)
+
+x = self.flatten(pooled2)
+x = self.fc1(x)
+x = self.relu_fc(x)
+x = self.dropout(x)
+logits = self.fc2(x)</code></pre>
+<h4 id="code-flow-이유-3">Code-flow 이유</h4>
+<p>Block 1에서 이미 <code>pooled1 = self.pool1(fmap2)</code>까지 끝났기 때문에 다음 순서는 Block 2의 <code>conv3 → relu3 → conv4 → relu4 → pool2</code>가 되어야 한다. 그 뒤 4D feature map을 flatten해서 classifier로 보낸다.</p>
+<div class="table-wrap"><table><thead><tr><th>Blank</th><th>Answer</th><th>왜 맞는가</th><th>틀리면 깨지는 것</th><th>Verify</th></tr></thead><tbody><tr><td><code>?.?(pooled1)</code></td><td><code>self.conv3(pooled1)</code></td><td>block2 첫 layer</td><td>conv4부터 호출하면 입력 channel 32 vs 기대 64 mismatch</td><td>conv3 shape</td></tr><tr><td><code>?.?(x)</code></td><td><code>self.relu3(x)</code></td><td>conv3 output 활성화</td><td>feature map 저장 흐름 깨짐</td><td>fmap3 shape</td></tr><tr><td><code>?.?(fmap3)</code></td><td><code>self.conv4(fmap3)</code></td><td>conv3 결과를 conv4에 입력</td><td>pool 전에 conv stack 누락</td><td>conv4 shape</td></tr><tr><td><code>?.?(x)</code></td><td><code>self.relu4(x)</code></td><td>conv4 output 활성화</td><td>fmap4 없음</td><td>fmap4 shape</td></tr><tr><td><code>?.?(fmap4)</code></td><td><code>self.pool2(fmap4)</code></td><td>14→7 downsampling</td><td>fc1 입력 크기 불일치</td><td>pool2 shape</td></tr><tr><td><code>self.?(x)</code></td><td><code>self.fc1(x)</code></td><td>flatten 결과를 128차원 hidden으로 변환</td><td>fc2는 128 입력을 기대하므로 바로 fc2 불가</td><td>fc1 shape <code>[B,128]</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="2-02rnnsentimentclassification-ipynb-rnn-lstm-빈칸-정답">2. <code>02_RNN_sentiment_classification.ipynb</code> — RNN/LSTM 빈칸 정답</h2>
+<h3 id="2-1-전체-flow">2.1 전체 flow</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Raw Review Text] --&gt; B[Tokenization]
+    B --&gt; C[Vocabulary&lt;br/&gt;token_to_id]
+    C --&gt; D[Encoding + Padding&lt;br/&gt;length 256]
+    D --&gt; E[Dataset/DataLoader]
+    E --&gt; F[Embedding]
+    F --&gt; G[LSTM]
+    G --&gt; H[Linear Classifier]
+    H --&gt; I[Logit]
+    I --&gt; J[BCEWithLogitsLoss / Accuracy]"><div class="mermaid">flowchart LR
+    A[Raw Review Text] --&gt; B[Tokenization]
+    B --&gt; C[Vocabulary&lt;br/&gt;token_to_id]
+    C --&gt; D[Encoding + Padding&lt;br/&gt;length 256]
+    D --&gt; E[Dataset/DataLoader]
+    E --&gt; F[Embedding]
+    F --&gt; G[LSTM]
+    G --&gt; H[Linear Classifier]
+    H --&gt; I[Logit]
+    I --&gt; J[BCEWithLogitsLoss / Accuracy]</div></div>
+<p>RNN 실습의 핵심은 “문장”을 바로 모델에 넣는 것이 아니라, <strong>문장 → 토큰 → ID → fixed-length tensor → embedding → LSTM</strong> 순서로 변환해야 한다는 점이다.</p>
+<hr>
+<h3 id="2-2-cell-13-예시-문장-tokenization">2.2 Cell 13 — 예시 문장 tokenization</h3>
+<h4 id="정답">정답</h4>
+<pre><code class="language-python">tokens = simple_tokenizer(sentence_example)</code></pre>
+<h4 id="이유">이유</h4>
+<p><code>simple_tokenizer()</code>는 문자열을 token list로 바꾸는 함수다. <code>sentence_example = train_texts[0]</code>이므로 함수 입력은 <code>sentence_example</code>이어야 한다.</p>
+<pre><code class="language-text">raw text → simple_tokenizer → token list</code></pre>
+<p>틀리게 <code>train_texts</code> 전체 list를 넣으면 tokenizer가 기대하는 <code>text.lower()</code>를 list에 적용하게 되어 오류가 난다.</p>
+<hr>
+<h3 id="2-3-cell-15-vocabulary-생성">2.3 Cell 15 — Vocabulary 생성</h3>
+<h4 id="정답-2">정답</h4>
+<pre><code class="language-python">for sentence in train_texts:
+    tokens = simple_tokenizer(sentence)
+    counter.update(tokens)
+
+for idx, (token, freq) in enumerate(counter.most_common()):
+    token_id = idx + 2
+    token_to_id[token] = token_id
+    if len(token_to_id) &gt;= MAX_VOCAB_SIZE:
+        break</code></pre>
+<h4 id="code-flow-이유-4">Code-flow 이유</h4>
+<div class="table-wrap"><table><thead><tr><th>Blank</th><th>Answer</th><th>왜 맞는가</th><th>틀리면 깨지는 것</th><th>Verify</th></tr></thead><tbody><tr><td><code>simple_tokenizer(?)</code></td><td><code>sentence</code></td><td>loop 변수 <code>sentence</code>가 현재 리뷰 1개</td><td>전체 list를 넣으면 tokenizer 오류</td><td><code>counter.most_common()</code> 출력</td></tr><tr><td><code>token_to_id[?] = ?</code></td><td><code>token_to_id[token] = token_id</code></td><td>이후 <code>encode_text()</code>는 <code>token_to_id[token]</code>으로 ID를 찾음</td><td><code>token_to_id[token_id]=token</code>으로 만들면 방향이 반대라 encoding 실패</td><td><code>list(token_to_id.items())[:10]</code></td></tr></tbody></table></div>
+<p><code>&lt;unk&gt;</code>와 <code>&lt;pad&gt;</code>가 이미 0, 1을 쓰므로 일반 token ID는 <code>idx + 2</code>부터 시작한다.</p>
+<pre><code class="language-text">&lt;unk&gt; → 0
+&lt;pad&gt; → 1
+the   → 2
+movie → 3
+...</code></pre>
+<hr>
+<h3 id="2-4-cell-17-train-test-encoding">2.4 Cell 17 — Train/Test encoding</h3>
+<h4 id="정답-3">정답</h4>
+<pre><code class="language-python">train_encoded = []
+for sentence in train_texts:
+    train_encoded.append(encode_text(sentence, token_to_id, MAX_LENGTH, UNK_TOKEN, PAD_TOKEN))
+
+test_encoded = []
+for sentence in test_texts:
+    test_encoded.append(encode_text(sentence, token_to_id, MAX_LENGTH, UNK_TOKEN, PAD_TOKEN))</code></pre>
+<h4 id="이유-2">이유</h4>
+<p><code>encode_text()</code>는 문장 하나를 길이 <code>MAX_LENGTH=256</code>의 token ID list로 바꾼다. Train text는 <code>train_encoded</code>에, Test text는 <code>test_encoded</code>에 쌓아야 이후 Dataset이 train/test를 분리해서 쓴다.</p>
+<pre><code class="language-text">sentence
+→ tokens
+→ token IDs
+→ truncate/pad to 256</code></pre>
+<p>틀리게 test도 <code>train_encoded</code>에 넣으면 train/test 데이터가 섞여 평가가 오염된다.</p>
+<hr>
+<h3 id="2-5-cell-20-dataset-dataloader">2.5 Cell 20 — Dataset / DataLoader</h3>
+<h4 id="정답-4">정답</h4>
+<pre><code class="language-python">train_dataset = IMDBDataset(train_encoded, train_labels)
+test_dataset  = IMDBDataset(test_encoded,  test_labels)
+
+BATCH_SIZE = 32
+
+train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True)
+test_loader  = DataLoader(test_dataset,  batch_size=BATCH_SIZE, shuffle=False)</code></pre>
+<h4 id="이유-3">이유</h4>
+<p><code>IMDBDataset.__getitem__()</code>은 <code>(input_id_seq, label)</code>을 tensor로 반환한다. DataLoader는 이 Dataset을 batch 단위로 묶는다.</p>
+<div class="table-wrap"><table><thead><tr><th>설정</th><th>이유</th></tr></thead><tbody><tr><td><code>train_encoded + train_labels</code></td><td>학습 입력과 정답 label을 맞춰야 함</td></tr><tr><td><code>test_encoded + test_labels</code></td><td>평가 입력과 정답 label을 맞춰야 함</td></tr><tr><td><code>shuffle=True</code> for train</td><td>매 epoch 순서를 섞어 학습 안정화</td></tr><tr><td><code>shuffle=False</code> for test</td><td>평가 재현성과 해석 편의</td></tr></tbody></table></div>
+<p>Shape:</p>
+<pre><code class="language-text">batch_input_id_seq: [32, 256]
+batch_labels:       [32]</code></pre>
+<hr>
+<h3 id="2-6-cell-23-lstmclassifier">2.6 Cell 23 — <code>LSTMClassifier</code></h3>
+<h4 id="정답-코드-4">정답 코드</h4>
+<pre><code class="language-python">class LSTMClassifier(nn.Module):
+    def __init__(self, vocab_size, embed_dim, hidden_dim, num_layers, pad_id):
+        super().__init__()
+
+        self.embedding = nn.Embedding(
+            num_embeddings=vocab_size,
+            embedding_dim=embed_dim,
+            padding_idx=pad_id,
+        )
+
+        self.lstm = nn.LSTM(
+            input_size=embed_dim,
+            hidden_size=hidden_dim,
+            num_layers=num_layers,
+            batch_first=True,
+        )
+
+        self.classifier = nn.Linear(hidden_dim, 1)
+
+    def forward(self, input_id_seq):
+        embedded = self.embedding(input_id_seq)
+        _, (hidden, _) = self.lstm(embedded)
+        logits = self.classifier(hidden[-1]).squeeze(1)
+        return logits</code></pre>
+<h4 id="code-flow-이유-5">Code-flow 이유</h4>
+<div class="table-wrap"><table><thead><tr><th>Blank</th><th>Answer</th><th>왜 맞는가</th><th>틀리면 깨지는 것</th><th>Verify</th></tr></thead><tbody><tr><td><code>num_embeddings=?</code></td><td><code>vocab_size</code></td><td>embedding table row 수는 vocabulary 크기</td><td>token ID가 table 범위 밖이면 index error</td><td><code>VOCAB_SIZE == len(token_to_id)</code></td></tr><tr><td><code>embedding_dim=?</code></td><td><code>embed_dim</code></td><td>각 token ID를 <code>embed_dim</code> 벡터로 변환</td><td>LSTM input_size와 불일치</td><td>embedded shape</td></tr><tr><td><code>input_size=?</code></td><td><code>embed_dim</code></td><td>LSTM 입력 feature 크기는 embedding vector 크기</td><td><code>input.size(-1)</code> mismatch</td><td><code>[B,256,128]</code></td></tr><tr><td><code>self.embedding(?)</code></td><td><code>input_id_seq</code></td><td>입력은 token ID sequence</td><td>raw text나 label을 넣으면 embedding 불가</td><td>dtype <code>long</code></td></tr><tr><td><code>self.lstm(?)</code></td><td><code>embedded</code></td><td>LSTM은 vector sequence를 읽음</td><td>ID tensor <code>[B,256]</code> 직접 입력 불가</td><td>LSTM output</td></tr><tr><td><code>?[-1]</code></td><td><code>hidden[-1]</code></td><td>마지막 layer의 final hidden state 사용</td><td>전체 hidden을 Linear에 넣으면 shape mismatch</td><td><code>[B, hidden_dim]</code></td></tr><tr><td><code>return ?</code></td><td><code>return logits</code></td><td>loss와 accuracy는 raw logits를 사용</td><td>probability를 반환하면 BCEWithLogitsLoss와 중복 sigmoid</td><td>logits shape <code>[B]</code></td></tr></tbody></table></div>
+<p>Shape:</p>
+<pre><code class="language-text">input_id_seq: [B, 256]
+→ embedding: [B, 256, 128]
+→ hidden:    [num_layers, B, 128]
+→ hidden[-1]:[B, 128]
+→ classifier:[B, 1]
+→ squeeze:   [B]</code></pre>
+<p><code>padding_idx=pad_id</code>는 <code>&lt;pad&gt;</code> token embedding이 학습에 불필요한 영향을 주지 않도록 하는 장치다.</p>
+<hr>
+<h3 id="2-7-cell-25-모델-초기화">2.7 Cell 25 — 모델 초기화</h3>
+<h4 id="정답-5">정답</h4>
+<pre><code class="language-python">VOCAB_SIZE = len(token_to_id)
+
+EMBED_DIM = 128
+HIDDEN_DIM = 128
+NUM_LAYERS = 1
+
+model = LSTMClassifier(
+    vocab_size=VOCAB_SIZE,
+    embed_dim=EMBED_DIM,
+    hidden_dim=HIDDEN_DIM,
+    num_layers=NUM_LAYERS,
+    pad_id=token_to_id[PAD_TOKEN]
+).to(device)</code></pre>
+<h4 id="이유-4">이유</h4>
+<p><code>LSTMClassifier.__init__()</code>의 parameter 이름과 순서가 그대로 맞아야 한다. 특히 <code>vocab_size</code>는 embedding table 크기이고, <code>pad_id</code>는 <code>token_to_id[&quot;&lt;pad&gt;&quot;]</code>여야 한다.</p>
+<p>틀리게 <code>VOCAB_SIZE = len(train_texts)</code>로 잡으면 vocabulary 크기와 token ID 범위가 맞지 않아 embedding index error가 발생할 수 있다.</p>
+<hr>
+<h3 id="2-8-cell-30-학습-평가-loop">2.8 Cell 30 — 학습/평가 loop</h3>
+<h4 id="정답-6">정답</h4>
+<pre><code class="language-python"># training
+logits = model(input_id_seq)
+loss = loss_function(logits, labels)
+acc = binary_accuracy_from_logits(logits, labels)
+
+# evaluation
+logits = model(input_id_seq)
+loss = loss_function(logits, labels)
+acc = binary_accuracy_from_logits(logits, labels)</code></pre>
+<h4 id="이유-5">이유</h4>
+<p><code>model(input_id_seq)</code>는 <code>forward()</code>를 호출하여 <code>[B]</code> shape의 raw logits를 반환한다. <code>BCEWithLogitsLoss</code>는 logits와 float label <code>[B]</code>를 받아 내부에서 sigmoid + binary cross entropy를 함께 계산한다.</p>
+<pre><code class="language-text">input_id_seq [B,256]
+→ model
+→ logits [B]
+→ BCEWithLogitsLoss(logits, labels)</code></pre>
+<p>주의: <code>loss_function(torch.sigmoid(logits), labels)</code>는 틀린 패턴이다. <code>BCEWithLogitsLoss</code>가 이미 sigmoid를 내부에서 처리하므로 double sigmoid 문제가 생긴다.</p>
+<hr>
+<h3 id="2-9-cell-33-문장-추론-함수">2.9 Cell 33 — 문장 추론 함수</h3>
+<h4 id="정답-7">정답</h4>
+<pre><code class="language-python">def predict_sentiment(sentence, model, token_to_id, max_length, device):
+    model.eval()
+
+    input_id_seq = encode_text(sentence, token_to_id, max_length, UNK_TOKEN, PAD_TOKEN)
+    input_id_seq = torch.tensor(input_id_seq, dtype=torch.long).unsqueeze(0).to(device)
+
+    with torch.no_grad():
+        logits = model(input_id_seq)
+        probability = torch.sigmoid(logits).item()
+
+    if probability &gt;= 0.5:
+        pred_label = 1
+    else:
+        pred_label = 0
+
+    return {
+        &quot;sentence&quot;: sentence,
+        &quot;probability&quot;: probability,
+        &quot;pred_label&quot;: pred_label,
+    }</code></pre>
+<h4 id="이유-6">이유</h4>
+<p>학습 때와 같은 <code>encode_text()</code>를 써야 train-serving skew를 피한다. <code>unsqueeze(0)</code>은 batch 차원을 추가한다.</p>
+<pre><code class="language-text">sentence
+→ encode_text: [256]
+→ tensor + unsqueeze: [1,256]
+→ model: [1]
+→ sigmoid: probability
+→ threshold 0.5</code></pre>
+<hr>
+<h2 id="3-03transformerattention-ipynb-attention-빈칸-정답">3. <code>03_Transformer_Attention.ipynb</code> — Attention 빈칸 정답</h2>
+<h3 id="3-1-전체-flow">3.1 전체 flow</h3>
+<div class="mermaid-block" data-mermaid-source="flowchart LR
+    A[Tokens] --&gt; B[Embedding X]
+    B --&gt; C[Q = X W_Q]
+    B --&gt; D[K = X W_K]
+    B --&gt; E[V = X W_V]
+    C --&gt; F[Scores = Q K^T]
+    D --&gt; F
+    F --&gt; G[Softmax Weights]
+    G --&gt; H[Context = Weights V]
+    E --&gt; H"><div class="mermaid">flowchart LR
+    A[Tokens] --&gt; B[Embedding X]
+    B --&gt; C[Q = X W_Q]
+    B --&gt; D[K = X W_K]
+    B --&gt; E[V = X W_V]
+    C --&gt; F[Scores = Q K^T]
+    D --&gt; F
+    F --&gt; G[Softmax Weights]
+    G --&gt; H[Context = Weights V]
+    E --&gt; H</div></div>
+<p>Attention은 “현재 token이 다른 token을 얼마나 참고할지”를 숫자로 계산하는 구조다. Query는 찾는 것, Key는 각 token의 표지판, Value는 실제 가져올 정보다.</p>
+<hr>
+<h3 id="3-2-cell-7-문장-tokenization">3.2 Cell 7 — 문장 tokenization</h3>
+<h4 id="정답-8">정답</h4>
+<pre><code class="language-python">tokens = simple_tokenizer(sentence)</code></pre>
+<h4 id="이유-7">이유</h4>
+<p><code>sentence = &quot;The movie was not good&quot;</code>라는 문자열을 token list로 바꿔야 <code>X</code>의 각 행과 token 이름을 연결할 수 있다.</p>
+<hr>
+<h3 id="3-3-cell-13-q-k-v-생성">3.3 Cell 13 — Q/K/V 생성</h3>
+<h4 id="정답-9">정답</h4>
+<pre><code class="language-python">Q = X @ W_Q
+K = X @ W_K
+V = X @ W_V</code></pre>
+<h4 id="이유-8">이유</h4>
+<p><code>X</code>는 token embedding matrix <code>[5,4]</code>, <code>W_Q/W_K/W_V</code>는 projection matrix <code>[4,4]</code>이다. 따라서 결과는 모두 <code>[5,4]</code>가 된다.</p>
+<pre><code class="language-text">X [5,4] @ W_K [4,4] → K [5,4]
+X [5,4] @ W_V [4,4] → V [5,4]</code></pre>
+<hr>
+<h3 id="3-4-cell-17-good-token의-query-선택">3.4 Cell 17 — <code>good</code> token의 Query 선택</h3>
+<h4 id="정답-10">정답</h4>
+<pre><code class="language-python">target_idx = tokens.index(&quot;good&quot;)
+q = Q[target_idx]</code></pre>
+<h4 id="이유-9">이유</h4>
+<p><code>target_idx</code>는 token list에서 <code>good</code>의 위치다. <code>Q[target_idx]</code>는 <code>good</code> token의 query vector <code>[4]</code>를 가져온다.</p>
+<hr>
+<h3 id="3-5-cell-19-score-계산">3.5 Cell 19 — Score 계산</h3>
+<h4 id="정답-11">정답</h4>
+<pre><code class="language-python">scores = q @ K.T</code></pre>
+<h4 id="이유-10">이유</h4>
+<p><code>q</code>는 <code>[4]</code>, <code>K.T</code>는 <code>[4,5]</code>이므로 결과는 <code>[5]</code>다. 즉 <code>good</code>이 5개 token 각각을 얼마나 참고할지 score를 만든다.</p>
+<pre><code class="language-text">q [4] @ K.T [4,5] → scores [5]</code></pre>
+<p>실제 Transformer에서는 보통 <code>scores / sqrt(d_k)</code> scaling이 들어가지만, 이 실습은 attention 원리 설명을 위해 생략된 형태다.</p>
+<hr>
+<h3 id="3-6-cell-21-softmax-weight">3.6 Cell 21 — Softmax weight</h3>
+<h4 id="정답-12">정답</h4>
+<pre><code class="language-python">weights = F.softmax(scores, dim=0)</code></pre>
+<h4 id="이유-11">이유</h4>
+<p><code>scores</code>는 1D vector <code>[5]</code>다. <code>dim=0</code> 방향으로 softmax를 걸어 합이 1인 attention weight로 바꾼다.</p>
+<pre><code class="language-text">raw scores → softmax → weights, sum(weights)=1</code></pre>
+<hr>
+<h3 id="3-7-cell-23-context-vector">3.7 Cell 23 — Context vector</h3>
+<h4 id="정답-13">정답</h4>
+<pre><code class="language-python">context = weights @ V</code></pre>
+<h4 id="이유-12">이유</h4>
+<p><code>weights</code>는 <code>[5]</code>, <code>V</code>는 <code>[5,4]</code>다. 각 token의 value vector를 weight로 가중합하면 <code>good</code>의 context vector <code>[4]</code>가 나온다.</p>
+<pre><code class="language-text">weights [5] @ V [5,4] → context [4]</code></pre>
+<hr>
+<h3 id="3-8-cell-28-전체-self-attention">3.8 Cell 28 — 전체 Self-Attention</h3>
+<h4 id="정답-14">정답</h4>
+<pre><code class="language-python">scores = Q @ K.T
+weights = F.softmax(scores, dim=-1)
+context = weights @ V</code></pre>
+<h4 id="이유-13">이유</h4>
+<p>이번에는 <code>good</code> 하나가 아니라 모든 token에 대해 한 번에 attention을 계산한다.</p>
+<pre><code class="language-text">Q [5,4] @ K.T [4,5] → scores [5,5]
+softmax(dim=-1)       → weights [5,5]
+weights [5,5] @ V [5,4] → context [5,4]</code></pre>
+<p><code>dim=-1</code>을 쓰는 이유는 각 query token row마다 “전체 key token에 대한 참고 비율”이 합 1이 되어야 하기 때문이다.</p>
+<hr>
+<h2 id="4-04transformerinference-ipynb-빈칸-없음-확인할-포인트">4. <code>04_Transformer_inference.ipynb</code> — 빈칸 없음, 확인할 포인트</h2>
+<p>이 노트북에는 <code>?</code> 형태의 명시적 fill-in-the-blank는 없다. 대신 pretrained Transformer inference에서 바꿔볼 수 있는 설정값이 있다.</p>
+<h3 id="4-1-nlp-sentiment-inference">4.1 NLP sentiment inference</h3>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>값</th><th>의미</th></tr></thead><tbody><tr><td><code>MODEL_NAME</code></td><td><code>tabularisai/multilingual-sentiment-analysis</code></td><td>Hugging Face에서 불러올 다국어 감성분석 모델</td></tr><tr><td><code>AutoTokenizer.from_pretrained(MODEL_NAME)</code></td><td>tokenizer load</td><td>모델과 호환되는 tokenization 규칙/ vocab load</td></tr><tr><td><code>AutoModelForSequenceClassification.from_pretrained(MODEL_NAME)</code></td><td>model load</td><td>sequence classification용 pretrained model load</td></tr><tr><td><code>predict_sentiment()</code></td><td>utility function</td><td>문장 → tokenizer → model logits → softmax probabilities</td></tr></tbody></table></div>
+<p>핵심은 tokenizer와 model이 반드시 같은 <code>MODEL_NAME</code> 기준이어야 한다는 점이다. tokenizer/model mismatch는 inference 품질이 급격히 깨지는 대표적인 실무 장애다.</p>
+<h3 id="4-2-vision-transformer-inference">4.2 Vision Transformer inference</h3>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>값</th><th>의미</th></tr></thead><tbody><tr><td><code>MODEL_NAME2</code></td><td><code>google/vit-base-patch16-224</code></td><td>ViT image classification model</td></tr><tr><td><code>MODEL_NAME3</code></td><td><code>facebook/deit-base-patch16-224</code></td><td>DeiT image classification model</td></tr><tr><td><code>TOP_K</code></td><td><code>3</code></td><td>상위 몇 개 예측 label을 볼지</td></tr><tr><td><code>IMAGE_PATH</code></td><td><code>cat.jpg</code></td><td>고양이 이미지 입력</td></tr><tr><td><code>IMAGE_PATH2</code></td><td><code>dog.jpg</code></td><td>강아지 이미지 입력</td></tr><tr><td><code>config.output_attentions = True</code></td><td>attention 반환</td><td>layer별 attention map 시각화 목적</td></tr><tr><td><code>config._attn_implementation = &quot;eager&quot;</code></td><td>eager attention</td><td>attention tensor를 시각화하기 위해 필요할 수 있음</td></tr></tbody></table></div>
+<h3 id="4-3-코드상-참고할-만한-작은-수정-포인트">4.3 코드상 참고할 만한 작은 수정 포인트</h3>
+<p>명시적 빈칸은 아니지만, 아래 출력문은 의도상 <code>MODEL_NAME3</code>가 자연스럽다.</p>
+<pre><code class="language-python">print(&quot;사용 두번째 모델:&quot;, MODEL_NAME3)</code></pre>
+<p>현재 노트북에는 다음처럼 되어 있다.</p>
+<pre><code class="language-python">print(&quot;사용 두번째 모델:&quot;, MODEL_NAME2)</code></pre>
+<p>실행 자체가 깨지는 문제는 아니지만, 로그가 잘못 찍혀서 실습자가 두 번째 모델도 ViT라고 오해할 수 있다.</p>
+<p>또한 DeiT에는 <code>processor2</code>를 쓰는 편이 더 엄밀하다. 현재 ViT와 DeiT가 유사한 입력 규격이라 큰 문제 없이 동작할 가능성이 높지만, 실무에서는 processor/model pair를 맞추는 것이 안전하다.</p>
+<pre><code class="language-python">inputs_deit = processor2(images=image, return_tensors=&quot;pt&quot;)
+inputs_deit = {k: v.to(DEVICE) for k, v in inputs_deit.items()}
+outputs2 = model2(**inputs_deit, output_attentions=True)</code></pre>
+<hr>
+<h2 id="5-전체-실습에서-기억할-핵심">5. 전체 실습에서 기억할 핵심</h2>
+<h3 id="5-1-cnn">5.1 CNN</h3>
+<p>CNN은 “이미지 속 단서 찾기”다.</p>
+<pre><code class="language-text">image → local pattern scan → feature map → pooling → classifier</code></pre>
+<p>빈칸 정답은 대부분 <strong>shape 유지/축소 규칙</strong>으로 결정된다. 특히 <code>64 * 7 * 7</code> 같은 값은 외우는 것이 아니라 pooling 횟수로 검산한다.</p>
+<h3 id="5-2-rnn-lstm">5.2 RNN/LSTM</h3>
+<p>RNN은 “문장을 앞에서부터 읽는 비서”다.</p>
+<pre><code class="language-text">text → token → id → embedding → LSTM hidden → binary logit</code></pre>
+<p>빈칸 정답은 대부분 <strong>데이터 타입과 순서</strong>로 결정된다. <code>Embedding</code>은 <code>long</code> token ID를 받고, <code>BCEWithLogitsLoss</code>는 raw logits와 float label을 받는다.</p>
+<h3 id="5-3-transformer-attention">5.3 Transformer Attention</h3>
+<p>Attention은 “지금 token이 어디를 봐야 하는지 정하는 회의”다.</p>
+<pre><code class="language-text">Q: 내가 찾는 것
+K: 네가 가진 표지판
+V: 실제 가져올 정보
+score = QK^T
+weight = softmax(score)
+context = weight V</code></pre>
+<p>빈칸 정답은 대부분 <strong>matrix shape</strong>로 결정된다.</p>
+<h3 id="5-4-voice-interaction-voice-assistant-tv-관점">5.4 Voice Interaction / Voice Assistant / TV 관점</h3>
+<div class="table-wrap"><table><thead><tr><th>실습</th><th>Voice Assistant/TV 의미</th></tr></thead><tbody><tr><td>CNN</td><td>TV 화면/이미지 feature 이해, VLM의 vision backbone 감각</td></tr><tr><td>RNN/LSTM</td><td>utterance 순서, intent/sentiment/context 누적의 기초</td></tr><tr><td>Attention</td><td>LLM/VLM이 입력 중 어디를 참고하는지 이해하는 핵심</td></tr><tr><td>Transformer inference</td><td>pretrained model을 서비스에 붙일 때 tokenizer, processor, device, latency, fallback 관리 필요</td></tr></tbody></table></div>
+<p>Voice Assistant 실무 관점에서 중요한 질문은 하나다.</p>
+<blockquote><p>“모델이 맞는지”보다 먼저, <strong>입력 전처리 → 모델 입력 shape → 출력 해석 → fallback → monitoring</strong> 흐름이 안전한가?</p></blockquote>
+<hr>
+<h2 id="6-빠른-검증-체크리스트">6. 빠른 검증 체크리스트</h2>
+<div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>기대값</th></tr></thead><tbody><tr><td>CNN Warmup output</td><td>logits <code>[B,10]</code></td></tr><tr><td>SimpleVGG pool2</td><td><code>[B,64,7,7]</code></td></tr><tr><td>SimpleVGG flatten</td><td><code>[B,3136]</code></td></tr><tr><td>RNN DataLoader input</td><td><code>[B,256]</code></td></tr><tr><td>RNN labels</td><td><code>[B]</code>, <code>float32</code></td></tr><tr><td>RNN logits</td><td><code>[B]</code>, raw logits</td></tr><tr><td>RNN loss</td><td><code>BCEWithLogitsLoss(logits, labels)</code></td></tr><tr><td>Attention Q/K/V</td><td><code>[5,4]</code></td></tr><tr><td>Attention scores full</td><td><code>[5,5]</code></td></tr><tr><td>Attention weights row sum</td><td>각 row 합이 1</td></tr><tr><td>Transformer inference</td><td>tokenizer/model 또는 processor/model pair 일치</td></tr></tbody></table></div>
+      </article>
+      <nav class="page-nav"><a class="nav-link" href="../day04-aifoundation-01-ai-specialist-day2-deep-neural-networks-study-notes-v2-3c8740/index.html">Previous<br><strong>AI Specialist Day 2 - 심층 신경망 v2</strong></a><a class="nav-link" href="../day04-aifoundation-03-aifoundation-02-practice-analysis-1ey42x/index.html">Next<br><strong>AIFoundation-02 실습 분석 — CNN, RNN, Transformer Attention, Transformer Inference</strong></a></nav>
+    </div>
+  </div>
+</main>
+<script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(function () {
+  var activeMermaidDialog = null;
+  var activeMermaidTrigger = null;
+  var activeMermaidScale = 1;
+  var activeMermaidMode = 'fit';
+  var minMermaidScale = 0.25;
+  var maxMermaidScale = 6;
+
+  function currentTheme() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function sourceText(block, node) {
+    return String((block && block.getAttribute('data-mermaid-source')) || (node && node.textContent) || '').trim();
+  }
+
+  function showMermaidError(block, source, message) {
+    if (!block) {
+      return;
+    }
+    block.classList.add('mermaid-render-error');
+    block.innerHTML = '';
+    var marker = document.createElement('div');
+    marker.className = 'mermaid-error';
+    marker.textContent = message || 'Diagram could not be rendered.';
+    var pre = document.createElement('pre');
+    pre.className = 'mermaid-source';
+    pre.textContent = source || '';
+    block.appendChild(marker);
+    block.appendChild(pre);
+  }
+
+  function ensureMermaidDialog() {
+    var existing = document.querySelector('[data-mermaid-modal]');
+    if (existing) {
+      return existing;
+    }
+    var modal = document.createElement('div');
+    modal.className = 'mermaid-modal';
+    modal.setAttribute('data-mermaid-modal', '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'mermaid-modal-title');
+    modal.hidden = true;
+    modal.innerHTML = '<div class="mermaid-modal-panel"><div class="mermaid-modal-toolbar"><h2 id="mermaid-modal-title">Diagram</h2><div class="mermaid-zoom-controls"><button type="button" data-mermaid-zoom="fit">Fit</button><button type="button" data-mermaid-zoom="1">100%</button><button type="button" data-mermaid-zoom="out">-</button><button type="button" data-mermaid-zoom="in">+</button><button type="button" data-mermaid-close>Close</button></div></div><div class="mermaid-modal-scroll"><div class="mermaid-modal-canvas" data-mermaid-modal-canvas></div></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closeMermaidDialog();
+      }
+    });
+    modal.querySelector('[data-mermaid-close]').addEventListener('click', closeMermaidDialog);
+    Array.prototype.slice.call(modal.querySelectorAll('[data-mermaid-zoom]')).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-mermaid-zoom');
+        if (value === 'fit') {
+          activeMermaidMode = 'fit';
+        } else if (value === '1') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = 1;
+        } else if (value === 'in') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale + 0.25);
+        } else if (value === 'out') {
+          activeMermaidMode = 'manual';
+          activeMermaidScale = clampScale(activeMermaidScale - 0.25);
+        }
+        applyMermaidZoom(modal);
+      });
+    });
+    return modal;
+  }
+
+  function openMermaidDialog(block) {
+    var diagram = block && block.querySelector('.mermaid');
+    if (!diagram) {
+      return;
+    }
+    var modal = ensureMermaidDialog();
+    var canvas = modal.querySelector('[data-mermaid-modal-canvas]');
+    canvas.innerHTML = '';
+    var clone = diagram.cloneNode(true);
+    stripElementIds(clone);
+    canvas.appendChild(clone);
+    activeMermaidDialog = modal;
+    activeMermaidTrigger = document.activeElement;
+    activeMermaidMode = 'fit';
+    activeMermaidScale = 1;
+    modal.hidden = false;
+    document.body.classList.add('mermaid-modal-open');
+    applyMermaidZoom(modal);
+    var closeButton = modal.querySelector('[data-mermaid-close]');
+    if (closeButton) {
+      closeButton.focus();
+    }
+  }
+
+  function closeMermaidDialog() {
+    if (!activeMermaidDialog) {
+      return;
+    }
+    activeMermaidDialog.hidden = true;
+    document.body.classList.remove('mermaid-modal-open');
+    var canvas = activeMermaidDialog.querySelector('[data-mermaid-modal-canvas]');
+    if (canvas) {
+      canvas.innerHTML = '';
+    }
+    if (activeMermaidTrigger && typeof activeMermaidTrigger.focus === 'function') {
+      activeMermaidTrigger.focus();
+    }
+    activeMermaidDialog = null;
+    activeMermaidTrigger = null;
+  }
+
+  function applyMermaidZoom(modal) {
+    var scroll = modal && modal.querySelector('.mermaid-modal-scroll');
+    var canvas = modal && modal.querySelector('[data-mermaid-modal-canvas]');
+    var diagram = canvas && canvas.querySelector('.mermaid');
+    var svg = diagram && diagram.querySelector('svg');
+    if (!svg) {
+      return;
+    }
+    var box = readSvgBox(svg);
+    if (activeMermaidMode === 'fit') {
+      activeMermaidScale = computeFitScale(scroll, box);
+    } else {
+      activeMermaidScale = clampScale(activeMermaidScale);
+    }
+    svg.style.maxWidth = 'none';
+    svg.style.width = String(Math.round(box.width)) + 'px';
+    svg.style.height = 'auto';
+    diagram.style.display = 'inline-block';
+    diagram.style.transformOrigin = 'top left';
+    diagram.style.transform = 'scale(' + activeMermaidScale + ')';
+    canvas.style.width = String(Math.ceil(box.width * activeMermaidScale)) + 'px';
+    canvas.style.height = String(Math.ceil(box.height * activeMermaidScale)) + 'px';
+    canvas.setAttribute('data-mermaid-scale', activeMermaidScale.toFixed(2));
+  }
+
+  function computeFitScale(scroll, box) {
+    var available = readAvailableStageSize(scroll);
+    var widthScale = available.width / box.width;
+    var heightScale = available.height / box.height;
+    return clampScale(Math.min(widthScale, heightScale));
+  }
+
+  function readAvailableStageSize(scroll) {
+    if (!scroll) {
+      return { width: 960, height: 640 };
+    }
+    var styles = window.getComputedStyle ? window.getComputedStyle(scroll) : null;
+    var horizontalPadding = styles ? parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0') : 0;
+    var verticalPadding = styles ? parseFloat(styles.paddingTop || '0') + parseFloat(styles.paddingBottom || '0') : 0;
+    return {
+      width: Math.max(240, scroll.clientWidth - horizontalPadding),
+      height: Math.max(180, scroll.clientHeight - verticalPadding)
+    };
+  }
+
+  function readSvgBox(svg) {
+    if (!svg) {
+      return { width: 960, height: 640 };
+    }
+    var viewBoxStr = svg.getAttribute('viewBox');
+    if (viewBoxStr) {
+      var parts = viewBoxStr.trim().split(/[s,]+/).map(Number);
+      if (parts.length === 4 && !isNaN(parts[2]) && parts[2] > 0 && !isNaN(parts[3]) && parts[3] > 0) {
+        return { width: parts[2], height: parts[3] };
+      }
+    }
+    if (typeof svg.getBBox === 'function') {
+      try {
+        var bbox = svg.getBBox();
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
+          return { width: bbox.width, height: bbox.height };
+        }
+      } catch (error) {}
+    }
+    var width = parseFloat(svg.getAttribute('width') || '');
+    var height = parseFloat(svg.getAttribute('height') || '');
+    if (!isNaN(width) && width > 0 && !isNaN(height) && height > 0) {
+      return { width: width, height: height };
+    }
+    var rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      return { width: rect.width, height: rect.height };
+    }
+    return { width: 960, height: 640 };
+  }
+
+  function clampScale(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+      return 1;
+    }
+    return Math.max(minMermaidScale, Math.min(maxMermaidScale, value));
+  }
+
+  function stripElementIds(element) {
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+    element.removeAttribute('id');
+    Array.prototype.slice.call(element.children || []).forEach(stripElementIds);
+  }
+
+  function setupMermaidZoom() {
+    Array.prototype.slice.call(document.querySelectorAll('.mermaid-block')).forEach(function (block) {
+      if (block.classList.contains('mermaid-render-error') || block.getAttribute('data-mermaid-zoom-ready') === 'true') {
+        return;
+      }
+      var diagram = block.querySelector('.mermaid');
+      if (!diagram || !diagram.querySelector('svg')) {
+        return;
+      }
+      block.setAttribute('data-mermaid-zoom-ready', 'true');
+      block.classList.add('mermaid-interactive');
+      block.setAttribute('title', 'Click diagram to expand');
+      var actions = document.createElement('div');
+      actions.className = 'mermaid-actions';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mermaid-expand';
+      button.textContent = 'Expand diagram';
+      actions.appendChild(button);
+      block.insertBefore(actions, block.firstChild);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openMermaidDialog(block);
+      });
+      diagram.addEventListener('click', function () {
+        openMermaidDialog(block);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeMermaidDialog || activeMermaidDialog.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMermaidDialog();
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var focusable = Array.prototype.slice.call(activeMermaidDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
+    if (!focusable.length) {
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (activeMermaidDialog && !activeMermaidDialog.hidden && activeMermaidMode === 'fit') {
+      applyMermaidZoom(activeMermaidDialog);
+    }
+  });
+
+  async function renderMermaidDiagrams() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) {
+      return;
+    }
+    if (!window.mermaid) {
+      nodes.forEach(function (node) {
+        showMermaidError(node.closest('.mermaid-block') || node, sourceText(node.closest('.mermaid-block'), node), 'Mermaid runtime is missing.');
+      });
+      return;
+    }
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      htmlLabels: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        background: '#ffffff',
+        mainBkg: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#2563eb',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        secondaryTextColor: '#0f172a',
+        tertiaryColor: '#f1f5f9',
+        tertiaryTextColor: '#0f172a',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#0f172a',
+        noteBorderColor: '#d97706',
+        clusterBkg: '#f8fafc',
+        clusterBorder: '#94a3b8',
+        edgeLabelBackground: '#ffffff',
+        nodeTextColor: '#0f172a'
+      }
+    });
+    for (var index = 0; index < nodes.length; index += 1) {
+      var node = nodes[index];
+      var block = node.closest('.mermaid-block') || node;
+      var source = sourceText(block, node);
+      try {
+        if (typeof window.mermaid.run === 'function') {
+          await window.mermaid.run({ nodes: [node], suppressErrors: false });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, node);
+        }
+      } catch (error) {
+        showMermaidError(block, source, 'Diagram could not be rendered.');
+      }
+    }
+    setupMermaidZoom();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+  } else {
+    renderMermaidDiagrams();
+  }
+}());
+</script>
+
+<footer>Generated by YSDA Publisher</footer>
+<script>(function(){var root=document.documentElement;var button=document.querySelector('[data-theme-toggle]');function systemTheme(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function activeTheme(){var explicit=root.getAttribute('data-theme');return explicit==='dark'||explicit==='light'?explicit:systemTheme();}function update(){if(button){button.textContent=activeTheme()==='dark'?'Light':'Dark';}}if(button){button.addEventListener('click',function(){var next=activeTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',next);try{localStorage.setItem('ysda-publisher-theme',next);}catch(error){}update();});}update();}());</script>
+</body>
+</html>
